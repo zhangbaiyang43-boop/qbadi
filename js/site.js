@@ -222,8 +222,34 @@
     });
   }
 
+  function bindCountdown() {
+    var node = document.querySelector(".countdown");
+    if (!node) return;
+    var end = Date.parse(node.getAttribute("data-end"));
+    if (!end) return;
+    var parts = {
+      d: node.querySelector("[data-part='d']"),
+      h: node.querySelector("[data-part='h']"),
+      m: node.querySelector("[data-part='m']"),
+      s: node.querySelector("[data-part='s']")
+    };
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+    function tick() {
+      var left = end - Date.now();
+      if (left < 0) left = 0;
+      var total = Math.floor(left / 1000);
+      parts.d.textContent = pad(Math.floor(total / 86400));
+      parts.h.textContent = pad(Math.floor((total % 86400) / 3600));
+      parts.m.textContent = pad(Math.floor((total % 3600) / 60));
+      parts.s.textContent = pad(total % 60);
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
   loadAnalytics();
   bindTheme();
   bindCopy();
   bindPlans();
+  bindCountdown();
 })();

@@ -222,6 +222,34 @@
     });
   }
 
+  function bindCatalog() {
+    var input = document.querySelector("[data-catalog-search]");
+    if (!input) return;
+    var items = Array.prototype.slice.call(document.querySelectorAll("[data-catalog-item]"));
+    var groups = Array.prototype.slice.call(document.querySelectorAll("[data-catalog-group]"));
+    var empty = document.querySelector("[data-catalog-empty]");
+    function apply() {
+      var q = input.value.trim().toLowerCase();
+      items.forEach(function (item) {
+        var hay = (item.getAttribute("data-keywords") + " " + item.textContent).toLowerCase();
+        item.hidden = !!q && hay.indexOf(q) === -1;
+      });
+      groups.forEach(function (group) {
+        group.hidden = !group.querySelector("[data-catalog-item]:not([hidden])");
+      });
+      if (empty) empty.hidden = !!document.querySelector("[data-catalog-item]:not([hidden])");
+    }
+    input.addEventListener("input", apply);
+    if (input.form) {
+      input.form.addEventListener("submit", function (event) {
+        event.preventDefault();
+      });
+    }
+    var preset = new URLSearchParams(location.search).get("q");
+    if (preset) input.value = preset;
+    apply();
+  }
+
   function bindCountdown() {
     var node = document.querySelector(".countdown");
     if (!node) return;
@@ -252,4 +280,5 @@
   bindCopy();
   bindPlans();
   bindCountdown();
+  bindCatalog();
 })();

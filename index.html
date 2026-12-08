@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <script src="js/theme-init.js"></script>
-<title>Q八弟 | 先看是不是你的难题</title>
-<meta name="description" content="Q八弟的每个专题只写一种人、一件事，并给出能照着点的步骤。现在开放：月底交表的财务，用 WorkBuddy 把发票做成一张 Excel。">
+<title>Q八弟 | 找到属于你的提示词</title>
+<meta name="description" content="在首页搜索身份或要做的事，再按人群、功能点进专题。现在能点的是财务和出纳的发票整理。">
 <link rel="canonical" href="https://qbadi.com/">
-<meta property="og:title" content="Q八弟 | 先看是不是你的难题">
-<meta property="og:description" content="每个专题写清给谁、难题、结果和步骤。现在开放的是月底发票做成 Excel。">
+<meta property="og:title" content="Q八弟 | 找到属于你的提示词">
+<meta property="og:description" content="搜索人群或功能，点开放中的条目进入提示词专题。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qbadi.com/">
 <meta property="og:locale" content="zh_CN">
@@ -30,40 +30,71 @@
 
 <main id="content">
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1>先看是不是你的难题</h1>
-        <p class="lede">每个专题只写一种人、一件事，并给出能照着点的步骤。对不上就关掉。</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="fapiao-excel.html">打开发票专题</a>
-        </div>
-      </div>
-      <a class="topic" href="fapiao-excel.html">
-        <span class="badge">开放中</span>
-        <h2>月底发票做成一张 Excel</h2>
-        <dl class="facts">
-          <div><dt>给谁</dt><dd>月底交表的财务、出纳</dd></div>
-          <div><dt>难题</dt><dd>发票在电脑里，不会让 WorkBuddy 做成表</dd></div>
-          <div><dt>结果</dt><dd>「发票」文件夹里多一张 Excel</dd></div>
-          <div><dt>步骤</dt><dd>7 步，从建文件夹到核对后再交</dd></div>
-        </dl>
-        <p class="topic-price"><strong>¥19.9</strong><span>一次买断</span></p>
-      </a>
+    <div class="wrap">
+      <h1>找到属于你的提示词</h1>
+      <p class="lede">先搜身份或要做的事。下面按人群、功能分开。写着「进入」的可以点，未开放的先不用点。</p>
+      <form class="search" role="search" action="index.html" method="get">
+        <label for="catalog-search">搜索提示词</label>
+        <input id="catalog-search" type="search" name="q" data-catalog-search placeholder="例如：财务、发票、周报" autocomplete="off">
+      </form>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap">
-      <h2>还没开放</h2>
-      <p class="lede">以后每张专题也先写给谁、难题、结果、步骤。对不上就不用点。</p>
-      <div class="rows">
-        <div>
-          <strong>周报</strong>
-          <p>给每周要交周报的人。一周的文档收成 1 页。未开放。</p>
+    <div class="wrap catalog">
+      <p class="catalog-empty" data-catalog-empty hidden>没有找到。换一个身份，或换一件事再搜。</p>
+
+      <div data-catalog-group>
+        <h2>人群</h2>
+        <div class="catalog-list">
+          <a class="catalog-item is-open" href="fapiao-excel.html" data-catalog-item data-keywords="财务 出纳 月底 交表 发票 excel 表格">
+            <span>
+              <strong>财务、出纳</strong>
+              <p>月底把发票做成一张 Excel。7 步，含可复制的提示词。</p>
+            </span>
+            <span class="badge">进入</span>
+          </a>
+          <div class="catalog-item" data-catalog-item data-keywords="周报 每周 文档 总结">
+            <span>
+              <strong>每周要交周报的人</strong>
+              <p>一周的文档收成 1 页。未开放。</p>
+            </span>
+            <span class="badge">未开放</span>
+          </div>
+          <div class="catalog-item" data-catalog-item data-keywords="会议 纪要 待办 负责人">
+            <span>
+              <strong>开完会要发纪要的人</strong>
+              <p>一场记录抽出待办和负责人。未开放。</p>
+            </span>
+            <span class="badge">未开放</span>
+          </div>
         </div>
-        <div>
-          <strong>会议纪要</strong>
-          <p>给开完会要发纪要的人。一场记录抽出待办和负责人。未开放。</p>
+      </div>
+
+      <div data-catalog-group>
+        <h2>功能</h2>
+        <div class="catalog-list">
+          <a class="catalog-item is-open" href="fapiao-excel.html" data-catalog-item data-keywords="发票 整理 excel 表格 识别 汇总 报销">
+            <span>
+              <strong>发票整理成 Excel</strong>
+              <p>和人群分类里的那一条是同一页。点这里也进入。</p>
+            </span>
+            <span class="badge">进入</span>
+          </a>
+          <div class="catalog-item" data-catalog-item data-keywords="周报 文档 汇总 一周">
+            <span>
+              <strong>一周文档收成周报</strong>
+              <p>未开放。</p>
+            </span>
+            <span class="badge">未开放</span>
+          </div>
+          <div class="catalog-item" data-catalog-item data-keywords="会议纪要 待办 记录">
+            <span>
+              <strong>会议记录抽出待办</strong>
+              <p>未开放。</p>
+            </span>
+            <span class="badge">未开放</span>
+          </div>
         </div>
       </div>
     </div>

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <script src="js/theme-init.js"></script>
-<title>WorkBuddy Excel 先检查再汇总 | Q八弟</title>
-<meta name="description" content="用 WorkBuddy 先给 Excel 和 CSV 出一张检查表：空值、疑似重复、不像数字的格子。确认之前不覆盖原来的表，也不要在这一步汇总。">
+<title>WorkBuddy 怎么处理 Excel | Q八弟</title>
+<meta name="description" content="WorkBuddy 怎么处理 Excel、怎么做表格：先另存一张检查表，看空值和不像数字的格子。不覆盖原表，不在这一步合并多张表，也不写正确率。">
 <link rel="canonical" href="https://qbadi.com/excel.html">
-<meta property="og:title" content="Excel 先检查再汇总">
-<meta property="og:description" content="先另存一张检查表。确认之前不覆盖原来的表。">
+<meta property="og:title" content="WorkBuddy 怎么处理 Excel">
+<meta property="og:description" content="可以做表格。先检查，不覆盖原表，不写正确率。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://qbadi.com/excel.html">
 <meta property="og:locale" content="zh_CN">
@@ -22,12 +22,12 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://qbadi.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Excel 先检查再汇总", "item": "https://qbadi.com/excel.html" }
+        { "@type": "ListItem", "position": 2, "name": "WorkBuddy 怎么处理 Excel", "item": "https://qbadi.com/excel.html" }
       ]
     },
     {
       "@type": "Article",
-      "headline": "Excel 先检查再汇总",
+      "headline": "WorkBuddy 怎么处理 Excel",
       "datePublished": "2026-12-09",
       "dateModified": "2026-12-09",
       "inLanguage": "zh-CN",
@@ -41,13 +41,23 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "这一步会把多张表合成一张吗？",
-          "acceptedAnswer": { "@type": "Answer", "text": "不会。提示词明确不要汇总，也不要覆盖原来的 xlsx 和 csv。它只另存表格检查_日期.xlsx。你看完检查表，再另开一条任务决定要不要汇总。" }
+          "name": "WorkBuddy 可以做 Excel 吗？正确率是多少？",
+          "acceptedAnswer": { "@type": "Answer", "text": "可以读取 xlsx 和 csv，并另存一张新表。这篇不写正确率。多个表先看检查表，确认之前不要合并，也不要覆盖原来的文件。导出就是到你选中的文件夹里打开。" }
         },
         {
           "@type": "Question",
-          "name": "空格子会被填成 0 吗？",
-          "acceptedAnswer": { "@type": "Answer", "text": "提示词要求空着的字段留空，不要填 0。看不出问题的行，备注写「未发现」，不要写成已经核对无误。" }
+          "name": "为什么这一步不汇总？",
+          "acceptedAnswer": { "@type": "Answer", "text": "空值和看起来像数字的文字还没看过时，汇总会把问题乘进总表。先有检查表，你确认之后再汇总。" }
+        },
+        {
+          "@type": "Question",
+          "name": "「未发现」是不是已经正确？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不是。它只表示这一步没看出问题。备注不要写成已经核对无误。数字仍以你打开的原表为准。" }
+        },
+        {
+          "@type": "Question",
+          "name": "发票图片用这一页吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不用。图片和 PDF 发票走「月底发票做成一张 Excel」。" }
         }
       ]
     }
@@ -71,8 +81,8 @@
 <main id="content">
   <section class="hero">
     <div class="wrap">
-      <h1>Excel 先检查再汇总</h1>
-      <p class="lede">给手头有好几张表、打算合并之前想先看问题的人。这一页只出检查表，不覆盖原表，也不在这一步汇总。</p>
+      <h1>WorkBuddy 怎么处理 Excel</h1>
+      <p class="lede">也回答能不能做表格、表格怎么导出。这一页先出检查表，不覆盖原表，多个表先不要合并。这里不写正确率。</p>
       <p class="note">写于 2026-12-09。Q八弟不是官方文档。按钮名按公开说明整理。</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="#steps">从第 1 步开始</a>
@@ -162,6 +172,10 @@
       <h2>常见问题</h2>
       <div class="faq">
         <details>
+          <summary>WorkBuddy 可以做 Excel 吗？正确率是多少？</summary>
+          <p>可以读取 xlsx 和 csv，并另存一张新表。这篇不写正确率。多个表先看检查表，确认之前不要合并，也不要覆盖原来的文件。导出就是到你选中的文件夹里打开。</p>
+        </details>
+        <details>
           <summary>为什么这一步不汇总？</summary>
           <p>空值和看起来像数字的文字还没看过时，汇总会把问题乘进总表。先有检查表，你确认之后再汇总。</p>
         </details>
@@ -186,11 +200,11 @@
           <span class="badge">进入</span>
         </a>
         <a class="catalog-item is-open" href="files.html">
-          <span><strong>文件夹先出整理计划</strong><p>表太多、目录也乱时，先出计划。</p></span>
+          <span><strong>文件保存在哪</strong><p>表太多、目录也乱时，先出计划。</p></span>
           <span class="badge">进入</span>
         </a>
         <a class="catalog-item is-open" href="start.html">
-          <span><strong>第一次用 WorkBuddy 做一件事</strong><p>还不会选文件夹时先看。</p></span>
+          <span><strong>WorkBuddy 怎么用</strong><p>还不会选文件夹时先看。</p></span>
           <span class="badge">进入</span>
         </a>
         <a class="catalog-item is-open" href="index.html">

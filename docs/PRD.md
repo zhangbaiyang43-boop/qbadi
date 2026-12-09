@@ -23,16 +23,16 @@
 ## 2. 地址
 
 - `/` 目录
-- `/what.html` WorkBuddy 是什么
-- `/start.html` 第一次做一件事
-- `/skill.html` Skill 是什么
-- `/fapiao-excel.html` 月底发票做成 Excel。提示词正文仍是 2026-12-07
-- `/weekly.html` 一周文档收成周报
-- `/ppt.html` 材料做成汇报 PPT
-- `/excel.html` Excel 先检查再汇总
-- `/meeting.html` 会议记录抽出待办
-- `/audio.html` 录音转成纪要和待办
-- `/files.html` 文件夹先出整理计划
+- `/what.html` WorkBuddy 和豆包的区别。也写和元宝的差别，不编收费价目
+- `/start.html` WorkBuddy 怎么用。读取本地文件夹，权限保持默认
+- `/skill.html` WorkBuddy 技能怎么用
+- `/fapiao-excel.html` 月底发票做成 Excel。提示词正文仍是 2026-12-07。标题不改成「开发票」
+- `/weekly.html` WorkBuddy 周报自动生成
+- `/ppt.html` WorkBuddy 做 PPT 的步骤
+- `/excel.html` WorkBuddy 怎么处理 Excel。不写正确率
+- `/meeting.html` WorkBuddy 怎么做会议纪要。不是腾讯会议
+- `/audio.html` WorkBuddy 录音转文字
+- `/files.html` WorkBuddy 文件保存在哪
 - `/updates.html` 更新记录
 - `/privacy.html` 隐私条款
 - `/llms.txt` 给检索用的页面清单

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <script src="js/theme-init.js"></script>
-<title>WorkBuddy 的 Skill 是什么 | Q八弟</title>
-<meta name="description" content="WorkBuddy 的 Skill 用来扩展一件事的做法。它不是点一下就跑完的按钮。斜杠命令才是你手动发出的快捷方式。先跑通提示词，再考虑写成技能。">
+<title>WorkBuddy 技能怎么用 | Q八弟</title>
+<meta name="description" content="WorkBuddy 技能怎么用，以及怎么用 Skill、技能怎么写。它不是点一下就跑完的按钮。这篇不是技能市场目录，也不排查安装失败。">
 <link rel="canonical" href="https://qbadi.com/skill.html">
-<meta property="og:title" content="WorkBuddy 的 Skill 是什么">
-<meta property="og:description" content="技能不是点一下就执行的按钮。先分清它和斜杠命令。">
+<meta property="og:title" content="WorkBuddy 技能怎么用">
+<meta property="og:description" content="技能不是点一下就执行的按钮。也写怎么用 Skill、怎么写一个。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://qbadi.com/skill.html">
 <meta property="og:locale" content="zh_CN">
@@ -22,12 +22,12 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://qbadi.com/" },
-        { "@type": "ListItem", "position": 2, "name": "WorkBuddy 的 Skill 是什么", "item": "https://qbadi.com/skill.html" }
+        { "@type": "ListItem", "position": 2, "name": "WorkBuddy 技能怎么用", "item": "https://qbadi.com/skill.html" }
       ]
     },
     {
       "@type": "Article",
-      "headline": "WorkBuddy 的 Skill 是什么",
+      "headline": "WorkBuddy 技能怎么用",
       "datePublished": "2026-12-09",
       "dateModified": "2026-12-09",
       "inLanguage": "zh-CN",
@@ -41,13 +41,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "装了 Skill 为什么没有一个执行按钮？",
-          "acceptedAnswer": { "@type": "Answer", "text": "Skill 是交给任务调用的能力，不是你点一下就跑完的按钮。新建任务栏写着：在对话框中选择已安装技能，执行时会调用。斜杠命令才是你自己打出来的快捷方式。" }
+          "name": "为什么没有一个「执行技能」按钮？",
+          "acceptedAnswer": { "@type": "Answer", "text": "技能是任务可以调用的做法，不是点一下就跑完的按钮。要手动发一条快捷指令时，用的是斜杠命令，不是技能本身。" }
         },
         {
           "@type": "Question",
-          "name": "Skill 文件放在哪里？",
-          "acceptedAnswer": { "@type": "Answer", "text": "一个技能通常有一份 SKILL.md。公开文章写的位置有两处：项目里的 .workbuddy/skills/，以及这台电脑用户目录下的 .workbuddy/skills/。客户端如果把文件生成到别处，以它实际写出的位置为准。" }
+          "name": "文件会放在哪？",
+          "acceptedAnswer": { "@type": "Answer", "text": "常见是一份 SKILL.md。公开文章写在项目的 .workbuddy/skills/，或用户目录的 .workbuddy/skills/。客户端写出别的路径时，以那个路径为准。" }
+        },
+        {
+          "@type": "Question",
+          "name": "这页会给我一个装好的技能吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不会。这里只说明它是什么，以及怎么让客户端写一个只做会议待办的技能。" }
         }
       ]
     }
@@ -71,8 +76,8 @@
 <main id="content">
   <section class="hero">
     <div class="wrap">
-      <h1>WorkBuddy 的 Skill 是什么</h1>
-      <p class="lede">技能用来把一件重复的事写成固定做法。它不是「点一下就执行」的按钮。Q八弟不是官方文档，这里也不提供现成的技能包。</p>
+      <h1>WorkBuddy 技能怎么用</h1>
+      <p class="lede">也回答怎么用 Skill、技能怎么写。技能不是「点一下就执行」的按钮。这篇不是技能市场目录，也不排查「安装总是失败」。Q八弟不提供现成技能包。</p>
       <p class="note">写于 2026-12-09。入口名称按公开说明整理，你的界面没有这些字时，以屏幕为准。</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="#steps">从第 1 步开始</a>
@@ -172,15 +177,15 @@
       <h2>接着看</h2>
       <div class="catalog-list">
         <a class="catalog-item is-open" href="what.html">
-          <span><strong>WorkBuddy 是什么</strong><p>先分清任务、分组和产物。</p></span>
+          <span><strong>WorkBuddy 和豆包的区别</strong><p>先分清任务、分组和产物。</p></span>
           <span class="badge">进入</span>
         </a>
         <a class="catalog-item is-open" href="start.html">
-          <span><strong>第一次用 WorkBuddy 做一件事</strong><p>还没选过文件夹就从这里点。</p></span>
+          <span><strong>WorkBuddy 怎么用</strong><p>还没选过文件夹就从这里点。</p></span>
           <span class="badge">进入</span>
         </a>
         <a class="catalog-item is-open" href="weekly.html">
-          <span><strong>一周文档收成周报</strong><p>同一条提示词用顺了，再考虑写成技能。</p></span>
+          <span><strong>周报自动生成</strong><p>同一条提示词用顺了，再考虑写成技能。</p></span>
           <span class="badge">进入</span>
         </a>
         <a class="catalog-item is-open" href="index.html">

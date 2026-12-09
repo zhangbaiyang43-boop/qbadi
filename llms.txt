@@ -5,15 +5,15 @@
 ## 页面
 
 - [全部事情](https://qbadi.com/): 一件事一个链接
-- [WorkBuddy 是什么](https://qbadi.com/what.html): 和普通聊天框的差别
-- [第一次用 WorkBuddy 做一件事](https://qbadi.com/start.html): 新建任务、选择分组、选择本地文件夹
-- [Skill 是什么](https://qbadi.com/skill.html): 技能不是点一下就执行的按钮
-- [月底发票做成一张 Excel](https://qbadi.com/fapiao-excel.html): 7 步和可复制提示词
-- [一周文档收成周报](https://qbadi.com/weekly.html): 只写材料里有的事实
-- [材料做成汇报 PPT](https://qbadi.com/ppt.html): 一页一个点，注明来源
-- [Excel 先检查再汇总](https://qbadi.com/excel.html): 先出检查表，不覆盖原表
-- [会议记录抽出待办](https://qbadi.com/meeting.html): 文字记录，录音不在这页
-- [录音转成纪要和待办](https://qbadi.com/audio.html): 格式和积分以客户端说明为准
-- [文件夹先出整理计划](https://qbadi.com/files.html): 明确说可以移动之前不移动
+- [WorkBuddy 和豆包的区别](https://qbadi.com/what.html): 也写和元宝的差别，不比谁更准确，不编收费价目
+- [WorkBuddy 怎么用](https://qbadi.com/start.html): 新建任务、选择分组、读取本地文件夹，权限保持默认
+- [WorkBuddy 技能怎么用](https://qbadi.com/skill.html): 技能不是点一下就执行的按钮
+- [月底发票做成一张 Excel](https://qbadi.com/fapiao-excel.html): 7 步和可复制提示词，不是购买后开发票
+- [WorkBuddy 周报自动生成](https://qbadi.com/weekly.html): 只写材料里有的事实，不是公告也不是财报
+- [WorkBuddy 做 PPT 的步骤](https://qbadi.com/ppt.html): 一页一个点，做好后到文件夹里打开
+- [WorkBuddy 怎么处理 Excel](https://qbadi.com/excel.html): 先出检查表，不覆盖原表，不写正确率
+- [WorkBuddy 怎么做会议纪要](https://qbadi.com/meeting.html): 文字记录，不是腾讯会议，录音不在这页
+- [WorkBuddy 录音转文字](https://qbadi.com/audio.html): 已存好的录音。格式和积分以客户端说明为准
+- [WorkBuddy 文件保存在哪](https://qbadi.com/files.html): 在你选中的文件夹。明确说可以移动之前不移动
 - [更新记录](https://qbadi.com/updates.html): 页面改了什么
 - [隐私条款](https://qbadi.com/privacy.html): 不接收文件，访问计入 GoatCounter

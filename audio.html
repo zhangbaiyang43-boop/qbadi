@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <script src="js/theme-init.js"></script>
-<title>WorkBuddy 录音转成纪要和待办 | Q八弟</title>
-<meta name="description" content="把录音放进文件夹，用 WorkBuddy 转成带时间的文字，再写成纪要和待办。听不清就写听不清。格式、时长和积分以客户端弹出的说明为准。">
+<title>WorkBuddy 录音转文字 | Q八弟</title>
+<meta name="description" content="WorkBuddy 录音转写、录音转文字：把已经存好的录音放进文件夹。听不清就写听不清。这不是录音笔，也不是输入框上的语音输入。">
 <link rel="canonical" href="https://qbadi.com/audio.html">
-<meta property="og:title" content="录音转成纪要和待办">
-<meta property="og:description" content="先转写，听不清不要补。再写成纪要和待办。">
+<meta property="og:title" content="WorkBuddy 录音转文字">
+<meta property="og:description" content="录音转写。听不清不要补。不是录音笔。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://qbadi.com/audio.html">
 <meta property="og:locale" content="zh_CN">
@@ -22,12 +22,12 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://qbadi.com/" },
-        { "@type": "ListItem", "position": 2, "name": "录音转成纪要和待办", "item": "https://qbadi.com/audio.html" }
+        { "@type": "ListItem", "position": 2, "name": "WorkBuddy 录音转文字", "item": "https://qbadi.com/audio.html" }
       ]
     },
     {
       "@type": "Article",
-      "headline": "录音转成纪要和待办",
+      "headline": "WorkBuddy 录音转文字",
       "datePublished": "2026-12-09",
       "dateModified": "2026-12-09",
       "inLanguage": "zh-CN",
@@ -41,13 +41,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "哪些录音格式可以交给这一页？",
-          "acceptedAnswer": { "@type": "Answer", "text": "新建任务栏的公开说明列出 wav、mp3、m4a、flv、mp4、wma、3gp、amr、aac、ogg、opus、flac。单个文件不超过 1 GB，时长不超过 5 小时。语言写的是中文、英语、粤语及部分方言。以你客户端当时的提示为准。" }
+          "name": "支持哪些格式？",
+          "acceptedAnswer": { "@type": "Answer", "text": "新建任务栏列出 wav、mp3、m4a、flv、mp4、wma、3gp、amr、aac、ogg、opus、flac。单个不超过 1 GB，不超过 5 小时。以你屏幕上的提示为准。" }
         },
         {
           "@type": "Question",
-          "name": "转写要不要额外确认？",
-          "acceptedAnswer": { "@type": "Answer", "text": "公开说明写着：音频转文字按时长计费，大约 0.6 积分每分钟。免费模型会话里，调用前会弹出确认，可以选择确认、本次会话始终允许，或拒绝。屏幕上的数字和按钮如果不同，以屏幕为准。" }
+          "name": "要额外花积分吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "公开说明写大约 0.6 积分每分钟，免费模型会先确认。你可以拒绝。页面上的数字不是报价，客户端改了就按客户端。" }
+        },
+        {
+          "@type": "Question",
+          "name": "已经有文字记录呢？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不要再转写一遍。用「怎么做会议纪要」。" }
         }
       ]
     }
@@ -71,8 +76,8 @@
 <main id="content">
   <section class="hero">
     <div class="wrap">
-      <h1>录音转成纪要和待办</h1>
-      <p class="lede">给已经有会议或访谈录音的人。先转成带时间的文字，听不清就留空，再写成纪要。已经是文字记录的，去会议那一页。</p>
+      <h1>WorkBuddy 录音转文字</h1>
+      <p class="lede">也叫录音转写。把已经存成文件的录音放进文件夹，先出带时间的文字，听不清就写听不清，再写成纪要。这不是录音笔硬件，也不是输入框上的「语音输入」。</p>
       <p class="note">写于 2026-12-09。格式和积分按新建任务栏的公开说明摘录，客户端改了以屏幕为准。Q八弟不是官方文档。</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="#steps">从第 1 步开始</a>
@@ -174,7 +179,7 @@
         </details>
         <details>
           <summary>已经有文字记录呢？</summary>
-          <p>不要再转写一遍。用「会议记录抽出待办」。</p>
+          <p>不要再转写一遍。用「怎么做会议纪要」。</p>
         </details>
       </div>
     </div>
@@ -185,15 +190,15 @@
       <h2>接着看</h2>
       <div class="catalog-list">
         <a class="catalog-item is-open" href="meeting.html">
-          <span><strong>会议记录抽出待办</strong><p>材料已经是文字时走这一页。</p></span>
+          <span><strong>怎么做会议纪要</strong><p>材料已经是文字时走这一页。</p></span>
           <span class="badge">进入</span>
         </a>
         <a class="catalog-item is-open" href="weekly.html">
-          <span><strong>一周文档收成周报</strong><p>几场录音整理完，再收成一周。</p></span>
+          <span><strong>周报自动生成</strong><p>几场录音整理完，再收成一周。</p></span>
           <span class="badge">进入</span>
         </a>
         <a class="catalog-item is-open" href="start.html">
-          <span><strong>第一次用 WorkBuddy 做一件事</strong><p>还不会选文件夹时先看。</p></span>
+          <span><strong>WorkBuddy 怎么用</strong><p>还不会选文件夹时先看。</p></span>
           <span class="badge">进入</span>
         </a>
         <a class="catalog-item is-open" href="index.html">

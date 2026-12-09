@@ -2,9 +2,9 @@
   // 收款微信。留空时，确认层只说明这页不会扣款。
   var CONTACT = "";
 
-  // 填 https://你的代码.goatcounter.com/count 之后才加载统计。留空不请求第三方。
+  // 留空或不以 https://.../count 结尾时，不请求 gc.zgo.at。
   var ANALYTICS = {
-    goatcounter: ""
+    goatcounter: "https://baiyang.goatcounter.com/count"
   };
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

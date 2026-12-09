@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff">
 <script src="js/theme-init.js"></script>
 <title>隐私条款 | Q八弟</title>
-<meta name="description" content="Q八弟说明这个网站实际会碰到哪些信息：不接收发票，主题记在你的浏览器里，统计代码还没填，脚本不会加载。">
+<meta name="description" content="Q八弟说明这个网站实际会碰到哪些信息：不接收发票，主题记在你的浏览器里，访问会计入 GoatCounter。">
 <link rel="canonical" href="https://qbadi.com/privacy.html">
 <meta property="og:title" content="隐私条款 | Q八弟">
 <meta property="og:description" content="Q八弟不接收发票。本页说明浏览器里留下的设置，以及你主动发来的下单和退款信息。">
@@ -45,12 +45,12 @@
       <ul>
         <li>深色或浅色选择记在这台浏览器的本地存储里，键名是 qbadi-theme。只用于下次打开时保持你选过的外观。不发送到 Q八弟。</li>
         <li>复制提示词或下单信息时，文字进的是你设备上的剪贴板。Q八弟的服务器收不到剪贴板内容。</li>
-        <li>复制提示词、打开方案、复制下单信息、切换外观，会在当前标签页的内存里记一笔，关掉页面就没有。统计没有接入时，这些记录不离开这台浏览器。</li>
+        <li>复制提示词、打开方案、复制下单信息、切换外观，会在当前标签页的内存里记一笔，关掉页面就没有。前三项在 GoatCounter 脚本加载之后也会发给 GoatCounter。切换外观不发送。</li>
       </ul>
 
       <h2>统计</h2>
-      <p>统计准备用 GoatCounter。它是开源的访问计数，代码在 GitHub 的 arp242/goatcounter。站点代码还没填上，所以页面现在不加载它的脚本，访问也不会发到 GoatCounter，更不会加载百度统计或 Umami。</p>
-      <p>站点代码填上之后，GoatCounter 会收到：打开了哪一页、从哪个网站进来（例如百度、Google、必应，或直接打开）、浏览器、屏幕尺寸、大致所在的国家。它不用 cookie。它收不到你在搜索框里输入的词，也收不到发票、提示词正文或下单信息。</p>
+      <p>访问会发给 GoatCounter。它是开源的访问计数，代码在 GitHub 的 arp242/goatcounter。页面加载 https://gc.zgo.at/count.js，计数地址是 https://baiyang.goatcounter.com/count。不加载百度统计或 Umami。</p>
+      <p>GoatCounter 会收到：打开了哪一页、从哪个网站进来（例如百度、Google、必应，或直接打开）、浏览器、屏幕尺寸、大致所在的国家。它不用 cookie。它收不到你在搜索框里输入的词，也收不到发票、提示词正文或下单信息。</p>
       <p>复制提示词、打开方案、复制下单信息，会在脚本加载之后记成事件。切换外观只留在这台浏览器里，不发送。</p>
 
       <h2>你主动发来的信息</h2>

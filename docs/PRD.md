@@ -151,7 +151,7 @@ Q八弟不运行识别，不上传发票。用户在自己的 WorkBuddy 里执�
 
 ## 10. 流量反馈
 
-统计用 GoatCounter，仓库是 [arp242/goatcounter](https://github.com/arp242/goatcounter)。在 `js/site.js` 把 `ANALYTICS.goatcounter` 填成 `https://你的代码.goatcounter.com/count`。留空或格式不对时不加载脚本，也不请求 `gc.zgo.at`。
+统计用 GoatCounter，仓库是 [arp242/goatcounter](https://github.com/arp242/goatcounter)。`js/site.js` 里 `ANALYTICS.goatcounter` 现为 `https://baiyang.goatcounter.com/count`。页面会加载 `https://gc.zgo.at/count.js`。留空或格式不对时不加载脚本，也不请求 `gc.zgo.at`。
 
 不接百度统计。Umami 的两段 ID 已从这版去掉，避免和 GoatCounter 重复计数。
 

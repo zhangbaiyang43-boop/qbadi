@@ -2,40 +2,53 @@
   // 收款微信。留空时，确认层只说明这页不会扣款。
   var CONTACT = "";
 
-  // 上线前填一项，否则访问不会报到统计后台。
+  // 填 https://你的代码.goatcounter.com/count 之后才加载统计。留空不请求第三方。
   var ANALYTICS = {
-    umamiSrc: "",
-    umamiWebsiteId: "",
-    baiduTongjiId: ""
+    goatcounter: ""
   };
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var goatQueue = [];
+
+  function goatEndpoint(value) {
+    if (typeof value !== "string") return "";
+    var endpoint = value.trim();
+    if (!/^https:\/\/[a-z0-9.-]+\/count$/.test(endpoint)) return "";
+    return endpoint;
+  }
+
+  function sendGoat(name, data) {
+    var title = (data && data.plan ? data.plan + " " : "") + location.pathname;
+    var payload = { path: name, title: title, event: true };
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count(payload);
+      return;
+    }
+    goatQueue.push(payload);
+  }
+
+  function flushGoat() {
+    if (!window.goatcounter || typeof window.goatcounter.count !== "function") return;
+    while (goatQueue.length) window.goatcounter.count(goatQueue.shift());
+  }
 
   function track(name, data) {
     window.qbadiEvents = window.qbadiEvents || [];
     window.qbadiEvents.push({ name: name, data: data || {}, at: Date.now() });
-    if (window.umami && typeof window.umami.track === "function") {
-      window.umami.track(name, data || {});
-    }
-    if (window._hmt) {
-      window._hmt.push(["_trackEvent", "qbadi", name, data && data.plan ? data.plan : ""]);
-    }
+    if (name === "theme_toggle") return;
+    if (!goatEndpoint(ANALYTICS.goatcounter)) return;
+    sendGoat(name, data);
   }
 
   function loadAnalytics() {
-    if (ANALYTICS.umamiWebsiteId && ANALYTICS.umamiSrc) {
-      var script = document.createElement("script");
-      script.defer = true;
-      script.src = ANALYTICS.umamiSrc;
-      script.dataset.websiteId = ANALYTICS.umamiWebsiteId;
-      document.head.appendChild(script);
-    }
-    if (ANALYTICS.baiduTongjiId) {
-      window._hmt = window._hmt || [];
-      var hm = document.createElement("script");
-      hm.src = "https://hm.baidu.com/hm.js?" + ANALYTICS.baiduTongjiId;
-      document.head.appendChild(hm);
-    }
+    var endpoint = goatEndpoint(ANALYTICS.goatcounter);
+    if (!endpoint) return;
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://gc.zgo.at/count.js";
+    script.dataset.goatcounter = endpoint;
+    script.addEventListener("load", flushGoat);
+    document.head.appendChild(script);
   }
 
   function toast(message) {

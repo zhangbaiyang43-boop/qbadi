@@ -110,7 +110,7 @@ Q八弟不运行识别，不上传发票。用户在自己的 WorkBuddy 里执�
 `js/site.js` 顶部有两个由站长填写的空值：
 
 - `CONTACT`：微信号。填写后，确认层告诉访客把下单信息发到这个微信，收款后人工发文件。
-- 统计 ID：见第 10 节。留空时不加载第三方脚本。
+- GoatCounter 地址：见第 10 节。留空时不加载第三方脚本。
 
 未填微信时，确认层说明：这页不会扣款，可以复制下单信息留存，免费提示词现在就能用。
 
@@ -151,19 +151,22 @@ Q八弟不运行识别，不上传发票。用户在自己的 WorkBuddy 里执�
 
 ## 10. 流量反馈
 
-上线前在 `js/site.js` 填入下面任意一项，否则站长看不到访问：
+统计用 GoatCounter，仓库是 [arp242/goatcounter](https://github.com/arp242/goatcounter)。在 `js/site.js` 把 `ANALYTICS.goatcounter` 填成 `https://你的代码.goatcounter.com/count`。留空或格式不对时不加载脚本，也不请求 `gc.zgo.at`。
 
-- 百度统计 ID，或
-- Umami 的脚本地址和 website id。
+不接百度统计。Umami 的两段 ID 已从这版去掉，避免和 GoatCounter 重复计数。
 
-页面已打点的事件：
+GoatCounter 和 SEO 有关、脚本实际拿得到的信息：
 
-- `copy_prompt`
-- `open_plan`（带 plan：standard）
-- `copy_order`（带 plan）
-- `theme_toggle`
+- 打开了哪一页
+- 从哪个网站进来（百度、Google、必应、直接打开，或链接上自己带的 utm）
+- 浏览器、屏幕、大致国家
+- 事件 `copy_prompt`、`open_plan`、`copy_order`（标题里带方案名和当前路径）
 
-未填统计时，事件只留在浏览器里的 `window.qbadiEvents`，不向外发送。
+搜索框里的关键词，这段脚本拿不到。Google 和百度都不再把搜索词放在来源地址里。要看词，得另去 Google Search Console 或百度搜索资源平台验证站点。
+
+`theme_toggle` 只留在 `window.qbadiEvents`，不发给 GoatCounter。脚本还没加载完时，另外三个事件先排队，脚本的 load 之后再发。页面浏览由 GoatCounter 自己计数，不另发一条浏览事件。
+
+广告拦截或网络打不开 `gc.zgo.at` 时，这次访问不会记上，数字会偏低。
 
 建议看 14 天，再改页面，不在有数据之前加第二个专题。
 

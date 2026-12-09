@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script src="js/theme-init.js"></script>
+<title>第一次用 WorkBuddy 做一件事 | Q八弟</title>
+<meta name="description" content="第一次用 WorkBuddy：新建任务，选择分组，选择本地文件夹，权限保持默认。先让它只说明文件夹里有什么，不改任何文件。">
+<link rel="canonical" href="https://qbadi.com/start.html">
+<meta property="og:title" content="第一次用 WorkBuddy 做一件事">
+<meta property="og:description" content="新建任务、选择分组、选择本地文件夹。先不要开完全访问。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://qbadi.com/start.html">
+<meta property="og:locale" content="zh_CN">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://qbadi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "第一次用 WorkBuddy 做一件事", "item": "https://qbadi.com/start.html" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "第一次用 WorkBuddy 做一件事",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "zh-CN",
+      "author": { "@type": "Organization", "name": "Q八弟", "url": "https://qbadi.com/" },
+      "publisher": { "@type": "Organization", "name": "Q八弟" },
+      "mainEntityOfPage": "https://qbadi.com/start.html",
+      "description": "新建任务，选择分组和本地文件夹，保持默认权限，先确认它不会改文件。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "找不到「选择分组」怎么办？",
+          "acceptedAnswer": { "@type": "Answer", "text": "看输入框下方那一行。近期版本叫「选择分组」，再点「选择本地文件夹」。还没有分组时点「新建分组」，要指定保存位置就点「关联电脑上的文件夹」。旧版本叫「选择工作空间」，菜单里是「打开本地文件夹」。" }
+        },
+        {
+          "@type": "Question",
+          "name": "要不要打开「允许完全访问」？",
+          "acceptedAnswer": { "@type": "Answer", "text": "第一次不要。公开说明写着：允许完全访问会关闭高风险操作的逐步确认，而且对当前客户端里的所有任务生效，不只这一条。" }
+        },
+        {
+          "@type": "Question",
+          "name": "做完的文件在哪里？",
+          "acceptedAnswer": { "@type": "Answer", "text": "看对话末尾的产物卡片，点「⋯」，再点「在默认应用打开」或「打开文件夹」。也可以在右栏新标签里点「查看文件夹」。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#content">跳到内容</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">Q八弟</a>
+    <div class="nav-actions">
+      <a class="nav-link" href="index.html">全部事情</a>
+      <a class="nav-link" href="updates.html">更新记录</a>
+      <button class="btn btn-outline btn-sm" type="button" data-theme-toggle>深色</button>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+  <section class="hero">
+    <div class="wrap">
+      <h1>第一次用 WorkBuddy 做一件事</h1>
+      <p class="lede">给还没点过「新建任务」的人。这一页只做一件事：选中一个小文件夹，让它说明里面有什么，不改任何文件。</p>
+      <p class="note">写于 2026-12-09。按钮名按公开说明整理，界面改字时以你屏幕上的为准。Q八弟不是官方文档。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#steps">从第 1 步开始</a>
+        <button class="btn btn-outline btn-lg" type="button" data-copy="prompt-free" data-scroll="prompt">复制提示词</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>开始前</h2>
+      <div class="rows">
+        <div>
+          <strong>给谁</strong>
+          <p>电脑上已经安装了 WorkBuddy，但不知道先点哪里的人。</p>
+        </div>
+        <div>
+          <strong>你会拿到</strong>
+          <p>一段只读说明：这个文件夹里有哪些文件。不会多出一个被改过的原文件。</p>
+        </div>
+        <div>
+          <strong>先准备</strong>
+          <p>桌面上一个只放这一件事材料的文件夹。不要选整个桌面，也不要选整个硬盘。</p>
+        </div>
+        <div>
+          <strong>用不上</strong>
+          <p>还没安装客户端。或者你已经会选分组，直接去发票、周报或会议那一页。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="steps">
+    <div class="wrap">
+      <h2>照着做</h2>
+      <ol class="guide">
+        <li>
+          <strong>在桌面建一个文件夹</strong>
+          <p>名字用这件事，例如「试用」。只放几份无所谓的副本，不要放唯一的原件。整个桌面不要交给它。</p>
+        </li>
+        <li>
+          <strong>打开 WorkBuddy，点左侧「新建任务」</strong>
+          <p>中间会出现输入框。先不要打字。没指定文件夹时，公开说明写着它可能会自己建一个工作目录。所以下一步先选文件夹。</p>
+        </li>
+        <li>
+          <strong>把文件夹选给它</strong>
+          <p>点输入框下方的「选择分组」。文件夹已经在电脑上：点「选择本地文件夹」，选中刚才那个文件夹，点打开。还没有分组：点「新建分组」，填一个名字；要把结果存到指定位置，再点「关联电脑上的文件夹」。一个分组最多可以关联 16 个文件夹，带「主要」标记的那个会优先保存产物。旧版本这一行叫「选择工作空间」，菜单里是「打开本地文件夹」。</p>
+        </li>
+        <li>
+          <strong>权限保持「默认权限」</strong>
+          <p>不要打开「允许完全访问」。那一档对这个客户端里所有任务生效，不只眼前这一条。看不懂的确认先取消，让它用一句话解释要动哪个文件。</p>
+        </li>
+        <li id="prompt">
+          <strong>粘贴下面这段，再发送</strong>
+          <p>发送前看一眼，分组应是你刚选的文件夹。输入框左侧「+」里如果有「模式」，第一次保持默认。要它先写计划、先别改文件时，再选计划模式。</p>
+          <div class="code">
+            <div class="code-bar">
+              <span>提示词 2026-12-09</span>
+              <button class="btn btn-outline btn-sm" type="button" data-copy="prompt-free">复制提示词</button>
+            </div>
+            <pre id="prompt-free">请只查看当前分组关联的文件夹，用三句话说明里面有哪些文件。
+不要修改、移动或删除任何文件。
+不要新建文件。</pre>
+          </div>
+        </li>
+        <li>
+          <strong>看它有没有动手</strong>
+          <p>右栏如果出现「查看变更」，点开看它有没有改文件。这一步的提示词要求它什么都不要写。文件夹里的文件应和发送前一样。对得上，再去做发票或周报。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>常见问题</h2>
+      <div class="faq">
+        <details>
+          <summary>找不到「选择分组」怎么办？</summary>
+          <p>看输入框下方那一行。近期版本叫「选择分组」，再点「选择本地文件夹」。还没有分组时点「新建分组」，要指定位置就点「关联电脑上的文件夹」。旧版本叫「选择工作空间」，菜单里是「打开本地文件夹」。</p>
+        </details>
+        <details>
+          <summary>要不要开完全访问？</summary>
+          <p>第一次不要。公开说明写着，允许完全访问会让高风险操作不再逐步确认，而且作用于当前客户端的全部任务。</p>
+        </details>
+        <details>
+          <summary>以后的文件去哪找？</summary>
+          <p>对话末尾的产物卡片上点「⋯」，再点「在默认应用打开」或「打开文件夹」。右栏也可以点「查看文件夹」。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap catalog">
+      <h2>接着看</h2>
+      <div class="catalog-list">
+        <a class="catalog-item is-open" href="what.html">
+          <span><strong>WorkBuddy 是什么</strong><p>和普通聊天框的差别。</p></span>
+          <span class="badge">进入</span>
+        </a>
+        <a class="catalog-item is-open" href="fapiao-excel.html">
+          <span><strong>月底发票做成一张 Excel</strong><p>选中「发票」文件夹，粘贴提示词。</p></span>
+          <span class="badge">进入</span>
+        </a>
+        <a class="catalog-item is-open" href="weekly.html">
+          <span><strong>一周文档收成周报</strong><p>只根据已有材料写，不编事实。</p></span>
+          <span class="badge">进入</span>
+        </a>
+        <a class="catalog-item is-open" href="index.html">
+          <span><strong>全部事情</strong><p>回到目录，换一件事。</p></span>
+          <span class="badge">首页</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Q八弟是独立站点，与腾讯、WorkBuddy 没有隶属关系。按钮名按公开说明整理，界面改字时以你屏幕上的为准。</p>
+    <p>提示词在你自己的 WorkBuddy 里运行。Q八弟不接收你的文件。</p>
+    <p class="footer-links"><a href="index.html">首页</a><a href="updates.html">更新记录</a><a href="privacy.html">隐私条款</a></p>
+  </div>
+</footer>
+<p class="toast" role="status" aria-live="polite" aria-hidden="true"></p>
+<script src="js/site.js"></script>
+</body>
+</html>

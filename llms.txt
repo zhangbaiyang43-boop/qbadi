@@ -1,0 +1,19 @@
+# Q八弟
+
+> 按一件事写的 WorkBuddy 步骤。Q八弟与腾讯、WorkBuddy 没有隶属关系。提示词在读者自己的 WorkBuddy 里运行。Q八弟不接收文件。需复核不是税务查验，页面不写识别准确率。
+
+## 页面
+
+- [全部事情](https://qbadi.com/): 一件事一个链接
+- [WorkBuddy 是什么](https://qbadi.com/what.html): 和普通聊天框的差别
+- [第一次用 WorkBuddy 做一件事](https://qbadi.com/start.html): 新建任务、选择分组、选择本地文件夹
+- [Skill 是什么](https://qbadi.com/skill.html): 技能不是点一下就执行的按钮
+- [月底发票做成一张 Excel](https://qbadi.com/fapiao-excel.html): 7 步和可复制提示词
+- [一周文档收成周报](https://qbadi.com/weekly.html): 只写材料里有的事实
+- [材料做成汇报 PPT](https://qbadi.com/ppt.html): 一页一个点，注明来源
+- [Excel 先检查再汇总](https://qbadi.com/excel.html): 先出检查表，不覆盖原表
+- [会议记录抽出待办](https://qbadi.com/meeting.html): 文字记录，录音不在这页
+- [录音转成纪要和待办](https://qbadi.com/audio.html): 格式和积分以客户端说明为准
+- [文件夹先出整理计划](https://qbadi.com/files.html): 明确说可以移动之前不移动
+- [更新记录](https://qbadi.com/updates.html): 页面改了什么
+- [隐私条款](https://qbadi.com/privacy.html): 不接收文件，访问计入 GoatCounter

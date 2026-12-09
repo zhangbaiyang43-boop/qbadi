@@ -5,15 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <script src="js/theme-init.js"></script>
-<title>Q八弟 | 找到属于你的提示词</title>
-<meta name="description" content="在首页搜索身份或要做的事，再按人群、功能点进专题。现在能点的是财务和出纳的发票整理。">
+<title>WorkBuddy 要做的事 | Q八弟</title>
+<meta name="description" content="一件事一个页面。按 WorkBuddy 的按钮把发票、周报、会议记录、汇报 PPT、表格和文件夹做完。提示词可以复制，文件留在你的电脑上。">
 <link rel="canonical" href="https://qbadi.com/">
-<meta property="og:title" content="Q八弟 | 找到属于你的提示词">
-<meta property="og:description" content="搜索人群或功能，点开放中的条目进入提示词专题。">
+<meta property="og:title" content="WorkBuddy 要做的事 | Q八弟">
+<meta property="og:description" content="一件事一个页面。按按钮做完，提示词可以复制。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qbadi.com/">
 <meta property="og:locale" content="zh_CN">
 <link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Q八弟",
+      "url": "https://qbadi.com/",
+      "description": "按一件事写的 WorkBuddy 步骤。不是腾讯或 WorkBuddy 官方。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "ItemList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "WorkBuddy 是什么", "url": "https://qbadi.com/what.html" },
+        { "@type": "ListItem", "position": 2, "name": "第一次用 WorkBuddy 做一件事", "url": "https://qbadi.com/start.html" },
+        { "@type": "ListItem", "position": 3, "name": "WorkBuddy 的 Skill 是什么", "url": "https://qbadi.com/skill.html" },
+        { "@type": "ListItem", "position": 4, "name": "月底发票做成一张 Excel", "url": "https://qbadi.com/fapiao-excel.html" },
+        { "@type": "ListItem", "position": 5, "name": "一周文档收成周报", "url": "https://qbadi.com/weekly.html" },
+        { "@type": "ListItem", "position": 6, "name": "材料做成汇报 PPT", "url": "https://qbadi.com/ppt.html" },
+        { "@type": "ListItem", "position": 7, "name": "Excel 先检查再汇总", "url": "https://qbadi.com/excel.html" },
+        { "@type": "ListItem", "position": 8, "name": "会议记录抽出待办", "url": "https://qbadi.com/meeting.html" },
+        { "@type": "ListItem", "position": 9, "name": "录音转成纪要和待办", "url": "https://qbadi.com/audio.html" },
+        { "@type": "ListItem", "position": 10, "name": "文件夹先出整理计划", "url": "https://qbadi.com/files.html" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#content">跳到内容</a>
@@ -21,8 +50,8 @@
   <div class="wrap nav-inner">
     <a class="brand" href="index.html">Q八弟</a>
     <div class="nav-actions">
-      <a class="nav-link" href="fapiao-excel.html">发票专题</a>
-      <a class="btn btn-primary btn-sm" href="fapiao-excel.html#plans">获取方案</a>
+      <a class="nav-link" href="index.html">全部事情</a>
+      <a class="nav-link" href="updates.html">更新记录</a>
       <button class="btn btn-outline btn-sm" type="button" data-theme-toggle>深色</button>
     </div>
   </div>
@@ -31,70 +60,104 @@
 <main id="content">
   <section class="hero">
     <div class="wrap">
-      <h1>找到属于你的提示词</h1>
-      <p class="lede">先搜身份或要做的事。下面按人群、功能分开。写着「进入」的可以点，未开放的先不用点。</p>
+      <h1>WorkBuddy 要做的事</h1>
+      <p class="lede">一件事一个页面。点进去按按钮做，提示词可以直接复制。文件留在你的电脑上，Q八弟不接收。</p>
       <form class="search" role="search" action="index.html" method="get">
-        <label for="catalog-search">搜索提示词</label>
-        <input id="catalog-search" type="search" name="q" data-catalog-search placeholder="例如：财务、发票、周报" autocomplete="off">
+        <label for="catalog-search">搜索要做的事</label>
+        <input id="catalog-search" type="search" name="q" data-catalog-search placeholder="例如：发票、周报、会议、PPT" autocomplete="off">
       </form>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap catalog">
-      <p class="catalog-empty" data-catalog-empty hidden>没有找到。换一个身份，或换一件事再搜。</p>
+      <p class="catalog-empty" data-catalog-empty hidden>没有找到。换一个说法再搜，例如发票、周报、会议。</p>
 
       <div data-catalog-group>
-        <h2>人群</h2>
+        <h2>先看懂</h2>
         <div class="catalog-list">
-          <a class="catalog-item is-open" href="fapiao-excel.html" data-catalog-item data-keywords="财务 出纳 月底 交表 发票 excel 表格">
+          <a class="catalog-item is-open" href="what.html" data-catalog-item data-keywords="是什么 聊天 聊天框 区别 元宝 豆包 workbuddy 介绍">
             <span>
-              <strong>财务、出纳</strong>
-              <p>月底把发票做成一张 Excel。7 步，含可复制的提示词。</p>
+              <strong>WorkBuddy 是什么</strong>
+              <p>和普通聊天框的差别：它在你选中的文件夹里写文件。</p>
             </span>
             <span class="badge">进入</span>
           </a>
-          <div class="catalog-item" data-catalog-item data-keywords="周报 每周 文档 总结">
+          <a class="catalog-item is-open" href="start.html" data-catalog-item data-keywords="第一次 怎么用 新手 新建任务 选择分组 选择本地文件夹 入门">
             <span>
-              <strong>每周要交周报的人</strong>
-              <p>一周的文档收成 1 页。未开放。</p>
+              <strong>第一次用 WorkBuddy 做一件事</strong>
+              <p>新建任务、选择分组、选择本地文件夹。先不要开完全访问。</p>
             </span>
-            <span class="badge">未开放</span>
-          </div>
-          <div class="catalog-item" data-catalog-item data-keywords="会议 纪要 待办 负责人">
+            <span class="badge">进入</span>
+          </a>
+          <a class="catalog-item is-open" href="skill.html" data-catalog-item data-keywords="skill 技能 斜杠 专家 技能 连接器">
             <span>
-              <strong>开完会要发纪要的人</strong>
-              <p>一场记录抽出待办和负责人。未开放。</p>
+              <strong>Skill 是什么</strong>
+              <p>它不是点一下就跑完的按钮。先分清技能和斜杠命令。</p>
             </span>
-            <span class="badge">未开放</span>
-          </div>
+            <span class="badge">进入</span>
+          </a>
         </div>
       </div>
 
       <div data-catalog-group>
-        <h2>功能</h2>
+        <h2>要交出去的</h2>
         <div class="catalog-list">
-          <a class="catalog-item is-open" href="fapiao-excel.html" data-catalog-item data-keywords="发票 整理 excel 表格 识别 汇总 报销">
+          <a class="catalog-item is-open" href="fapiao-excel.html" data-catalog-item data-keywords="发票 财务 出纳 月底 excel 表格 报销 识别">
             <span>
-              <strong>发票整理成 Excel</strong>
-              <p>和人群分类里的那一条是同一页。点这里也进入。</p>
+              <strong>月底发票做成一张 Excel</strong>
+              <p>7 步。空字段和超过 5000 元的行标成需复核，再对票面。</p>
             </span>
             <span class="badge">进入</span>
           </a>
-          <div class="catalog-item" data-catalog-item data-keywords="周报 文档 汇总 一周">
+          <a class="catalog-item is-open" href="weekly.html" data-catalog-item data-keywords="周报 每周 文档 总结 一周">
             <span>
               <strong>一周文档收成周报</strong>
-              <p>未开放。</p>
+              <p>只根据文件夹里已有的材料写，没有的事实不编。</p>
             </span>
-            <span class="badge">未开放</span>
-          </div>
-          <div class="catalog-item" data-catalog-item data-keywords="会议纪要 待办 记录">
+            <span class="badge">进入</span>
+          </a>
+          <a class="catalog-item is-open" href="ppt.html" data-catalog-item data-keywords="ppt 幻灯片 汇报 材料 演示">
+            <span>
+              <strong>材料做成汇报 PPT</strong>
+              <p>一页一个点，每页注明来源文件。没有的数字不写。</p>
+            </span>
+            <span class="badge">进入</span>
+          </a>
+          <a class="catalog-item is-open" href="excel.html" data-catalog-item data-keywords="excel 表格 检查 汇总 空值 重复">
+            <span>
+              <strong>Excel 先检查再汇总</strong>
+              <p>先另存一张检查表。确认之前不覆盖原来的表。</p>
+            </span>
+            <span class="badge">进入</span>
+          </a>
+        </div>
+      </div>
+
+      <div data-catalog-group>
+        <h2>记录和文件夹</h2>
+        <div class="catalog-list">
+          <a class="catalog-item is-open" href="meeting.html" data-catalog-item data-keywords="会议 纪要 待办 记录 负责人">
             <span>
               <strong>会议记录抽出待办</strong>
-              <p>未开放。</p>
+              <p>从文字记录里抽结论和待办。录音先走录音那一页。</p>
             </span>
-            <span class="badge">未开放</span>
-          </div>
+            <span class="badge">进入</span>
+          </a>
+          <a class="catalog-item is-open" href="audio.html" data-catalog-item data-keywords="录音 音频 转写 纪要 待办 mp3">
+            <span>
+              <strong>录音转成纪要和待办</strong>
+              <p>按公开说明里的格式和时长限制。听不清就写听不清。</p>
+            </span>
+            <span class="badge">进入</span>
+          </a>
+          <a class="catalog-item is-open" href="files.html" data-catalog-item data-keywords="文件夹 整理 归档 移动 重命名 计划">
+            <span>
+              <strong>文件夹先出整理计划</strong>
+              <p>只写计划。你明确说可以移动之前，文件留在原地。</p>
+            </span>
+            <span class="badge">进入</span>
+          </a>
         </div>
       </div>
     </div>
@@ -103,9 +166,9 @@
 
 <footer class="footer">
   <div class="wrap">
-    <p>Q八弟是独立站点，与腾讯、WorkBuddy 没有隶属关系。</p>
-    <p>提示词在你自己的 WorkBuddy 里运行。金额和税务结论以票面为准。</p>
-    <p class="footer-links"><a href="index.html">首页</a><a href="fapiao-excel.html">发票专题</a><a href="privacy.html">隐私条款</a></p>
+    <p>Q八弟是独立站点，与腾讯、WorkBuddy 没有隶属关系。按钮名按公开说明整理，界面改字时以你屏幕上的为准。</p>
+    <p>提示词在你自己的 WorkBuddy 里运行。Q八弟不接收你的文件。</p>
+    <p class="footer-links"><a href="index.html">首页</a><a href="updates.html">更新记录</a><a href="privacy.html">隐私条款</a></p>
   </div>
 </footer>
 <script src="js/site.js"></script>

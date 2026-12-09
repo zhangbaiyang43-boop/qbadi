@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script src="js/theme-init.js"></script>
+<title>WorkBuddy 录音转成纪要和待办 | Q八弟</title>
+<meta name="description" content="把录音放进文件夹，用 WorkBuddy 转成带时间的文字，再写成纪要和待办。听不清就写听不清。格式、时长和积分以客户端弹出的说明为准。">
+<link rel="canonical" href="https://qbadi.com/audio.html">
+<meta property="og:title" content="录音转成纪要和待办">
+<meta property="og:description" content="先转写，听不清不要补。再写成纪要和待办。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://qbadi.com/audio.html">
+<meta property="og:locale" content="zh_CN">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://qbadi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "录音转成纪要和待办", "item": "https://qbadi.com/audio.html" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "录音转成纪要和待办",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "zh-CN",
+      "author": { "@type": "Organization", "name": "Q八弟", "url": "https://qbadi.com/" },
+      "publisher": { "@type": "Organization", "name": "Q八弟" },
+      "mainEntityOfPage": "https://qbadi.com/audio.html",
+      "description": "用 WorkBuddy 把录音转成文字并整理纪要。听不清的地方不补。积分和格式以客户端说明为准。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "哪些录音格式可以交给这一页？",
+          "acceptedAnswer": { "@type": "Answer", "text": "新建任务栏的公开说明列出 wav、mp3、m4a、flv、mp4、wma、3gp、amr、aac、ogg、opus、flac。单个文件不超过 1 GB，时长不超过 5 小时。语言写的是中文、英语、粤语及部分方言。以你客户端当时的提示为准。" }
+        },
+        {
+          "@type": "Question",
+          "name": "转写要不要额外确认？",
+          "acceptedAnswer": { "@type": "Answer", "text": "公开说明写着：音频转文字按时长计费，大约 0.6 积分每分钟。免费模型会话里，调用前会弹出确认，可以选择确认、本次会话始终允许，或拒绝。屏幕上的数字和按钮如果不同，以屏幕为准。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#content">跳到内容</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">Q八弟</a>
+    <div class="nav-actions">
+      <a class="nav-link" href="index.html">全部事情</a>
+      <a class="nav-link" href="updates.html">更新记录</a>
+      <button class="btn btn-outline btn-sm" type="button" data-theme-toggle>深色</button>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+  <section class="hero">
+    <div class="wrap">
+      <h1>录音转成纪要和待办</h1>
+      <p class="lede">给已经有会议或访谈录音的人。先转成带时间的文字，听不清就留空，再写成纪要。已经是文字记录的，去会议那一页。</p>
+      <p class="note">写于 2026-12-09。格式和积分按新建任务栏的公开说明摘录，客户端改了以屏幕为准。Q八弟不是官方文档。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#steps">从第 1 步开始</a>
+        <button class="btn btn-outline btn-lg" type="button" data-copy="prompt-free" data-scroll="prompt">复制提示词</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>先看这页你用不用得上</h2>
+      <div class="rows">
+        <div>
+          <strong>给谁</strong>
+          <p>录音已经是一个文件，在你自己的电脑上。你要纪要和待办，而不是只在窗口里听一段摘要。</p>
+        </div>
+        <div>
+          <strong>你会拿到</strong>
+          <p>一段带时间范围的转写，加上同一个文件夹里的录音纪要_日期.docx。待办含事项、负责人、截止时间、大致时间位置。</p>
+        </div>
+        <div>
+          <strong>公开说明里的限制</strong>
+          <p>格式写有 wav、mp3、m4a、flv、mp4、wma、3gp、amr、aac、ogg、opus、flac。单个不超过 1 GB，时长不超过 5 小时。语言写的是中文、英语、粤语及部分方言。大约 0.6 积分每分钟，免费模型会先弹确认。这些都会变，以弹出的字为准。</p>
+        </div>
+        <div>
+          <strong>用不上</strong>
+          <p>录音还在手机录音机里，没有存成文件。或你只有文字纪要。输入框上的「语音输入」是把你现在说的话填进输入框，不是处理一个已有的录音文件。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="steps">
+    <div class="wrap">
+      <h2>照着做</h2>
+      <ol class="guide">
+        <li>
+          <strong>把录音文件放进「录音」文件夹</strong>
+          <p>一场一个文件夹。超过公开说明里的大小或时长时，先自己裁短，不要指望这一页绕过限制。</p>
+        </li>
+        <li>
+          <strong>点左侧「新建任务」</strong>
+          <p>先不要打字。</p>
+        </li>
+        <li>
+          <strong>选中「录音」文件夹</strong>
+          <p>「选择分组」，再「选择本地文件夹」。旧版本是「选择工作空间」和「打开本地文件夹」。保持「默认权限」。</p>
+        </li>
+        <li id="prompt">
+          <strong>粘贴下面这段，再发送</strong>
+          <p>如果弹出转写确认，先看积分说明。不想用就点拒绝。Q八弟收不到这段录音。它会不会离开你的电脑，看 WorkBuddy 自己的说明和这个确认框。</p>
+          <div class="code">
+            <div class="code-bar">
+              <span>提示词 2026-12-09</span>
+              <button class="btn btn-outline btn-sm" type="button" data-copy="prompt-free">复制提示词</button>
+            </div>
+            <pre id="prompt-free">请把当前分组关联的文件夹里的录音转成文字，并整理纪要。
+只处理这些格式：wav、mp3、m4a、flac、aac、ogg、opus、wma、amr、3gp、mp4、flv。
+不要修改、移动或删除原来的录音。
+
+先给出带时间范围的转写。听不清的地方写「听不清」，不要补一句你猜的话。
+
+再写一份 Word，保存为：录音纪要_日期.docx
+放在同一个文件夹里。
+
+结构：
+主题
+结论
+待办
+
+待办表格的列：
+事项
+负责人
+截止时间
+大致时间位置
+
+录音里没有的负责人或时间，写「录音里没有」，不要编。</pre>
+          </div>
+        </li>
+        <li>
+          <strong>先读转写，再发纪要</strong>
+          <p>产物卡片点「⋯」，打开录音纪要_日期.docx。抽几处「大致时间位置」，对回转写。标了「听不清」的不要在发出去的版本里补成肯定句。转写失败时，公开说明写着会返回失败说明，不要把空白当成完整记录。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>常见问题</h2>
+      <div class="faq">
+        <details>
+          <summary>支持哪些格式？</summary>
+          <p>新建任务栏列出 wav、mp3、m4a、flv、mp4、wma、3gp、amr、aac、ogg、opus、flac。单个不超过 1 GB，不超过 5 小时。以你屏幕上的提示为准。</p>
+        </details>
+        <details>
+          <summary>要额外花积分吗？</summary>
+          <p>公开说明写大约 0.6 积分每分钟，免费模型会先确认。你可以拒绝。页面上的数字不是报价，客户端改了就按客户端。</p>
+        </details>
+        <details>
+          <summary>已经有文字记录呢？</summary>
+          <p>不要再转写一遍。用「会议记录抽出待办」。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap catalog">
+      <h2>接着看</h2>
+      <div class="catalog-list">
+        <a class="catalog-item is-open" href="meeting.html">
+          <span><strong>会议记录抽出待办</strong><p>材料已经是文字时走这一页。</p></span>
+          <span class="badge">进入</span>
+        </a>
+        <a class="catalog-item is-open" href="weekly.html">
+          <span><strong>一周文档收成周报</strong><p>几场录音整理完，再收成一周。</p></span>
+          <span class="badge">进入</span>
+        </a>
+        <a class="catalog-item is-open" href="start.html">
+          <span><strong>第一次用 WorkBuddy 做一件事</strong><p>还不会选文件夹时先看。</p></span>
+          <span class="badge">进入</span>
+        </a>
+        <a class="catalog-item is-open" href="index.html">
+          <span><strong>全部事情</strong><p>回到目录，换一件事。</p></span>
+          <span class="badge">首页</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Q八弟是独立站点，与腾讯、WorkBuddy 没有隶属关系。按钮名按公开说明整理，界面改字时以你屏幕上的为准。</p>
+    <p>提示词在你自己的 WorkBuddy 里运行。Q八弟不接收你的文件。</p>
+    <p class="footer-links"><a href="index.html">首页</a><a href="updates.html">更新记录</a><a href="privacy.html">隐私条款</a></p>
+  </div>
+</footer>
+<p class="toast" role="status" aria-live="polite" aria-hidden="true"></p>
+<script src="js/site.js"></script>
+</body>
+</html>

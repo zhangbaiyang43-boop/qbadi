@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script src="js/theme-init.js"></script>
+<title>WorkBuddy 的 Skill 是什么 | Q八弟</title>
+<meta name="description" content="WorkBuddy 的 Skill 用来扩展一件事的做法。它不是点一下就跑完的按钮。斜杠命令才是你手动发出的快捷方式。先跑通提示词，再考虑写成技能。">
+<link rel="canonical" href="https://qbadi.com/skill.html">
+<meta property="og:title" content="WorkBuddy 的 Skill 是什么">
+<meta property="og:description" content="技能不是点一下就执行的按钮。先分清它和斜杠命令。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://qbadi.com/skill.html">
+<meta property="og:locale" content="zh_CN">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://qbadi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "WorkBuddy 的 Skill 是什么", "item": "https://qbadi.com/skill.html" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "WorkBuddy 的 Skill 是什么",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "zh-CN",
+      "author": { "@type": "Organization", "name": "Q八弟", "url": "https://qbadi.com/" },
+      "publisher": { "@type": "Organization", "name": "Q八弟" },
+      "mainEntityOfPage": "https://qbadi.com/skill.html",
+      "description": "Skill 用来扩展任务能力。它不是点一下就跑完的按钮。斜杠命令才由你手动发出。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "装了 Skill 为什么没有一个执行按钮？",
+          "acceptedAnswer": { "@type": "Answer", "text": "Skill 是交给任务调用的能力，不是你点一下就跑完的按钮。新建任务栏写着：在对话框中选择已安装技能，执行时会调用。斜杠命令才是你自己打出来的快捷方式。" }
+        },
+        {
+          "@type": "Question",
+          "name": "Skill 文件放在哪里？",
+          "acceptedAnswer": { "@type": "Answer", "text": "一个技能通常有一份 SKILL.md。公开文章写的位置有两处：项目里的 .workbuddy/skills/，以及这台电脑用户目录下的 .workbuddy/skills/。客户端如果把文件生成到别处，以它实际写出的位置为准。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#content">跳到内容</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">Q八弟</a>
+    <div class="nav-actions">
+      <a class="nav-link" href="index.html">全部事情</a>
+      <a class="nav-link" href="updates.html">更新记录</a>
+      <button class="btn btn-outline btn-sm" type="button" data-theme-toggle>深色</button>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+  <section class="hero">
+    <div class="wrap">
+      <h1>WorkBuddy 的 Skill 是什么</h1>
+      <p class="lede">技能用来把一件重复的事写成固定做法。它不是「点一下就执行」的按钮。Q八弟不是官方文档，这里也不提供现成的技能包。</p>
+      <p class="note">写于 2026-12-09。入口名称按公开说明整理，你的界面没有这些字时，以屏幕为准。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#steps">从第 1 步开始</a>
+        <button class="btn btn-outline btn-lg" type="button" data-copy="prompt-free" data-scroll="prompt">复制提示词</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>先分清两样东西</h2>
+      <div class="rows">
+        <div>
+          <strong>Skill</strong>
+          <p>新建任务栏写着：技能用于扩展任务能力。在对话框里选择已安装的技能，执行任务时会调用。你要做的是把事情说清楚，不是找一个「运行」大按钮。</p>
+        </div>
+        <div>
+          <strong>斜杠命令</strong>
+          <p>由你手动打出来的快捷方式。和技能不是一回事。技能可以由任务按描述去选用，斜杠命令是你自己发出的。</p>
+        </div>
+        <div>
+          <strong>什么时候再写</strong>
+          <p>同一条提示词你已经原样用过几次，而且结果稳定。在那之前，把提示词留在对应的事情页面里就够了。</p>
+        </div>
+        <div>
+          <strong>用不上</strong>
+          <p>你还不会「新建任务」和「选择分组」。先看第一次使用那一页。不要一开始装很多技能。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="steps">
+    <div class="wrap">
+      <h2>照着做</h2>
+      <ol class="guide">
+        <li>
+          <strong>先找到技能在哪</strong>
+          <p>左侧如果有「专家·技能·连接器」，点进去看技能。输入框里也可能有「选择技能」，或在左下角「+」里。没有这些字就停在这一步，不要猜一个别的菜单。</p>
+        </li>
+        <li>
+          <strong>看已安装的，先别批量添加</strong>
+          <p>只看名字和说明是不是一件具体的事。说明含糊的先不要装。装了不调用，先看这件任务有没有选中文件夹，以及有没有弹出权限确认。</p>
+        </li>
+        <li id="prompt">
+          <strong>要自己写一个，就只写一件事</strong>
+          <p>技能页如果有「添加技能」，公开步骤里写了可以「创建技能」或「上传技能」。找不到这两个字时，新开一条任务，选好文件夹，粘贴下面这段。它应该只写出这一件技能，不要再装别的。</p>
+          <div class="code">
+            <div class="code-bar">
+              <span>提示词 2026-12-09</span>
+              <button class="btn btn-outline btn-sm" type="button" data-copy="prompt-free">复制提示词</button>
+            </div>
+            <pre id="prompt-free">请只创建一个自定义 Skill，只做一件事：把当前文件夹里的文字记录整理成会议待办。
+不要安装其他技能，也不要移动或删除已有文件。
+
+这个 Skill 用到时按这个顺序做：
+1. 只读当前分组里的 txt、md、docx、pdf
+2. 写出主题、结论、待办
+3. 待办只含事项、负责人、截止时间、来源文件名
+4. 记录里没有的信息写「记录里没有」，不要编
+5. 另存为一个新的 docx，不要改原来的文件
+
+写完告诉我这个 Skill 的文件放在哪个路径。先不要用它处理我的文件。</pre>
+          </div>
+          <p class="note">公开文章写的存放位置有两处：项目里的 .workbuddy/skills/，以及这台电脑用户目录下的 .workbuddy/skills/。以它实际写出的路径为准。</p>
+        </li>
+        <li>
+          <strong>看路径，再决定要不要留</strong>
+          <p>对一下它报告的路径是不是上面两处之一，或者是客户端自己生成的目录。说明对不上你要的那一件事，就不要在别的任务里选用它。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>常见问题</h2>
+      <div class="faq">
+        <details>
+          <summary>为什么没有一个「执行技能」按钮？</summary>
+          <p>技能是任务可以调用的做法，不是点一下就跑完的按钮。要手动发一条快捷指令时，用的是斜杠命令，不是技能本身。</p>
+        </details>
+        <details>
+          <summary>文件会放在哪？</summary>
+          <p>常见是一份 SKILL.md。公开文章写在项目的 .workbuddy/skills/，或用户目录的 .workbuddy/skills/。客户端写出别的路径时，以那个路径为准。</p>
+        </details>
+        <details>
+          <summary>这页会给我一个装好的技能吗？</summary>
+          <p>不会。这里只说明它是什么，以及怎么让客户端写一个只做会议待办的技能。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap catalog">
+      <h2>接着看</h2>
+      <div class="catalog-list">
+        <a class="catalog-item is-open" href="what.html">
+          <span><strong>WorkBuddy 是什么</strong><p>先分清任务、分组和产物。</p></span>
+          <span class="badge">进入</span>
+        </a>
+        <a class="catalog-item is-open" href="start.html">
+          <span><strong>第一次用 WorkBuddy 做一件事</strong><p>还没选过文件夹就从这里点。</p></span>
+          <span class="badge">进入</span>
+        </a>
+        <a class="catalog-item is-open" href="weekly.html">
+          <span><strong>一周文档收成周报</strong><p>同一条提示词用顺了，再考虑写成技能。</p></span>
+          <span class="badge">进入</span>
+        </a>
+        <a class="catalog-item is-open" href="index.html">
+          <span><strong>全部事情</strong><p>回到目录，换一件事。</p></span>
+          <span class="badge">首页</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Q八弟是独立站点，与腾讯、WorkBuddy 没有隶属关系。按钮名按公开说明整理，界面改字时以你屏幕上的为准。</p>
+    <p>提示词在你自己的 WorkBuddy 里运行。Q八弟不接收你的文件。</p>
+    <p class="footer-links"><a href="index.html">首页</a><a href="updates.html">更新记录</a><a href="privacy.html">隐私条款</a></p>
+  </div>
+</footer>
+<p class="toast" role="status" aria-live="polite" aria-hidden="true"></p>
+<script src="js/site.js"></script>
+</body>
+</html>

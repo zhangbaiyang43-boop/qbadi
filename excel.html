@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script src="js/theme-init.js"></script>
+<title>WorkBuddy Excel 先检查再汇总 | Q八弟</title>
+<meta name="description" content="用 WorkBuddy 先给 Excel 和 CSV 出一张检查表：空值、疑似重复、不像数字的格子。确认之前不覆盖原来的表，也不要在这一步汇总。">
+<link rel="canonical" href="https://qbadi.com/excel.html">
+<meta property="og:title" content="Excel 先检查再汇总">
+<meta property="og:description" content="先另存一张检查表。确认之前不覆盖原来的表。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://qbadi.com/excel.html">
+<meta property="og:locale" content="zh_CN">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://qbadi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Excel 先检查再汇总", "item": "https://qbadi.com/excel.html" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Excel 先检查再汇总",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "zh-CN",
+      "author": { "@type": "Organization", "name": "Q八弟", "url": "https://qbadi.com/" },
+      "publisher": { "@type": "Organization", "name": "Q八弟" },
+      "mainEntityOfPage": "https://qbadi.com/excel.html",
+      "description": "用 WorkBuddy 先检查表格里的空值、疑似重复和不像数字的格子。这一步不汇总，也不覆盖原表。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这一步会把多张表合成一张吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不会。提示词明确不要汇总，也不要覆盖原来的 xlsx 和 csv。它只另存表格检查_日期.xlsx。你看完检查表，再另开一条任务决定要不要汇总。" }
+        },
+        {
+          "@type": "Question",
+          "name": "空格子会被填成 0 吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "提示词要求空着的字段留空，不要填 0。看不出问题的行，备注写「未发现」，不要写成已经核对无误。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#content">跳到内容</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">Q八弟</a>
+    <div class="nav-actions">
+      <a class="nav-link" href="index.html">全部事情</a>
+      <a class="nav-link" href="updates.html">更新记录</a>
+      <button class="btn btn-outline btn-sm" type="button" data-theme-toggle>深色</button>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Excel 先检查再汇总</h1>
+      <p class="lede">给手头有好几张表、打算合并之前想先看问题的人。这一页只出检查表，不覆盖原表，也不在这一步汇总。</p>
+      <p class="note">写于 2026-12-09。Q八弟不是官方文档。按钮名按公开说明整理。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#steps">从第 1 步开始</a>
+        <button class="btn btn-outline btn-lg" type="button" data-copy="prompt-free" data-scroll="prompt">复制提示词</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>先看这页你用不用得上</h2>
+      <div class="rows">
+        <div>
+          <strong>给谁</strong>
+          <p>文件夹里已经有 xlsx 或 csv，你担心空值、重复列，或数字列里混进了文字。</p>
+        </div>
+        <div>
+          <strong>你会拿到</strong>
+          <p>表格检查_日期.xlsx。列是文件名、工作表名、数据行数、有空值的列、疑似重复的列、不像数字的格子、备注。</p>
+        </div>
+        <div>
+          <strong>先准备</strong>
+          <p>桌面文件夹「表格」。只放要检查的表。原表先留一份副本在别的地方，这一页仍然要求它不要改原表。</p>
+        </div>
+        <div>
+          <strong>用不上</strong>
+          <p>你要的是发票图片做成表。那是发票那一页。你已经决定合并、并且列名已经对齐时，也不要停在检查这一步。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="steps">
+    <div class="wrap">
+      <h2>照着做</h2>
+      <ol class="guide">
+        <li>
+          <strong>把要检查的表放进「表格」</strong>
+          <p>只放 xlsx 和 csv。不要把无关的全年备份放进来，检查结果会混在一起。</p>
+        </li>
+        <li>
+          <strong>点左侧「新建任务」</strong>
+          <p>先不要打字。</p>
+        </li>
+        <li>
+          <strong>选中「表格」文件夹</strong>
+          <p>「选择分组」，再「选择本地文件夹」。旧版本是「选择工作空间」和「打开本地文件夹」。保持「默认权限」。它如果弹出要覆盖某个文件的确认，选取消。</p>
+        </li>
+        <li id="prompt">
+          <strong>粘贴下面这段，再发送</strong>
+          <p>这一步的目标是另一张新表。不要在发送前再加一句「顺便汇总」。</p>
+          <div class="code">
+            <div class="code-bar">
+              <span>提示词 2026-12-09</span>
+              <button class="btn btn-outline btn-sm" type="button" data-copy="prompt-free">复制提示词</button>
+            </div>
+            <pre id="prompt-free">请只读取当前分组关联的文件夹里的 xlsx 和 csv。
+不要修改、覆盖、移动或删除原来的表格。
+不要把这些表汇总成一张总表。这一步只做检查。
+
+另存一张新表：表格检查_日期.xlsx
+放在同一个文件夹里。
+
+列名只要这些：
+文件名
+工作表名
+数据行数
+有空值的列
+疑似重复的列
+不像数字的格子
+备注
+
+空着的字段留空，不要填 0。
+看不出问题的行，备注写「未发现」，不要写成已经核对无误。</pre>
+          </div>
+        </li>
+        <li>
+          <strong>看检查表，再决定要不要汇总</strong>
+          <p>产物卡片点「⋯」，「在默认应用打开」。用 Excel 或 WPS 看备注不是「未发现」的行，打开原表核对。原表的修改时间和大小应没有被这步改掉。要汇总时另开一条任务，并写明不覆盖原文件、另存一个新文件名。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>常见问题</h2>
+      <div class="faq">
+        <details>
+          <summary>为什么这一步不汇总？</summary>
+          <p>空值和看起来像数字的文字还没看过时，汇总会把问题乘进总表。先有检查表，你确认之后再汇总。</p>
+        </details>
+        <details>
+          <summary>「未发现」是不是已经正确？</summary>
+          <p>不是。它只表示这一步没看出问题。备注不要写成已经核对无误。数字仍以你打开的原表为准。</p>
+        </details>
+        <details>
+          <summary>发票图片用这一页吗？</summary>
+          <p>不用。图片和 PDF 发票走「月底发票做成一张 Excel」。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap catalog">
+      <h2>接着看</h2>
+      <div class="catalog-list">
+        <a class="catalog-item is-open" href="fapiao-excel.html">
+          <span><strong>月底发票做成一张 Excel</strong><p>材料是发票图片和 PDF 时走这一页。</p></span>
+          <span class="badge">进入</span>
+        </a>
+        <a class="catalog-item is-open" href="files.html">
+          <span><strong>文件夹先出整理计划</strong><p>表太多、目录也乱时，先出计划。</p></span>
+          <span class="badge">进入</span>
+        </a>
+        <a class="catalog-item is-open" href="start.html">
+          <span><strong>第一次用 WorkBuddy 做一件事</strong><p>还不会选文件夹时先看。</p></span>
+          <span class="badge">进入</span>
+        </a>
+        <a class="catalog-item is-open" href="index.html">
+          <span><strong>全部事情</strong><p>回到目录，换一件事。</p></span>
+          <span class="badge">首页</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Q八弟是独立站点，与腾讯、WorkBuddy 没有隶属关系。按钮名按公开说明整理，界面改字时以你屏幕上的为准。</p>
+    <p>提示词在你自己的 WorkBuddy 里运行。Q八弟不接收你的文件。</p>
+    <p class="footer-links"><a href="index.html">首页</a><a href="updates.html">更新记录</a><a href="privacy.html">隐私条款</a></p>
+  </div>
+</footer>
+<p class="toast" role="status" aria-live="polite" aria-hidden="true"></p>
+<script src="js/site.js"></script>
+</body>
+</html>

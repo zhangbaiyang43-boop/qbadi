@@ -627,6 +627,19 @@ pre {
 .guide strong { display: block; font-size: 16px; }
 .guide p { margin-top: 6px; color: var(--muted-fg); max-width: 68ch; }
 .guide .code { margin-top: 12px; }
+.shot { margin: 14px 0 0; }
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.shot figcaption {
+  margin-top: 8px;
+  color: var(--muted-fg);
+  font-size: 14px;
+}
 
 .faq { border-top: 1px solid var(--border); }
 .faq details { border-bottom: 1px solid var(--border); }

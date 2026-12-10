@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script src="js/theme-init.js"></script>
+<title>WorkBuddy 教师工作台 | Q八弟</title>
+<meta name="description" content="用一段提示词，让 WorkBuddy 在空文件夹里做教师工作台，并在桌面放一个快捷方式。双击打开。课表和待办写在文件夹里。">
+<link rel="canonical" href="https://qbadi.com/teacher-desk.html">
+<meta property="og:title" content="WorkBuddy 教师工作台">
+<meta property="og:description" content="桌面双击打开。记录留在你选中的文件夹，不上传。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://qbadi.com/teacher-desk.html">
+<meta property="og:locale" content="zh_CN">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://qbadi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "WorkBuddy 教师工作台", "item": "https://qbadi.com/teacher-desk.html" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "给老师做一个本地工作台",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "inLanguage": "zh-CN",
+      "author": { "@type": "Organization", "name": "Q八弟", "url": "https://qbadi.com/" },
+      "publisher": { "@type": "Organization", "name": "Q八弟" },
+      "mainEntityOfPage": "https://qbadi.com/teacher-desk.html",
+      "description": "一段提示词在空文件夹里生成教师工作台，并在桌面放快捷方式。数据写在文件夹里。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "双击之后，课表存在哪里？",
+          "acceptedAnswer": { "@type": "Answer", "text": "存在你选中的那个文件夹里的 data/desk.json。不上传。关掉页面再双击桌面上的「教师工作台」，格子里的字还在。清掉浏览器记录也不会清掉这个文件。" }
+        },
+        {
+          "@type": "Question",
+          "name": "提示词要不要改短？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不要改。整段复制。里面是工作台的全部文件，改一个字就可能打不开。" }
+        },
+        {
+          "@type": "Question",
+          "name": "它会把学生名单发出去吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "这一版没有学生名单。只有称呼、科目、课表、待办和备注，都写在本机文件夹里。Q八弟看不到这些内容。" }
+        },
+        {
+          "@type": "Question",
+          "name": "桌面上要允许它新建快捷方式吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "只允许新建名为「教师工作台」的这一个快捷方式。如果它要改桌面上的其他文件，取消。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#content">跳到内容</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">Q八弟</a>
+    <div class="nav-actions">
+      <a class="nav-link" href="index.html">全部事情</a>
+      <a class="nav-link" href="updates.html">更新记录</a>
+      <button class="btn btn-outline btn-sm" type="button" data-theme-toggle>深色</button>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+  <section class="hero">
+    <div class="wrap">
+      <h1>给老师做一个本地工作台</h1>
+      <p class="lede">准备一个空文件夹。粘贴下面这一段，WorkBuddy 会在里面做好教师工作台，并在桌面放一个快捷方式。之后双击快捷方式就打开。课表和待办写在这个文件夹里。</p>
+      <p class="note">写于 2026-12-10。Q八弟不是官方文档。按钮名按公开说明整理，以你屏幕上的字为准。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#steps">从第 1 步开始</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>先看这页你用不用得上</h2>
+      <div class="rows">
+        <div>
+          <strong>给谁</strong>
+          <p>要在自己电脑上留一个每天打开的台面：今天的课、待办、一周课表，以及教案、课件、作业三个文件夹。</p>
+        </div>
+        <div>
+          <strong>你会拿到</strong>
+          <p>桌面上的快捷方式「教师工作台」。双击后打开。记录在文件夹里的 data/desk.json。</p>
+        </div>
+        <div>
+          <strong>先准备</strong>
+          <p>电脑上已经装好 WorkBuddy。桌面新建一个空文件夹，名字用「教师工作台」。不要往里面放文件。</p>
+        </div>
+        <div>
+          <strong>这一版没有</strong>
+          <p>没有学生名单、成绩、座位和随机点名。那些不放进这一段提示词，避免一次做失败，也避免编出假学生。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>这段是从哪里来的</h2>
+      <p>公开仓库里，Homer 是一个单页个人主页，分组清楚，适合每天打开。教师工作台 workstation-teacher 则把「今天的课、课表、待办」放在一起，双击一个文件就能用。两处都没有直接照搬代码。</p>
+      <p>Homer 不能靠双击文件打开，它要另起一个网页服务，配置也不在老师的空文件夹里。workstation-teacher 的记录放在浏览器里，清理浏览数据后课表会丢，也没有单独的桌面快捷方式。这段提示词只留下每天要用的那一层，并把记录改到文件夹里的 data/desk.json。快捷方式双击后，只在本机 127.0.0.1 打开，不上传。</p>
+    </div>
+  </section>
+
+  <section class="section" id="steps">
+    <div class="wrap">
+      <h2>照着做</h2>
+      <ol class="guide">
+        <li>
+          <strong>在桌面建一个空文件夹</strong>
+          <p>在桌面空白处点右键，「新建」，再点「文件夹」。名字改成「教师工作台」。文件夹先空着。</p>
+        </li>
+        <li>
+          <strong>点左侧「新建任务」</strong>
+          <p>先不要打字。</p>
+        </li>
+        <li>
+          <strong>把这个空文件夹选给它</strong>
+          <p>输入框下方点「选择分组」，再点「选择本地文件夹」。地址停在桌面的「教师工作台」，点「选择文件夹」。旧版本是「选择工作空间」和「打开本地文件夹」。你的屏幕如果写「打开」，就点「打开」。</p>
+        </li>
+        <li>
+          <strong>确认仍是「默认权限」</strong>
+          <p>不要点「允许完全访问」。它如果询问能不能在桌面新建快捷方式「教师工作台」，允许这一次。它如果要改桌面上的其他文件，取消。</p>
+        </li>
+        <li id="prompt">
+          <strong>整段粘贴，再发送</strong>
+          <p>这一段比较长，里面是工作台的文件。不要删，也不要改。输入框右下角是向上的箭头时，点这个箭头。你的屏幕如果写着「发送」，就点「发送」。</p>
+          <div class="code">
+            <div class="code-bar">
+              <span>提示词 2026-12-10</span>
+              <button class="btn btn-outline btn-sm" type="button" data-copy="prompt-free">复制提示词</button>
+            </div>
+            <pre id="prompt-free">请只在当前分组关联的这个文件夹里创建教师工作台。
+如果这个文件夹里已经有文件，停下来，不要覆盖，也不要删除。
+
+不要上传任何内容。不要安装软件。不要使用 Docker 或 npm。不要编写老师姓名、学生姓名或示例课表。不要改桌面上的其他文件。只允许在桌面新增一个快捷方式，名称是「教师工作台」。
+
+按下面每个文件名写入全文。不要改逻辑，不要增删功能。start.ps1 保存为 UTF-8，并且带 BOM。其余文件保存为 UTF-8。
+
+===== 文件 open.vbs =====
+Set fso = CreateObject(&quot;Scripting.FileSystemObject&quot;)
+folder = fso.GetParentFolderName(WScript.ScriptFullName)
+ps = &quot;powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File &quot;&quot;&quot; &amp; folder &amp; &quot;\start.ps1&quot;&quot;&quot;
+CreateObject(&quot;Wscript.Shell&quot;).Run ps, 0, False
+
+===== 文件 start.ps1 =====
+$ErrorActionPreference = &quot;Stop&quot;
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$port = 8741
+$prefix = &quot;http://127.0.0.1:$port/&quot;
+$dataDir = Join-Path $root &quot;data&quot;
+$dataFile = Join-Path $dataDir &quot;desk.json&quot;
+$pidFile = Join-Path $dataDir &quot;server.pid&quot;
+
+New-Item -ItemType Directory -Force -Path $dataDir | Out-Null
+foreach ($name in @(&quot;教案&quot;, &quot;课件&quot;, &quot;作业&quot;)) {
+  $dir = Join-Path $root $name
+  if (-not (Test-Path -LiteralPath $dir)) {
+    New-Item -ItemType Directory -Path $dir | Out-Null
+  }
+}
+if (-not (Test-Path -LiteralPath $dataFile)) {
+  $empty = &#x27;{&quot;teacherName&quot;:&quot;&quot;,&quot;subject&quot;:&quot;&quot;,&quot;periodLabels&quot;:[&quot;第1节&quot;,&quot;第2节&quot;,&quot;第3节&quot;,&quot;第4节&quot;,&quot;第5节&quot;,&quot;第6节&quot;],&quot;days&quot;:[&quot;周一&quot;,&quot;周二&quot;,&quot;周三&quot;,&quot;周四&quot;,&quot;周五&quot;],&quot;timetable&quot;:[[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;]],&quot;todos&quot;:[],&quot;note&quot;:&quot;&quot;}&#x27;
+  [System.IO.File]::WriteAllText($dataFile, $empty, (New-Object System.Text.UTF8Encoding $false))
+}
+
+function Open-Desk {
+  $url = &quot;http://127.0.0.1:8741/&quot;
+  $candidates = @(
+    &quot;$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe&quot;,
+    &quot;${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe&quot;,
+    &quot;$env:ProgramFiles\Google\Chrome\Application\chrome.exe&quot;,
+    &quot;${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe&quot;
+  )
+  $browser = $null
+  foreach ($candidate in $candidates) {
+    if ($candidate -and (Test-Path -LiteralPath $candidate)) {
+      $browser = $candidate
+      break
+    }
+  }
+  if ($browser) {
+    Start-Process -FilePath $browser -ArgumentList &quot;--app=$url&quot;
+  } else {
+    Start-Process $url
+  }
+}
+
+function Test-OurServer {
+  try {
+    $client = New-Object System.Net.WebClient
+    $client.Encoding = [System.Text.Encoding]::UTF8
+    $text = $client.DownloadString(&quot;http://127.0.0.1:8741/api/health&quot;)
+    return $text -match &quot;qbadi-teacher-desk&quot;
+  } catch {
+    return $false
+  }
+}
+
+if (Test-OurServer) {
+  Open-Desk
+  exit 0
+}
+
+$listener = New-Object System.Net.HttpListener
+$listener.Prefixes.Add($prefix)
+try {
+  $listener.Start()
+} catch {
+  $ws = New-Object -ComObject WScript.Shell
+  $ws.Popup(&quot;8741 端口被别的程序占用，教师工作台没有打开。&quot;, 0, &quot;教师工作台&quot;, 48) | Out-Null
+  exit 1
+}
+
+Set-Content -LiteralPath $pidFile -Value $PID -Encoding ASCII
+
+function Send-Bytes($context, $status, $type, $bytes) {
+  $response = $context.Response
+  $response.StatusCode = $status
+  $response.ContentType = $type
+  $response.Headers.Add(&quot;Cache-Control&quot;, &quot;no-store&quot;)
+  $response.ContentLength64 = $bytes.Length
+  $response.OutputStream.Write($bytes, 0, $bytes.Length)
+  $response.Close()
+}
+
+function Send-Text($context, $status, $type, $text) {
+  $bytes = [System.Text.Encoding]::UTF8.GetBytes($text)
+  Send-Bytes $context $status $type $bytes
+}
+
+Open-Desk
+
+try {
+  while ($listener.IsListening) {
+    $context = $listener.GetContext()
+    $request = $context.Request
+    $path = $request.Url.AbsolutePath
+    $method = $request.HttpMethod
+    try {
+      if ($path -eq &quot;/api/health&quot; -and $method -eq &quot;GET&quot;) {
+        Send-Text $context 200 &quot;application/json; charset=utf-8&quot; &#x27;{&quot;app&quot;:&quot;qbadi-teacher-desk&quot;}&#x27;
+        continue
+      }
+      if ($path -eq &quot;/api/desk&quot; -and $method -eq &quot;GET&quot;) {
+        $raw = [System.IO.File]::ReadAllText($dataFile, [System.Text.Encoding]::UTF8)
+        Send-Text $context 200 &quot;application/json; charset=utf-8&quot; $raw
+        continue
+      }
+      if ($path -eq &quot;/api/desk&quot; -and $method -eq &quot;POST&quot;) {
+        $reader = New-Object System.IO.StreamReader($request.InputStream, [System.Text.Encoding]::UTF8)
+        $body = $reader.ReadToEnd()
+        $reader.Close()
+        if ($body.Length -gt 500000) {
+          Send-Text $context 413 &quot;text/plain; charset=utf-8&quot; &quot;too large&quot;
+          continue
+        }
+        $null = $body | ConvertFrom-Json
+        $tmp = &quot;$dataFile.tmp&quot;
+        [System.IO.File]::WriteAllText($tmp, $body, (New-Object System.Text.UTF8Encoding $false))
+        Move-Item -LiteralPath $tmp -Destination $dataFile -Force
+        Send-Text $context 200 &quot;application/json; charset=utf-8&quot; &#x27;{&quot;ok&quot;:true}&#x27;
+        continue
+      }
+      if ($path -eq &quot;/api/open&quot; -and $method -eq &quot;POST&quot;) {
+        $reader = New-Object System.IO.StreamReader($request.InputStream, [System.Text.Encoding]::UTF8)
+        $body = $reader.ReadToEnd()
+        $reader.Close()
+        $payload = $body | ConvertFrom-Json
+        $name = [string]$payload.name
+        if (@(&quot;教案&quot;, &quot;课件&quot;, &quot;作业&quot;) -notcontains $name) {
+          Send-Text $context 400 &quot;text/plain; charset=utf-8&quot; &quot;no&quot;
+          continue
+        }
+        $dir = Join-Path $root $name
+        if (-not (Test-Path -LiteralPath $dir)) {
+          New-Item -ItemType Directory -Path $dir | Out-Null
+        }
+        Start-Process explorer.exe -ArgumentList &quot;`&quot;$dir`&quot;&quot;
+        Send-Text $context 200 &quot;application/json; charset=utf-8&quot; &#x27;{&quot;ok&quot;:true}&#x27;
+        continue
+      }
+      $rel = &quot;index.html&quot;
+      $type = &quot;text/html; charset=utf-8&quot;
+      if ($path -eq &quot;/desk.css&quot;) {
+        $rel = &quot;desk.css&quot;
+        $type = &quot;text/css; charset=utf-8&quot;
+      } elseif ($path -eq &quot;/app.js&quot;) {
+        $rel = &quot;app.js&quot;
+        $type = &quot;text/javascript; charset=utf-8&quot;
+      } elseif ($path -ne &quot;/&quot; -and $path -ne &quot;/index.html&quot;) {
+        Send-Text $context 404 &quot;text/plain; charset=utf-8&quot; &quot;not found&quot;
+        continue
+      }
+      $file = Join-Path $root $rel
+      $bytes = [System.IO.File]::ReadAllBytes($file)
+      Send-Bytes $context 200 $type $bytes
+    } catch {
+      try { Send-Text $context 500 &quot;text/plain; charset=utf-8&quot; &quot;error&quot; } catch {}
+    }
+  }
+} finally {
+  if ($listener.IsListening) { $listener.Stop() }
+  if (Test-Path -LiteralPath $pidFile) { Remove-Item -LiteralPath $pidFile -Force }
+}
+
+===== 文件 index.html =====
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;教师工作台&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;desk.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class=&quot;top&quot;&gt;
+  &lt;div&gt;
+    &lt;p class=&quot;kicker&quot; id=&quot;todayLabel&quot;&gt;今天&lt;/p&gt;
+    &lt;h1&gt;教师工作台&lt;/h1&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;who&quot;&gt;
+    &lt;label&gt;怎么称呼&lt;input id=&quot;teacherName&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;
+    &lt;label&gt;教哪一科&lt;input id=&quot;subject&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+&lt;main class=&quot;layout&quot;&gt;
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;今天的课&lt;/h2&gt;
+    &lt;ul class=&quot;classes&quot; id=&quot;todayClasses&quot;&gt;&lt;/ul&gt;
+    &lt;h2&gt;待办&lt;/h2&gt;
+    &lt;form class=&quot;add&quot; id=&quot;todoForm&quot;&gt;
+      &lt;input id=&quot;todoText&quot; placeholder=&quot;写一条，例如备课或批改&quot; autocomplete=&quot;off&quot;&gt;
+      &lt;button type=&quot;submit&quot;&gt;添加&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;ul class=&quot;todos&quot; id=&quot;todos&quot;&gt;&lt;/ul&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;本周课表&lt;/h2&gt;
+    &lt;p class=&quot;hint&quot;&gt;点格子直接改。内容写进这个文件夹里的 data/desk.json，不上传。&lt;/p&gt;
+    &lt;div class=&quot;grid&quot; id=&quot;grid&quot;&gt;&lt;/div&gt;
+  &lt;/section&gt;
+  &lt;aside class=&quot;card&quot;&gt;
+    &lt;h2&gt;文件夹&lt;/h2&gt;
+    &lt;div class=&quot;folders&quot;&gt;
+      &lt;button type=&quot;button&quot; data-open=&quot;教案&quot;&gt;教案&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-open=&quot;课件&quot;&gt;课件&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-open=&quot;作业&quot;&gt;作业&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;h2&gt;备注&lt;/h2&gt;
+    &lt;textarea id=&quot;note&quot; rows=&quot;8&quot; placeholder=&quot;只留在这台电脑上&quot;&gt;&lt;/textarea&gt;
+    &lt;p class=&quot;status&quot; id=&quot;status&quot;&gt;记录在 data/desk.json&lt;/p&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;
+&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+===== 文件 desk.css =====
+:root {
+  color-scheme: light;
+  --ink: #161616;
+  --muted: #5f5a54;
+  --line: #e4dfd6;
+  --paper: #f3f0e8;
+  --card: #fffcf8;
+  --amber: #8a5a12;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif;
+}
+button, input, textarea { font: inherit; color: inherit; }
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 8px;
+}
+.kicker { margin: 0 0 4px; color: var(--muted); font-size: 14px; }
+h1 { margin: 0; font-size: 32px; font-weight: 650; letter-spacing: -0.03em; }
+h2 { margin: 0 0 12px; font-size: 16px; }
+.who { display: flex; gap: 12px; }
+.who label { display: grid; gap: 4px; color: var(--muted); font-size: 13px; }
+.who input, .add input, textarea, .cell input {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.who input { width: 140px; }
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 24px 40px;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) 220px;
+  gap: 16px;
+  align-items: start;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+.hint, .status, .empty { color: var(--muted); font-size: 14px; }
+.classes, .todos { list-style: none; margin: 0 0 18px; padding: 0; }
+.classes li, .todos li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.classes li:first-child, .todos li:first-child { border-top: 0; }
+.add { display: flex; gap: 8px; margin-bottom: 8px; }
+.add input { flex: 1; min-width: 0; }
+.add button, .folders button, .todos button {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.todos button, .folders button {
+  background: #fff;
+  color: var(--ink);
+}
+.folders { display: grid; gap: 8px; margin-bottom: 18px; }
+textarea { width: 100%; resize: vertical; }
+.grid {
+  display: grid;
+  grid-template-columns: 72px repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.head, .period {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  font-size: 13px;
+}
+.head.is-today { background: var(--ink); color: #fff; border-radius: 10px; }
+.period { color: var(--muted); }
+.cell input { width: 100%; min-width: 0; }
+.status.is-busy { color: var(--amber); }
+@media (max-width: 980px) {
+  .top, .layout { display: block; }
+  .who { margin-top: 16px; }
+  .card { margin-bottom: 16px; }
+}
+
+===== 文件 app.js =====
+(function () {
+  var state = null;
+  var timer = 0;
+  var status = document.getElementById(&quot;status&quot;);
+
+  function blank() {
+    return {
+      teacherName: &quot;&quot;,
+      subject: &quot;&quot;,
+      periodLabels: [&quot;第1节&quot;, &quot;第2节&quot;, &quot;第3节&quot;, &quot;第4节&quot;, &quot;第5节&quot;, &quot;第6节&quot;],
+      days: [&quot;周一&quot;, &quot;周二&quot;, &quot;周三&quot;, &quot;周四&quot;, &quot;周五&quot;],
+      timetable: [
+        [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+        [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+        [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+        [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+        [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;],
+        [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;]
+      ],
+      todos: [],
+      note: &quot;&quot;
+    };
+  }
+
+  function repair(data) {
+    var base = blank();
+    if (!data || typeof data !== &quot;object&quot;) return base;
+    base.teacherName = String(data.teacherName || &quot;&quot;);
+    base.subject = String(data.subject || &quot;&quot;);
+    base.note = String(data.note || &quot;&quot;);
+    if (Array.isArray(data.todos)) {
+      base.todos = data.todos.filter(function (item) {
+        return item &amp;&amp; typeof item.text === &quot;string&quot;;
+      }).map(function (item) {
+        return {
+          id: String(item.id || Math.random().toString(36).slice(2)),
+          text: item.text,
+          done: !!item.done
+        };
+      });
+    }
+    if (Array.isArray(data.timetable) &amp;&amp; data.timetable.length === 6) {
+      base.timetable = data.timetable.map(function (row) {
+        return [0, 1, 2, 3, 4].map(function (index) {
+          return String((row &amp;&amp; row[index]) || &quot;&quot;);
+        });
+      });
+    }
+    return base;
+  }
+
+  function setStatus(text, busy) {
+    status.textContent = text;
+    status.className = busy ? &quot;status is-busy&quot; : &quot;status&quot;;
+  }
+
+  function scheduleSave() {
+    setStatus(&quot;正在写入 data/desk.json&quot;, true);
+    window.clearTimeout(timer);
+    timer = window.setTimeout(save, 250);
+  }
+
+  function save() {
+    fetch(&quot;/api/desk&quot;, {
+      method: &quot;POST&quot;,
+      headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+      body: JSON.stringify(state)
+    }).then(function (res) {
+      if (!res.ok) throw new Error(&quot;save&quot;);
+      setStatus(&quot;已写入 data/desk.json&quot;, false);
+    }).catch(function () {
+      setStatus(&quot;没写进去。关掉窗口，再双击桌面上的「教师工作台」。&quot;, true);
+    });
+  }
+
+  function weekdayIndex() {
+    var day = new Date().getDay();
+    if (day === 0 || day === 6) return -1;
+    return day - 1;
+  }
+
+  function renderToday() {
+    var label = document.getElementById(&quot;todayLabel&quot;);
+    var now = new Date();
+    var names = [&quot;星期日&quot;, &quot;星期一&quot;, &quot;星期二&quot;, &quot;星期三&quot;, &quot;星期四&quot;, &quot;星期五&quot;, &quot;星期六&quot;];
+    label.textContent = now.getFullYear() + &quot;年&quot; + (now.getMonth() + 1) + &quot;月&quot; + now.getDate() + &quot;日 &quot; + names[now.getDay()];
+    var list = document.getElementById(&quot;todayClasses&quot;);
+    var index = weekdayIndex();
+    list.innerHTML = &quot;&quot;;
+    if (index &lt; 0) {
+      list.innerHTML = &quot;&lt;li class=\&quot;empty\&quot;&gt;今天是周末。课表从周一排到周五。&lt;/li&gt;&quot;;
+      return;
+    }
+    var found = false;
+    state.timetable.forEach(function (row, period) {
+      var text = row[index].trim();
+      if (!text) return;
+      found = true;
+      var li = document.createElement(&quot;li&quot;);
+      li.textContent = state.periodLabels[period] + &quot;  &quot; + text;
+      list.appendChild(li);
+    });
+    if (!found) {
+      list.innerHTML = &quot;&lt;li class=\&quot;empty\&quot;&gt;今天的课还没填。到右侧课表里写。&lt;/li&gt;&quot;;
+    }
+  }
+
+  function renderTodos() {
+    var list = document.getElementById(&quot;todos&quot;);
+    list.innerHTML = &quot;&quot;;
+    if (!state.todos.length) {
+      list.innerHTML = &quot;&lt;li class=\&quot;empty\&quot;&gt;还没有待办。&lt;/li&gt;&quot;;
+      return;
+    }
+    state.todos.forEach(function (item) {
+      var li = document.createElement(&quot;li&quot;);
+      var box = document.createElement(&quot;input&quot;);
+      box.type = &quot;checkbox&quot;;
+      box.checked = item.done;
+      box.addEventListener(&quot;change&quot;, function () {
+        item.done = box.checked;
+        scheduleSave();
+      });
+      var span = document.createElement(&quot;span&quot;);
+      span.textContent = item.text;
+      if (item.done) span.style.color = &quot;#5f5a54&quot;;
+      var del = document.createElement(&quot;button&quot;);
+      del.type = &quot;button&quot;;
+      del.textContent = &quot;删除&quot;;
+      del.addEventListener(&quot;click&quot;, function () {
+        state.todos = state.todos.filter(function (todo) { return todo.id !== item.id; });
+        renderTodos();
+        scheduleSave();
+      });
+      li.appendChild(box);
+      li.appendChild(span);
+      li.appendChild(del);
+      list.appendChild(li);
+    });
+  }
+
+  function renderGrid() {
+    var grid = document.getElementById(&quot;grid&quot;);
+    var today = weekdayIndex();
+    grid.innerHTML = &quot;&quot;;
+    var corner = document.createElement(&quot;div&quot;);
+    grid.appendChild(corner);
+    state.days.forEach(function (day, index) {
+      var head = document.createElement(&quot;div&quot;);
+      head.className = &quot;head&quot; + (index === today ? &quot; is-today&quot; : &quot;&quot;);
+      head.textContent = day;
+      grid.appendChild(head);
+    });
+    state.timetable.forEach(function (row, period) {
+      var label = document.createElement(&quot;div&quot;);
+      label.className = &quot;period&quot;;
+      label.textContent = state.periodLabels[period];
+      grid.appendChild(label);
+      row.forEach(function (value, day) {
+        var cell = document.createElement(&quot;div&quot;);
+        cell.className = &quot;cell&quot;;
+        var input = document.createElement(&quot;input&quot;);
+        input.value = value;
+        input.setAttribute(&quot;aria-label&quot;, state.days[day] + state.periodLabels[period]);
+        input.addEventListener(&quot;input&quot;, function () {
+          state.timetable[period][day] = input.value;
+          renderToday();
+          scheduleSave();
+        });
+        cell.appendChild(input);
+        grid.appendChild(cell);
+      });
+    });
+  }
+
+  function render() {
+    document.getElementById(&quot;teacherName&quot;).value = state.teacherName;
+    document.getElementById(&quot;subject&quot;).value = state.subject;
+    document.getElementById(&quot;note&quot;).value = state.note;
+    renderToday();
+    renderTodos();
+    renderGrid();
+  }
+
+  document.getElementById(&quot;teacherName&quot;).addEventListener(&quot;input&quot;, function (event) {
+    state.teacherName = event.target.value;
+    scheduleSave();
+  });
+  document.getElementById(&quot;subject&quot;).addEventListener(&quot;input&quot;, function (event) {
+    state.subject = event.target.value;
+    scheduleSave();
+  });
+  document.getElementById(&quot;note&quot;).addEventListener(&quot;input&quot;, function (event) {
+    state.note = event.target.value;
+    scheduleSave();
+  });
+  document.getElementById(&quot;todoForm&quot;).addEventListener(&quot;submit&quot;, function (event) {
+    event.preventDefault();
+    var input = document.getElementById(&quot;todoText&quot;);
+    var text = input.value.trim();
+    if (!text) return;
+    state.todos.push({ id: Math.random().toString(36).slice(2), text: text, done: false });
+    input.value = &quot;&quot;;
+    renderTodos();
+    scheduleSave();
+  });
+  document.querySelectorAll(&quot;[data-open]&quot;).forEach(function (button) {
+    button.addEventListener(&quot;click&quot;, function () {
+      var name = button.getAttribute(&quot;data-open&quot;);
+      fetch(&quot;/api/open&quot;, {
+        method: &quot;POST&quot;,
+        headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+        body: JSON.stringify({ name: name })
+      }).then(function (res) {
+        if (!res.ok) throw new Error(&quot;open&quot;);
+        setStatus(&quot;已打开「&quot; + name + &quot;」文件夹&quot;, false);
+      }).catch(function () {
+        setStatus(&quot;文件夹没有打开。&quot;, true);
+      });
+    });
+  });
+
+  fetch(&quot;/api/desk&quot;, { cache: &quot;no-store&quot; }).then(function (res) {
+    if (!res.ok) throw new Error(&quot;load&quot;);
+    return res.json();
+  }).then(function (data) {
+    state = repair(data);
+    render();
+    setStatus(&quot;记录在 data/desk.json&quot;, false);
+  }).catch(function () {
+    state = blank();
+    render();
+    setStatus(&quot;没读到 data/desk.json。请双击桌面上的「教师工作台」。&quot;, true);
+  });
+})();
+
+文件写完后，再做这三件事：
+1. 确认文件夹里有子文件夹「教案」「课件」「作业」。没有就建空文件夹。
+2. 在桌面创建快捷方式「教师工作台」。目标是本机的 wscript.exe，参数是这个文件夹里的 open.vbs。起始位置是这个文件夹。图标可以用 shell32.dll,13。快捷方式不要只放在文件夹里。
+3. 用这个快捷方式启动一次。确认 http://127.0.0.1:8741/api/health 的返回里有 qbadi-teacher-desk。
+
+做完只回复两句：快捷方式的名字，以及记录文件是 data/desk.json。不要留下示例数据。</pre>
+          </div>
+        </li>
+        <li>
+          <strong>双击桌面上的快捷方式</strong>
+          <p>做完后，桌面应多出一个「教师工作台」。双击的是快捷方式，不是刚才那个文件夹。打开后先是空的。点课表格子写上班级和科目，添加一条待办，再关掉窗口。</p>
+          <p>再双击一次。格子和待办还在，就说明记在文件夹里了。文件是「教师工作台」文件夹中的 data/desk.json。教案、课件、作业三个按钮会打开同名的子文件夹。</p>
+          <p>如果系统问这个程序能不能访问网络，只勾专用网络。页面只从本机 127.0.0.1 打开，不上传。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>常见问题</h2>
+      <div class="faq">
+        <details>
+          <summary>双击之后，课表存在哪里？</summary>
+          <p>存在你选中的那个文件夹里的 data/desk.json。不上传。关掉页面再双击桌面上的「教师工作台」，格子里的字还在。清掉浏览器记录也不会清掉这个文件。</p>
+        </details>
+        <details>
+          <summary>提示词要不要改短？</summary>
+          <p>不要改。整段复制。里面是工作台的全部文件，改一个字就可能打不开。</p>
+        </details>
+        <details>
+          <summary>它会把学生名单发出去吗？</summary>
+          <p>这一版没有学生名单。只有称呼、科目、课表、待办和备注，都写在本机文件夹里。Q八弟看不到这些内容。</p>
+        </details>
+        <details>
+          <summary>桌面上要允许它新建快捷方式吗？</summary>
+          <p>只允许新建名为「教师工作台」的这一个快捷方式。如果它要改桌面上的其他文件，取消。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap catalog">
+      <h2>接着看</h2>
+      <div class="catalog-list">
+        <a class="catalog-item is-open" href="files.html">
+          <span><strong>文件保存在哪</strong><p>产物在你选中的文件夹。这个工作台也是。</p></span>
+          <span class="badge">进入</span>
+        </a>
+        <a class="catalog-item is-open" href="start.html">
+          <span><strong>WorkBuddy 怎么用</strong><p>新建任务、选择分组、默认权限。</p></span>
+          <span class="badge">进入</span>
+        </a>
+        <a class="catalog-item is-open" href="weekly.html">
+          <span><strong>周报自动生成</strong><p>要交出去的文字，不是这个每天打开的台面。</p></span>
+          <span class="badge">进入</span>
+        </a>
+        <a class="catalog-item is-open" href="index.html">
+          <span><strong>全部事情</strong><p>回到目录，换一件事。</p></span>
+          <span class="badge">首页</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Q八弟是独立站点，与腾讯、WorkBuddy 没有隶属关系。按钮名按公开说明整理，界面改字时以你屏幕上的为准。</p>
+    <p>提示词在你自己的 WorkBuddy 里运行。Q八弟不接收你的文件。</p>
+    <p class="footer-links"><a href="index.html">首页</a><a href="updates.html">更新记录</a><a href="privacy.html">隐私条款</a></p>
+  </div>
+</footer>
+<p class="toast" role="status" aria-live="polite" aria-hidden="true"></p>
+<script src="js/site.js"></script>
+</body>
+</html>

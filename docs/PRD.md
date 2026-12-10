@@ -33,6 +33,7 @@
 - `/meeting.html` WorkBuddy 怎么做会议纪要。不是腾讯会议
 - `/audio.html` WorkBuddy 录音转文字
 - `/files.html` WorkBuddy 文件保存在哪
+- `/teacher-desk.html` 教师工作台。空文件夹、桌面快捷方式、记录在 data/desk.json。这一版没有学生名单
 - `/updates.html` 更新记录
 - `/privacy.html` 隐私条款
 - `/llms.txt` 给检索用的页面清单

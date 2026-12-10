@@ -15,6 +15,6 @@
 - [WorkBuddy 怎么做会议纪要](https://qbadi.com/meeting.html): 文字记录，不是腾讯会议，录音不在这页
 - [WorkBuddy 录音转文字](https://qbadi.com/audio.html): 已存好的录音。格式和积分以客户端说明为准
 - [WorkBuddy 文件保存在哪](https://qbadi.com/files.html): 在你选中的文件夹。明确说可以移动之前不移动
-- [WorkBuddy 教师工作台](https://qbadi.com/teacher-desk.html): 空文件夹里生成课表和待办，桌面快捷方式打开，记录不上传
+- [WorkBuddy 教师工作台](https://qbadi.com/teacher-desk.html): 空文件夹里生成课表和待办，双击 bat 打开，记录不上传
 - [更新记录](https://qbadi.com/updates.html): 页面改了什么
 - [隐私条款](https://qbadi.com/privacy.html): 不接收文件，访问计入 GoatCounter

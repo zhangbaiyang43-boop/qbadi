@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#ffffff">
 <script src="js/theme-init.js"></script>
 <title>WorkBuddy 教师工作台 | Q八弟</title>
-<meta name="description" content="用一段提示词，让 WorkBuddy 在空文件夹里做教师工作台，并在桌面放一个快捷方式。双击打开。课表和待办写在文件夹里。">
+<meta name="description" content="用一段提示词，让 WorkBuddy 在空文件夹里做教师工作台。双击「打开教师工作台.bat」就打开。课表和待办写在文件夹里。">
 <link rel="canonical" href="https://qbadi.com/teacher-desk.html">
 <meta property="og:title" content="WorkBuddy 教师工作台">
-<meta property="og:description" content="桌面双击打开。记录留在你选中的文件夹，不上传。">
+<meta property="og:description" content="双击文件夹里的 bat 打开。记录留在你选中的文件夹，不上传。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://qbadi.com/teacher-desk.html">
 <meta property="og:locale" content="zh_CN">
@@ -34,7 +34,7 @@
       "author": { "@type": "Organization", "name": "Q八弟", "url": "https://qbadi.com/" },
       "publisher": { "@type": "Organization", "name": "Q八弟" },
       "mainEntityOfPage": "https://qbadi.com/teacher-desk.html",
-      "description": "一段提示词在空文件夹里生成教师工作台，并在桌面放快捷方式。数据写在文件夹里。"
+      "description": "一段提示词在空文件夹里生成教师工作台。双击打开教师工作台.bat。数据写在文件夹里。"
     },
     {
       "@type": "FAQPage",
@@ -42,7 +42,7 @@
         {
           "@type": "Question",
           "name": "双击之后，课表存在哪里？",
-          "acceptedAnswer": { "@type": "Answer", "text": "存在你选中的那个文件夹里的 data/desk.json。不上传。关掉页面再双击桌面上的「教师工作台」，格子里的字还在。清掉浏览器记录也不会清掉这个文件。" }
+          "acceptedAnswer": { "@type": "Answer", "text": "存在你选中的那个文件夹里的 data/desk.json。不上传。关掉页面再双击「打开教师工作台.bat」，格子里的字还在。清掉浏览器记录也不会清掉这个文件。" }
         },
         {
           "@type": "Question",
@@ -56,8 +56,8 @@
         },
         {
           "@type": "Question",
-          "name": "桌面上要允许它新建快捷方式吗？",
-          "acceptedAnswer": { "@type": "Answer", "text": "只允许新建名为「教师工作台」的这一个快捷方式。如果它要改桌面上的其他文件，取消。" }
+          "name": "为什么不要做桌面快捷方式？",
+          "acceptedAnswer": { "@type": "Answer", "text": "指向 wscript 的快捷方式会被火绒当成 TrojanDownloader/LNK.Agent 删掉。打开方式是双击文件夹里的「打开教师工作台.bat」。想放在桌面，把这个 bat 文件复制过去，不要新建快捷方式。" }
         }
       ]
     }
@@ -82,7 +82,7 @@
   <section class="hero">
     <div class="wrap">
       <h1>给老师做一个本地工作台</h1>
-      <p class="lede">准备一个空文件夹。粘贴下面这一段，WorkBuddy 会在里面做好教师工作台，并在桌面放一个快捷方式。之后双击快捷方式就打开。课表和待办写在这个文件夹里。</p>
+      <p class="lede">准备一个空文件夹。粘贴下面这一段，WorkBuddy 会在里面做好教师工作台。之后双击文件夹里的「打开教师工作台.bat」就打开。课表和待办写在这个文件夹里。</p>
       <p class="note">写于 2026-12-10。Q八弟不是官方文档。按钮名按公开说明整理，以你屏幕上的字为准。</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="#steps">从第 1 步开始</a>
@@ -100,7 +100,7 @@
         </div>
         <div>
           <strong>你会拿到</strong>
-          <p>桌面上的快捷方式「教师工作台」。双击后打开。记录在文件夹里的 data/desk.json。</p>
+          <p>文件夹里的「打开教师工作台.bat」。双击后打开。记录在文件夹里的 data/desk.json。</p>
         </div>
         <div>
           <strong>先准备</strong>
@@ -118,7 +118,25 @@
     <div class="wrap">
       <h2>这段是从哪里来的</h2>
       <p>公开仓库里，Homer 是一个单页个人主页，分组清楚，适合每天打开。教师工作台 workstation-teacher 则把「今天的课、课表、待办」放在一起，双击一个文件就能用。两处都没有直接照搬代码。</p>
-      <p>Homer 不能靠双击文件打开，它要另起一个网页服务，配置也不在老师的空文件夹里。workstation-teacher 的记录放在浏览器里，清理浏览数据后课表会丢，也没有单独的桌面快捷方式。这段提示词只留下每天要用的那一层，并把记录改到文件夹里的 data/desk.json。快捷方式双击后，只在本机 127.0.0.1 打开，不上传。</p>
+      <p>Homer 不能靠双击文件打开，它要另起一个网页服务，配置也不在老师的空文件夹里。workstation-teacher 的记录放在浏览器里，清理浏览数据后课表会丢。这段提示词只留下每天要用的那一层，并把记录改到文件夹里的 data/desk.json。双击 bat 后，只在本机 127.0.0.1 打开，不上传。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>快捷方式已经被安全软件删掉</h2>
+      <p>文件夹里的页面还在，不要从隔离区恢复那个 .lnk，也不要右键「发送到桌面快捷方式」。在「教师工作台」文件夹里新建一个文本文件，把下面四行保存成「打开教师工作台.bat」，再双击它。</p>
+      <div class="code">
+        <div class="code-bar">
+          <span>打开用的按钮</span>
+          <button class="btn btn-outline btn-sm" type="button" data-copy="prompt-bat">复制这四行</button>
+        </div>
+        <pre id="prompt-bat">@echo off
+cd /d "%~dp0"
+echo 教师工作台正在打开。不要关闭这个窗口，关掉后页面会停。
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0start.ps1"</pre>
+      </div>
+      <p>黑窗口留着。浏览器打开后就可以用。想从桌面进，把这个 bat 文件复制到桌面。</p>
     </div>
   </section>
 
@@ -140,7 +158,7 @@
         </li>
         <li>
           <strong>确认仍是「默认权限」</strong>
-          <p>不要点「允许完全访问」。它如果询问能不能在桌面新建快捷方式「教师工作台」，允许这一次。它如果要改桌面上的其他文件，取消。</p>
+          <p>不要点「允许完全访问」。它如果要在桌面新建快捷方式，取消。打开工作台不需要快捷方式。</p>
         </li>
         <li id="prompt">
           <strong>整段粘贴，再发送</strong>
@@ -153,15 +171,15 @@
             <pre id="prompt-free">请只在当前分组关联的这个文件夹里创建教师工作台。
 如果这个文件夹里已经有文件，停下来，不要覆盖，也不要删除。
 
-不要上传任何内容。不要安装软件。不要使用 Docker 或 npm。不要编写老师姓名、学生姓名或示例课表。不要改桌面上的其他文件。只允许在桌面新增一个快捷方式，名称是「教师工作台」。
+不要上传任何内容。不要安装软件。不要使用 Docker 或 npm。不要编写老师姓名、学生姓名或示例课表。不要在桌面创建任何文件，也不要创建 .lnk 快捷方式，不要调用 wscript.exe。
 
 按下面每个文件名写入全文。不要改逻辑，不要增删功能。start.ps1 保存为 UTF-8，并且带 BOM。其余文件保存为 UTF-8。
 
-===== 文件 open.vbs =====
-Set fso = CreateObject(&quot;Scripting.FileSystemObject&quot;)
-folder = fso.GetParentFolderName(WScript.ScriptFullName)
-ps = &quot;powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File &quot;&quot;&quot; &amp; folder &amp; &quot;\start.ps1&quot;&quot;&quot;
-CreateObject(&quot;Wscript.Shell&quot;).Run ps, 0, False
+===== 文件 打开教师工作台.bat =====
+@echo off
+cd /d "%~dp0"
+echo 教师工作台正在打开。不要关闭这个窗口，关掉后页面会停。
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0start.ps1"
 
 ===== 文件 start.ps1 =====
 $ErrorActionPreference = &quot;Stop&quot;
@@ -233,6 +251,7 @@ try {
 }
 
 Set-Content -LiteralPath $pidFile -Value $PID -Encoding ASCII
+Write-Host "教师工作台已打开。不要关闭这个窗口，关掉后页面会停。"
 
 function Send-Bytes($context, $status, $type, $bytes) {
   $response = $context.Response
@@ -550,7 +569,7 @@ textarea { width: 100%; resize: vertical; }
       if (!res.ok) throw new Error(&quot;save&quot;);
       setStatus(&quot;已写入 data/desk.json&quot;, false);
     }).catch(function () {
-      setStatus(&quot;没写进去。关掉窗口，再双击桌面上的「教师工作台」。&quot;, true);
+      setStatus(&quot;没写进去。关掉黑窗口，再双击「打开教师工作台.bat」。&quot;, true);
     });
   }
 
@@ -711,22 +730,22 @@ textarea { width: 100%; resize: vertical; }
   }).catch(function () {
     state = blank();
     render();
-    setStatus(&quot;没读到 data/desk.json。请双击桌面上的「教师工作台」。&quot;, true);
+    setStatus(&quot;没读到 data/desk.json。请双击「打开教师工作台.bat」。&quot;, true);
   });
 })();
 
-文件写完后，再做这三件事：
-1. 确认文件夹里有子文件夹「教案」「课件」「作业」。没有就建空文件夹。
-2. 在桌面创建快捷方式「教师工作台」。目标是本机的 wscript.exe，参数是这个文件夹里的 open.vbs。起始位置是这个文件夹。图标可以用 shell32.dll,13。快捷方式不要只放在文件夹里。
-3. 用这个快捷方式启动一次。确认 http://127.0.0.1:8741/api/health 的返回里有 qbadi-teacher-desk。
+文件写完后，再做这两件事：
+1. 确认文件夹里有子文件夹「教案」「课件」「作业」。没有就建空文件夹。如果文件夹里有 open.vbs，删掉它。
+2. 双击「打开教师工作台.bat」启动一次。确认 http://127.0.0.1:8741/api/health 的返回里有 qbadi-teacher-desk。不要创建快捷方式。
 
-做完只回复两句：快捷方式的名字，以及记录文件是 data/desk.json。不要留下示例数据。</pre>
+做完只回复两句：双击的文件名，以及记录文件是 data/desk.json。不要留下示例数据。</pre>
           </div>
         </li>
         <li>
-          <strong>双击桌面上的快捷方式</strong>
-          <p>做完后，桌面应多出一个「教师工作台」。双击的是快捷方式，不是刚才那个文件夹。打开后先是空的。点课表格子写上班级和科目，添加一条待办，再关掉窗口。</p>
-          <p>再双击一次。格子和待办还在，就说明记在文件夹里了。文件是「教师工作台」文件夹中的 data/desk.json。教案、课件、作业三个按钮会打开同名的子文件夹。</p>
+          <strong>双击「打开教师工作台.bat」</strong>
+          <p>做完后，打开「教师工作台」文件夹，双击「打开教师工作台.bat」。会留下一个黑窗口，不要关，关掉后页面就停。浏览器里先是空的。点课表格子写上班级和科目，添加一条待办。</p>
+          <p>关掉浏览器，再双击一次这个 bat。格子和待办还在，就说明记在文件夹里了。文件是 data/desk.json。教案、课件、作业三个按钮会打开同名的子文件夹。</p>
+          <p>想每天从桌面进：把「打开教师工作台.bat」这个文件复制到桌面。不要右键发送到桌面快捷方式。快捷方式会被安全软件删掉。</p>
           <p>如果系统问这个程序能不能访问网络，只勾专用网络。页面只从本机 127.0.0.1 打开，不上传。</p>
         </li>
       </ol>
@@ -739,7 +758,7 @@ textarea { width: 100%; resize: vertical; }
       <div class="faq">
         <details>
           <summary>双击之后，课表存在哪里？</summary>
-          <p>存在你选中的那个文件夹里的 data/desk.json。不上传。关掉页面再双击桌面上的「教师工作台」，格子里的字还在。清掉浏览器记录也不会清掉这个文件。</p>
+          <p>存在你选中的那个文件夹里的 data/desk.json。不上传。关掉页面再双击「打开教师工作台.bat」，格子里的字还在。清掉浏览器记录也不会清掉这个文件。</p>
         </details>
         <details>
           <summary>提示词要不要改短？</summary>
@@ -750,8 +769,8 @@ textarea { width: 100%; resize: vertical; }
           <p>这一版没有学生名单。只有称呼、科目、课表、待办和备注，都写在本机文件夹里。Q八弟看不到这些内容。</p>
         </details>
         <details>
-          <summary>桌面上要允许它新建快捷方式吗？</summary>
-          <p>只允许新建名为「教师工作台」的这一个快捷方式。如果它要改桌面上的其他文件，取消。</p>
+          <summary>为什么不要做桌面快捷方式？</summary>
+          <p>指向 wscript 的快捷方式会被火绒当成 TrojanDownloader/LNK.Agent 删掉。打开方式是双击文件夹里的「打开教师工作台.bat」。想放在桌面，把这个 bat 文件复制过去，不要新建快捷方式。</p>
         </details>
       </div>
     </div>

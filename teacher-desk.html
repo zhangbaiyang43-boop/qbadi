@@ -83,6 +83,10 @@
     <div class="wrap">
       <h1>给老师做一个本地工作台</h1>
       <p class="lede">准备一个空文件夹。粘贴下面这一段，WorkBuddy 会在里面做好教师工作台。之后双击文件夹里的「打开教师工作台.bat」就打开。课表和待办写在这个文件夹里。</p>
+      <figure class="shot">
+        <img src="images/teacher-desk-preview.webp" width="1920" height="1080" alt="教师工作台打开后的页面，有今天的课、待办、一周课表，以及教案、课件、作业">
+        <figcaption>做完后打开是这样。格子先是空的。当天那一列会加深。记录写在 data/desk.json，只留在这台电脑上。</figcaption>
+      </figure>
       <p class="note">写于 2026-12-10。Q八弟不是官方文档。按钮名按公开说明整理，以你屏幕上的字为准。</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="#steps">从第 1 步开始</a>
@@ -147,10 +151,18 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0start.ps1"</pre>
         <li>
           <strong>在桌面建一个空文件夹</strong>
           <p>在桌面空白处点右键，「新建」，再点「文件夹」。名字改成「教师工作台」。文件夹先空着。</p>
+          <figure class="shot">
+            <img src="images/teacher-desk-01-new-folder.webp" width="1920" height="1080" alt="桌面右键菜单里新建下面的文件夹，旁边是名为教师工作台的文件夹">
+            <figcaption>在桌面空白处点右键，点「新建」，再点「文件夹」。建好后，名字是「教师工作台」。</figcaption>
+          </figure>
         </li>
         <li>
           <strong>点左侧「新建任务」</strong>
           <p>先不要打字。</p>
+          <figure class="shot">
+            <img src="images/teacher-desk-02-new-task.webp" width="1920" height="1080" alt="WorkBuddy 窗口，红箭头指着左侧的新建任务">
+            <figcaption>红箭头指着左侧的「新建任务」。这一屏下方已经写着「教师工作台」和「默认权限」。这一屏是 5.12.3，按钮改了以你的屏幕为准。</figcaption>
+          </figure>
         </li>
         <li>
           <strong>把这个空文件夹选给它</strong>
@@ -740,6 +752,15 @@ textarea { width: 100%; resize: vertical; }
 
 做完只回复两句：双击的文件名，以及记录文件是 data/desk.json。不要留下示例数据。</pre>
           </div>
+          <figure class="shot">
+            <img src="images/teacher-desk-03-send.webp" width="1920" height="1080" alt="WorkBuddy 输入框里是提示词开头，红箭头指着向上的发送按钮">
+            <figcaption>输入框里是刚粘贴的提示词，这一屏只显示开头。下面写着「教师工作台」和「默认权限」。点右边箭头指着的圆形按钮。</figcaption>
+          </figure>
+          <p>发送后先等。屏幕上出现「已处理」和「等待模型响应」，就是还在做。做完才会在文件夹里出现「打开教师工作台.bat」。</p>
+          <figure class="shot">
+            <img src="images/teacher-desk-04-working.webp" width="1920" height="1080" alt="WorkBuddy 正在处理，红箭头指着等待模型响应">
+            <figcaption>上面写着「已处理」。红箭头指着「等待模型响应」。这一屏还没做完。</figcaption>
+          </figure>
         </li>
         <li>
           <strong>双击「打开教师工作台.bat」</strong>

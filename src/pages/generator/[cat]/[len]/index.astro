@@ -29,7 +29,17 @@ const jsonld = [{
   <h1>{cat.icon} {cat.name}{lenLabel}网名生成器</h1>
   <p class="lead">{description}</p>
 
-  <div class="names" id="grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))"></div>
+  <div class="names" id="grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">
+    {batch0.map(x => (
+      <a class="name-card" href={x.lib ? (isSingle(cat.id) ? `/cat/single/?n=${encodeURIComponent(x.n)}` : `/name/${encodeURIComponent(x.n)}/`) : `/cat/${cat.id}/`}>
+        <div class="nm">{x.n}{x.lib ? ' ★' : ''}</div>
+        <div class="acts">
+          <button class="copy" onclick={`event.preventDefault();copyText('${x.n}')`}>复制</button>
+          <button class="fav" onclick={`event.preventDefault();toggleFav('${x.n}',this)`}>☆</button>
+        </div>
+      </a>
+    ))}
+  </div>
   <div class="pill-row" style="margin:14px 0">
     <button class="pill" id="more" style="border-color:var(--accent);color:var(--accent);cursor:pointer">🎲 换一批</button>
     <a class="pill" href={`/cat/${cat.id}/`}>{cat.name}全部网名</a>
@@ -41,6 +51,8 @@ const jsonld = [{
   <h2>{cat.name}{lenLabel}网名怎么选？</h2>
   <div class="prose">
     <p>{cat.desc}建议读三遍：顺口、好记、不打错字，三个都过再定。带 ★ 的候选可以直接点进解析页看逐字含义。</p>
+    <p>生成技巧：不满意就多换几批——本页候选池有 {pool.length} 个，按意象相近的字优先组合，比如水系的字和山系的字分开搭配，读起来更顺。可以先收藏 2-3 个候选，隔一天再看，往往一眼就知道哪个合适。</p>
+    <p>用途参考：{cat.name}{lenLabel}网名适合微信、QQ、小红书等日常场景；如果是游戏 ID，建议避免生僻字，方便队友 @ 你。</p>
   </div>
 
   <script type="application/json" id="gen-pool" set:html={poolJson} />
@@ -65,6 +77,7 @@ const jsonld = [{
         return a;
       }
       function render(){
+        if (batch === 0) return; /* 首批已由服务端渲染，避免闪烁 */
         var pick = seeded(pool, catId + '·' + len + '·批' + batch).slice(0, 12);
         grid.innerHTML = pick.map(function(x){
           var href = x.lib

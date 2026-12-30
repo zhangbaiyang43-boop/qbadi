@@ -16,5 +16,11 @@ const description = '取名吧网名分类大全：文艺清新、古风诗意�
       </a>
     ))}
   </div>
+
   <AdSlot adSlot="7777777777" label="广告位 · cats" />
+
+  <h2>哪个分类适合你？</h2>
+  <div class="prose">
+    {CATS.map(c => <p><b>{c.icon} {c.name}（{c.words.length}+ 个）</b>：{c.desc}想自己组合的话，去 <a href={`/generator/${c.id}/2/`} style="color:var(--accent)">{c.name}生成器</a> 现场生成一批。</p>)}
+  </div>
 </Base>

@@ -12,7 +12,12 @@ import { fileURLToPath } from 'node:url';
 import { dailyPick, lastNDays, fmt } from '../src/data/daily.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const arg = process.argv[2] ?? fmt(new Date());
+/* 北京时间（UTC+8）：站点受众以北京时区为主，CI 在 UTC 16:00（北京 0 点）运行，
+   用 UTC 日期会差一天，这里统一偏移 +8h 后取 ISO 日期 */
+export function beijingNow(){
+  return new Date(Date.now() + 8 * 3600 * 1000);
+}
+const arg = process.argv[2] ?? fmt(beijingNow());
 
 if (!/^\d{4}-\d{2}-\d{2}$/.test(arg) || Number.isNaN(Date.parse(arg))) {
   console.error(`✗ 非法日期：${arg}（需要 YYYY-MM-DD）`);

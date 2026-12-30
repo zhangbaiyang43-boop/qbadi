@@ -46,7 +46,11 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export function fmt(d){ return d.toISOString().slice(0,10); }
-export function lastNDays(n, base=new Date()){
+/* 北京时间（UTC+8）：CI 在 UTC 16:00（北京 0 点）运行，UTC 日期会差一天 */
+export function beijingNow(){
+  return new Date(Date.now() + 8 * 3600 * 1000);
+}
+export function lastNDays(n, base=beijingNow()){
   const days=[];
   for(let i=0;i<n;i++){ const d=new Date(base); d.setUTCDate(d.getUTCDate()-i); days.push(fmt(d)); }
   return days;

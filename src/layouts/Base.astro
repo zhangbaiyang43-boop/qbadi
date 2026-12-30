@@ -1,7 +1,7 @@
 ---
 // 全站基础布局：SEO + GEO 全部标准在这里统一输出
 const { title, description, canonical, keywords, jsonld = [], noindex = false } = Astro.props;
-const site = (Astro.site ?? new URL('https://www.qumingba.com')).toString();
+const site = (Astro.site ?? new URL('https://qbadi.com')).toString();
 const url = site.replace(/\/$/, '') + Astro.url.pathname;
 const adsClient = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? "";
 ---

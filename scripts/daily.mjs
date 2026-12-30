@@ -27,7 +27,7 @@ const file = join(dir, `${arg}.json`);
 writeFileSync(file, JSON.stringify({
   date: arg,
   count: items.length,
-  url: `https://www.qumingba.com/daily/${arg}/`,
+  url: `https://qbadi.com/daily/${arg}/`,
   names: items,
 }, null, 2), 'utf-8');
 

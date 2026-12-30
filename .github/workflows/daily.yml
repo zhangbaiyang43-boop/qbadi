@@ -56,7 +56,7 @@ jobs:
 
       - name: Submit sitemap & push URLs (GSC + Baidu)
         env:
-          SITE_URL: https://qbadi.pages.dev
+          SITE_URL: https://qbadi.com
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           BAIDU_TOKEN: ${{ secrets.BAIDU_TOKEN }}
           BAIDU_SITE: ${{ secrets.BAIDU_SITE }}
@@ -70,22 +70,11 @@ jobs:
           git diff --cached --quiet || git commit -m "chore(daily): register $(date -u +%F)"
           git push
 
-      # ---- 部署方式 A：SSH 到自有服务器（nginx 静态托管）----
-      - name: Deploy via rsync
-        if: ${{ secrets.DEPLOY_HOST != '' }}
-        uses: burnett01/rsync-deployments@7.0.1
-        with:
-          switches: -avz --delete
-          path: dist/
-          remote_path: ${{ secrets.DEPLOY_PATH }}
-          remote_host: ${{ secrets.DEPLOY_HOST }}
-          remote_user: ${{ secrets.DEPLOY_USER }}
-          remote_key: ${{ secrets.DEPLOY_KEY }}
-
-      # ---- 部署方式 B：Cloudflare Pages（二选一，注释另一组）----
+      # ---- 部署：Cloudflare Pages Git 集成自动执行（push 即触发，无需 workflow 步骤）----
+      # 备选：手动 wrangler 部署（需 CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID secrets）
       # - name: Deploy to Cloudflare Pages
       #   uses: cloudflare/wrangler-action@v3
       #   with:
-      #     apiToken: ${{ secrets.CF_API_TOKEN }}
-      #     accountId: ${{ secrets.CF_ACCOUNT_ID }}
-      #     command: pages deploy dist --project-name=qumingba
+      #     apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      #     accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      #     command: pages deploy dist --project-name=qbadi

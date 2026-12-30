@@ -2,7 +2,7 @@
 // 广告槽组件：未配置 PUBLIC_ADSENSE_CLIENT 时渲染占位，配置后渲染 AdSense
 // 配置方式：.env 里加 PUBLIC_ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX
 const client = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? "";
-const { slot, label = "广告位", height = "min-height:60px" } = Astro.props;
+const { adSlot: slot, label = "广告位", height = "min-height:60px" } = Astro.props;
 ---
 {client ? (
   <>

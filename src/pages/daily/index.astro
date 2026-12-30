@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { historyDates, lastNDays, beijingNow, fmt } from '../../data/daily.mjs';
+
+/* 全部可用日期 = 最近 90 天 ∪ 历史登记表（与 daily/[date] 同源，永不 404） */
+const dates = [...new Set([...historyDates(), ...lastNDays(90)])].sort().reverse();
+const byMonth = {};
+for (const d of dates){ const m = d.slice(0, 7); (byMonth[m] ||= []).push(d); }
+const months = Object.keys(byMonth).sort().reverse();
+
+const title = `每日精选网名归档_全部${dates.length}期 | 取名吧`;
+const description = `取名吧每日精选网名全部 ${dates.length} 期归档，每期 24 个当期推荐网名，支持按月份浏览。`;
+---
+<Base title={title} description={description} keywords={`每日网名,网名每日推荐,网名归档,历史网名`}>
+  <p class="breadcrumb"><a href="/">首页</a> / 每日精选归档</p>
+  <h1>📅 每日精选归档</h1>
+  <p class="lead">全部 {dates.length} 期每日精选，每期 24 个网名。挑网名别急，每天回来看看，看到心动的先收藏。</p>
+
+  {months.map(m => (
+    <section style="margin:18px 0">
+      <h2 style="font-size:16px">{m.replace('-', ' 年 ')} 月</h2>
+      <div class="pill-row">
+        {byMonth[m].map(d => <a class="pill" href={`/daily/${d}/`}>{d.slice(5)}</a>)}
+      </div>
+    </section>
+  ))}
+
+  <AdSlot adSlot="6666666666" label="广告位 · daily-archive" />
+
+  <h2>每日精选是什么？</h2>
+  <div class="prose">
+    <p>取名吧每天从全部 {dates.length > 80 ? '8 大风格词库' : '词库'}中按固定算法抽出 24 个网名作为当日推荐，算法对同一天永远产出同样的结果——你收藏的某一期，明天来还能原样找到。这正是挑网名的最好节奏：每天看一眼，遇到喜欢的点 ☆ 收藏，一周后从收藏里选最终答案。</p>
+  </div>
+</Base>

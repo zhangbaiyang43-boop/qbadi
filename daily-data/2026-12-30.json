@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-30",
+  "count": 24,
+  "url": "https://qbadi.com/daily/2026-12-30/",
+  "names": [
+    {
+      "name": "传说之人",
+      "catId": "chuuni",
+      "catName": "中二热血",
+      "catIcon": "🔥",
+      "summary": "「传」口口相传，故事流传"
+    },
+    {
+      "name": "花朝",
+      "catId": "fresh",
+      "catName": "文艺清新",
+      "catIcon": "🌿",
+      "summary": "「花」花开一朵，春天到站"
+    },
+    {
+      "name": "Rowan",
+      "catId": "en",
+      "catName": "英文小众",
+      "catIcon": "🌐",
+      "summary": "英文小众风格，气质干净"
+    },
+    {
+      "name": "青崖",
+      "catId": "ancient",
+      "catName": "古风诗意",
+      "catIcon": "🏮",
+      "summary": "「青」青色一抹，古典清新"
+    },
+    {
+      "name": "陌路",
+      "catId": "cool",
+      "catName": "高冷简约",
+      "catIcon": "❄️",
+      "summary": "「陌」陌生一词，清冷清新"
+    },
+    {
+      "name": "相声演员",
+      "catId": "funny",
+      "catName": "沙雕搞笑",
+      "catIcon": "🤪",
+      "summary": "「相」相看两不厌"
+    },
+    {
+      "name": "沉寂",
+      "catId": "cool",
+      "catName": "高冷简约",
+      "catIcon": "❄️",
+      "summary": "「沉」沉得住气，静水深流"
+    },
+    {
+      "name": "裁决者",
+      "catId": "chuuni",
+      "catName": "中二热血",
+      "catIcon": "🔥",
+      "summary": "「裁」裁一段月色，做成衣"
+    },
+    {
+      "name": "迟",
+      "catId": "single",
+      "catName": "单字极简",
+      "catIcon": "✨",
+      "summary": "「迟」迟到一点，风景还在"
+    },
+    {
+      "name": "熬夜冠军",
+      "catId": "funny",
+      "catName": "沙雕搞笑",
+      "catIcon": "🤪",
+      "summary": "「熬」熬过今夜，明天再战"
+    },
+    {
+      "name": "孤鸿",
+      "catId": "ancient",
+      "catName": "古风诗意",
+      "catIcon": "🏮",
+      "summary": "「孤」孤身独立，是清醒"
+    },
+    {
+      "name": "吐槽大会",
+      "catId": "funny",
+      "catName": "沙雕搞笑",
+      "catIcon": "🤪",
+      "summary": "「吐」吐槽之后，浑身舒爽"
+    },
+    {
+      "name": "兔叽",
+      "catId": "cute",
+      "catName": "可爱软萌",
+      "catIcon": "🍓",
+      "summary": "「兔」蹦蹦跳跳，乖巧柔软"
+    },
+    {
+      "name": "糯米团",
+      "catId": "cute",
+      "catName": "可爱软萌",
+      "catIcon": "🍓",
+      "summary": "「糯」糯叽叽一口，甜软到位"
+    },
+    {
+      "name": "上锁",
+      "catId": "cool",
+      "catName": "高冷简约",
+      "catIcon": "❄️",
+      "summary": "「上」向上的势，积极明亮"
+    },
+    {
+      "name": "Sora",
+      "catId": "en",
+      "catName": "英文小众",
+      "catIcon": "🌐",
+      "summary": "英文小众风格，气质干净"
+    },
+    {
+      "name": "远山",
+      "catId": "fresh",
+      "catName": "文艺清新",
+      "catIcon": "🌿",
+      "summary": "「远」远方不远，名字先到"
+    },
+    {
+      "name": "元素领主",
+      "catId": "chuuni",
+      "catName": "中二热血",
+      "catIcon": "🔥",
+      "summary": "「元」元气满满，一切之始"
+    },
+    {
+      "name": "野",
+      "catId": "single",
+      "catName": "单字极简",
+      "catIcon": "✨",
+      "summary": "「野」野一把，生命力四溅"
+    },
+    {
+      "name": "昙",
+      "catId": "single",
+      "catName": "单字极简",
+      "catIcon": "✨",
+      "summary": "「昙」昙花一现，短暂也美"
+    },
+    {
+      "name": "烟雨",
+      "catId": "ancient",
+      "catName": "古风诗意",
+      "catIcon": "🏮",
+      "summary": "「烟」烟火一缕，人间气"
+    },
+    {
+      "name": "Yumi",
+      "catId": "en",
+      "catName": "英文小众",
+      "catIcon": "🌐",
+      "summary": "英文小众风格，气质干净"
+    },
+    {
+      "name": "汤圆",
+      "catId": "cute",
+      "catName": "可爱软萌",
+      "catIcon": "🍓",
+      "summary": "「汤」一碗热汤，暖胃暖心"
+    },
+    {
+      "name": "荷风",
+      "catId": "fresh",
+      "catName": "文艺清新",
+      "catIcon": "🌿",
+      "summary": "「荷」荷风一阵，夏天减半"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { dailyPick, allDates, fmt } from '../../data/daily.mjs';
+
+/* 生成日期页：最近 90 天 ∪ public/history/dates.json 登记的历史日期（永不 404） */
+export function getStaticPaths(){
+  return allDates().map(date => ({ params:{ date }, props:{ date } }));
+}
+const { date } = Astro.props;
+
+const items = dailyPick(date);
+const all = allDates();
+const i = all.indexOf(date);
+const prev = i < all.length-1 ? all[i+1] : null;   // 昨日（更早）
+const next = i > 0 ? all[i-1] : null;              // 明日（未来页在当天构建后才存在）
+
+const title = `${date} 每日精选网名_今日推荐${items.length}个 | 取名吧`;
+const description = `${date} 精选网名推荐：${items.slice(0,4).map(x=>x.name).join('、')} 等 ${items.length} 个，每日更新，一键复制。`;
+const jsonld = [
+  {
+    '@context':'https://schema.org','@type':'CollectionPage',
+    name:title, description, datePublished:date,
+    breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
+      {'@type':'ListItem',position:1,name:'首页',item:'https://qbadi.pages.dev/'},
+      {'@type':'ListItem',position:2,name:`${date} 每日精选`},
+    ]},
+  },
+  {
+    '@context':'https://schema.org','@type':'ItemList',
+    name:`${date} 每日精选网名`, itemListOrder:'https://schema.org/ItemListOrderAscending',
+    numberOfItems:items.length,
+    itemListElement: items.map((x,idx)=>({'@type':'ListItem',position:idx+1,name:x.name})),
+  },
+];
+---
+<Base title={title} description={description} keywords={`每日网名,${date} 网名,今日推荐网名`} jsonld={jsonld}>
+  <p class="breadcrumb"><a href="/">首页</a> / 每日精选 / {date}</p>
+  <h1>{date} 每日精选网名</h1>
+  <p class="lead">今天从全部词库中抽出的 {items.length} 个名字，只推荐一次，明天换一批。</p>
+
+  <div class="names">
+    {items.map(x => (
+      <a class="name-card" href={`/name/${x.name}/`}>
+        <div class="nm">{x.name}</div>
+        <div class="ct" style="font-size:11px;color:var(--muted);margin-top:4px">{x.catIcon} {x.catName}</div>
+        <div class="sum" style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5">{x.summary}</div>
+        <div class="acts"><button class="copy" onclick={`event.preventDefault();copyText('${x.name}')`}>复制</button></div>
+      </a>
+    ))}
+  </div>
+
+  <div class="ad ad-inline"><b>广告位 ②</b>每日页信息流原生位</div>
+
+  <h2>每日精选是什么？</h2>
+  <div class="prose">
+    <p>每天 0 点，取名吧会从全部词库里按当日日期抽出一批名字做精选——同一个日期的推荐永远相同，可以收藏链接慢慢挑；不同日期各不相同，保证每天都有新鲜感。</p>
+    <p>看中哪个就点进详情页看逐字解析，或者直接点"复制"带走。历史推荐可以通过底部"昨日 / 明日"导航翻阅。</p>
+  </div>
+
+  <div class="pill-row" style="margin:18px 0 8px">
+    {prev && <a class="pill" href={`/daily/${prev}/`}>← 昨日 {prev}</a>}
+    {next && <a class="pill" href={`/daily/${next}/`}>明日 {next} →</a>}
+    <a class="pill" href="/">回到首页</a>
+  </div>
+</Base>

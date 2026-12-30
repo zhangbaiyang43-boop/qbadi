@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CATS, allNames } from '../../data/index.mjs';
+import { buildCopy } from '../../data/copy.mjs';
+
+export function getStaticPaths(){
+  return allNames().map(n => ({ params:{ slug:n.name }, props:{ n } }));
+}
+const { n } = Astro.props;
+const { name, cat } = n;
+const siblings = cat.words.filter(w => w !== name);
+const prev = allNames()[(allNames().findIndex(x => x.name === name) - 1 + allNames().length) % allNames().length];
+const next = allNames()[(allNames().findIndex(x => x.name === name) + 1) % allNames().length];
+const copy = buildCopy(name, cat, siblings);
+const title = `${name}网名_${cat.name}风格_含义解析与搭配 | 取名吧`;
+const description = `「${name}」是${cat.name}风格的网名，逐字含义解析、适用场景与 ${copy.combos.length} 种搭配建议，一键复制。`;
+const jsonld = [{
+  '@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
+    {'@type':'ListItem',position:1,name:'首页',item:'https://qbadi.pages.dev/'},
+    {'@type':'ListItem',position:2,name:cat.name,item:`https://qbadi.pages.dev/cat/${cat.id}/`},
+    {'@type':'ListItem',position:3,name:`${name}网名`},
+  ],
+}];
+---
+<Base title={title} description={description} keywords={`${name},${name}网名,${name}含义,${cat.kw}`} jsonld={jsonld}>
+  <p class="breadcrumb"><a href="/">首页</a> / <a href={`/cat/${cat.id}/`}>{cat.name}</a> / {name}</p>
+  <h1>「{name}」</h1>
+  <p class="lead">{cat.icon} {cat.name}风格网名 · {name.length} 个字 · 逐字解析 + 搭配建议</p>
+
+  <div class="names" style="grid-template-columns:minmax(0,280px)">
+    <div class="name-card">
+      <div class="nm" style="font-size:26px">{name}</div>
+      <div class="acts"><button class="copy" onclick={`copyText('${name}')`}>复制网名</button></div>
+    </div>
+  </div>
+
+  <h2>「{name}」是什么气质的网名？</h2>
+  <div class="prose">
+    <p>{copy.fit}</p>
+    <p>{copy.why}</p>
+    <p>{copy.tip}</p>
+  </div>
+
+  <h2>逐字意象解析</h2>
+  <div class="char-grid">
+    {copy.chars.map(c => (
+      <div class="char-card"><b>{c.char}</b><span>{c.meaning}</span></div>
+    ))}
+  </div>
+
+  <h2>适合用在哪？</h2>
+  <div class="pill-row">
+    {copy.scenes.map(s => <span class="pill">{s}</span>)}
+  </div>
+
+  <div class="ad ad-inline"><b>广告位 ②</b>详情页信息流原生位</div>
+
+  <h2>{name} 的 3 种搭配玩法</h2>
+  <div class="combo-list">
+    {copy.combos.map(c => (
+      <div class="combo-row">
+        <span class="lbl">{c.label}</span>
+        <span class="val">{c.value}</span>
+        <button class="copy" onclick={`copyText('${c.value.replace(/'/g,"\\'")}')`}>复制</button>
+      </div>
+    ))}
+  </div>
+
+  <h2>喜欢「{name}」？这些也很像</h2>
+  <div class="names">
+    {copy.alts.map(w => (
+      <a class="name-card" href={`/name/${w}/`}>
+        <div class="nm">{w}</div>
+        <div class="acts"><button class="copy" onclick={`event.preventDefault();copyText('${w}')`}>复制</button></div>
+      </a>
+    ))}
+  </div>
+
+  <h2>换个字试试</h2>
+  <div class="pill-row">
+    <a class="pill" href={`/name/${prev.name}/`}>← {prev.name}</a>
+    <a class="pill" href={`/name/${next.name}/`}>{next.name} →</a>
+    <a class="pill" href={`/cat/${cat.id}/`}>{cat.name}全部网名</a>
+  </div>
+</Base>
+
+<style>
+.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0}
+.char-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.char-card b{font-family:Georgia,"Songti SC",serif;font-size:22px;color:var(--accent);margin-right:10px}
+.char-card span{font-size:13px;color:var(--muted)}
+.combo-list{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.combo-row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.combo-row .lbl{font-size:12px;color:var(--muted);flex-shrink:0;width:80px}
+.combo-row .val{font-size:16px;font-weight:600;font-family:Georgia,"Songti SC",serif}
+.combo-row .copy{margin-left:auto;font-size:12px;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2)}
+.combo-row .copy:hover{background:var(--accent);color:#fff}
+@media(max-width:640px){.char-grid{grid-template-columns:1fr}}
+</style>

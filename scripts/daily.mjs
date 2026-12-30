@@ -1,0 +1,51 @@
+#!/usr/bin/env node
+/* =========================================================
+   daily.mjs — 输出每日精选数据 JSON（供 CI / agent 使用）
+   用法：node scripts/daily.mjs [YYYY-MM-DD]
+   不传日期 = 今天（UTC）。
+   输出：daily-data/<日期>.json + 控制台摘要
+   退出码：日期非法时为 1
+========================================================= */
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { dailyPick, lastNDays, fmt } from '../src/data/daily.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const arg = process.argv[2] ?? fmt(new Date());
+
+if (!/^\d{4}-\d{2}-\d{2}$/.test(arg) || Number.isNaN(Date.parse(arg))) {
+  console.error(`✗ 非法日期：${arg}（需要 YYYY-MM-DD）`);
+  process.exit(1);
+}
+
+const items = dailyPick(arg);
+const dir = join(root, 'daily-data');
+mkdirSync(dir, { recursive: true });
+const file = join(dir, `${arg}.json`);
+
+writeFileSync(file, JSON.stringify({
+  date: arg,
+  count: items.length,
+  url: `https://www.qumingba.com/daily/${arg}/`,
+  names: items,
+}, null, 2), 'utf-8');
+
+/* 登记到历史表：public/history/dates.json（已提交 git，下次构建继续生成该页，永不 404） */
+const histDir = join(root, 'public/history');
+mkdirSync(histDir, { recursive: true });
+const histFile = join(histDir, 'dates.json');
+let hist = { dates: [] };
+if (existsSync(histFile)) {
+  try { hist = JSON.parse(readFileSync(histFile, 'utf-8')); } catch {}
+}
+if (!Array.isArray(hist.dates)) hist.dates = [];
+if (!hist.dates.includes(arg)) hist.dates.push(arg);
+hist.dates.sort();
+hist.updatedAt = new Date().toISOString();
+writeFileSync(histFile, JSON.stringify(hist, null, 2), 'utf-8');
+
+console.log(`✓ ${arg} 每日精选 ${items.length} 个 → ${file}`);
+console.log(`✓ 历史登记表已更新 → public/history/dates.json（共 ${hist.dates.length} 个日期）`);
+console.log('  名单:', items.map(x => x.name).join('、'));
+console.log(`  最近 3 天: ${lastNDays(3).join(' / ')}`);

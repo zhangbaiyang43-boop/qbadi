@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { buildTopics } from '../../data/index.mjs';
+const topics = buildTopics();
+const title = '网名专题大全_' + topics.length + '个长尾组合页 | 取名吧';
+const description = '取名吧网名专题大全：男生、女生、两个字、三个字、带符号、小众等场景组合，覆盖各风格分类的精选网名专题。';
+---
+<Base title={title} description={description}>
+  <p class="breadcrumb"><a href="/">首页</a> / 全部专题</p>
+  <h1>网名专题大全（{topics.length} 个）</h1>
+  <p class="lead">按使用场景组合的长尾专题页，每个专题都经过筛选，直接找到匹配场景的网名。</p>
+  <div class="pill-row" style="margin-top:18px">
+    {topics.map(t => <a class="pill" href={`/topic/${t.slug}/`}>{t.title}</a>)}
+  </div>
+</Base>

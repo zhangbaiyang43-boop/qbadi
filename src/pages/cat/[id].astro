@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CATS, buildTopics } from '../../data/index.mjs';
+
+export function getStaticPaths(){ return CATS.map(c => ({ params:{ id:c.id }, props:{ c } })); }
+const { c } = Astro.props;
+const topics = buildTopics().filter(t => t.cat.id === c.id);
+const title = `${c.name}网名大全_${c.words.length}个精选每日更新 | 取名吧`;
+const description = `${c.desc}这里收录 ${c.words.length} 个${c.name}网名，每日更新、一键复制。`;
+const jsonld = [{
+  '@context':'https://schema.org','@type':'CollectionPage', name:title, description,
+  breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
+    {'@type':'ListItem',position:1,name:'首页',item:'https://qbadi.pages.dev/'},
+    {'@type':'ListItem',position:2,name:'分类',item:'https://qbadi.pages.dev/cats/'},
+    {'@type':'ListItem',position:3,name:c.name},
+  ]},
+}];
+---
+<Base title={title} description={description} keywords={`${c.kw},${c.kw}大全,${c.kw}两字,每日更新网名`} jsonld={jsonld}>
+  <p class="breadcrumb"><a href="/">首页</a> / <a href="/cats/">分类</a> / {c.name}</p>
+  <h1>{c.icon} {c.name}网名大全</h1>
+  <p class="lead">{c.desc}</p>
+
+  <div class="names">
+    {c.words.map(w => (
+      <a class="name-card" href={`/name/${w}/`}>
+        <div class="nm">{w}</div>
+        <div class="acts"><button class="copy" onclick={`event.preventDefault();copyText('${w}')`}>复制</button></div>
+      </a>
+    ))}
+  </div>
+
+  <div class="ad ad-inline"><b>广告位 ②</b>分类页信息流原生位</div>
+
+  <h2>{c.name}网名怎么取？</h2>
+  <div class="prose">
+    <p>{c.desc}</p>
+    <p>取名建议：优先选两个字或三个字的组合，读起来顺口、写起来简单；可以把喜欢的意象词（如"{c.words[0]}""{c.words[1]}""{c.words[2]}"）和自己的情绪、爱好搭配，形成独一无二的网名。下面这些专题已经帮你按场景筛好了。</p>
+  </div>
+
+  <h2>{c.name}相关专题</h2>
+  <div class="pill-row">
+    {topics.map(t => <a class="pill" href={`/topic/${t.slug}/`}>{t.title}</a>)}
+  </div>
+</Base>

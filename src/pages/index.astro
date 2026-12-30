@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { CATS, buildTopics } from '../data/index.mjs';
+import { dailyPick, fmt } from '../data/daily.mjs';
+
+const topics = buildTopics().slice(0, 12);
+const today = fmt(new Date());
+const todayItems = dailyPick(today);
+const title = '取名吧 - 网名大全 | 文艺、古风、可爱、高冷网名每日更新';
+const description = '取名吧提供文艺、古风、可爱、高冷、搞笑等风格网名大全，支持关键词筛选与每日更新，一键复制免注册。';
+const jsonld = [
+  { '@context':'https://schema.org','@type':'WebSite', name:'取名吧', url:'https://qbadi.pages.dev',
+    potentialAction:{'@type':'SearchAction',target:'https://qbadi.pages.dev/search?q={q}','query-input':'required name=q'} },
+];
+const faqs = [
+  ['网名每天都会更新吗？','是的，取名吧每天更新精选网名，保证每天打开都能看到不一样的推荐。'],
+  ['网名可以免费使用吗？','可以，所有网名均可免费复制使用，点击卡片上的复制按钮即可。'],
+  ['怎么快速找到适合自己的网名？','按风格分类浏览，或进入"男生""两个字""带符号"等专题页，都有明确的使用场景匹配。'],
+];
+---
+<Base title={title} description={description} keywords="网名,网名大全,好听的网名,文艺网名,古风网名,每日更新" jsonld={jsonld}>
+  <section style="text-align:center;padding:40px 0 8px">
+    <h1>找到<span style="color:var(--accent)">属于你</span>的网名</h1>
+    <p class="lead">文艺 · 古风 · 可爱 · 高冷 — 每天更新，一键复制</p>
+  </section>
+
+  <div class="ad"><b>广告位 ①</b>首屏横幅 · 728×90 / 320×50</div>
+
+  <h2>今日推荐 · {today} <a class="pill" href={`/daily/${today}/`} style="border-color:var(--accent);color:var(--accent)">看全部 24 个 →</a></h2>
+  <div class="pill-row">
+    {todayItems.slice(0,10).map(x => <a class="pill" href={`/name/${x.name}/`}>{x.name}</a>)}
+  </div>
+
+  <h2>按风格挑选</h2>
+  <div class="cat-grid">
+    {CATS.map(c => (
+      <a class="cat" href={`/cat/${c.id}/`}>
+        <div class="ico">{c.icon}</div><div class="nm">{c.name}</div><div class="ct">{c.words.length}+ 个网名</div>
+      </a>
+    ))}
+  </div>
+
+  <div class="ad ad-inline"><b>广告位 ②</b>信息流原生位 · CTR 最高</div>
+
+  <h2>热门专题</h2>
+  <div class="pill-row">
+    {topics.map(t => <a class="pill" href={`/topic/${t.slug}/`}>{t.title}</a>)}
+  </div>
+  <p style="margin-top:12px"><a class="pill" href="/topics/">查看全部 {buildTopics().length} 个专题 →</a></p>
+
+  <h2>常见问题</h2>
+  <div class="faq">
+    {faqs.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))})} />
+</Base>

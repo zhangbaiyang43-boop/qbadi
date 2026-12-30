@@ -1,0 +1,46 @@
+name: Daily Build & Deploy (Cloudflare Pages)
+
+# 每天北京时间 0 点（UTC 16:00）：校验词库 → 构建 → 生成每日数据 → 部署 Cloudflare Pages
+# 所需 Secrets（仓库 Settings → Secrets and variables → Actions）：
+#   CLOUDFLARE_API_TOKEN  —— 权限: Cloudflare Pages: Edit
+#   CLOUDFLARE_ACCOUNT_ID —— Cloudflare 控制台右侧栏可见
+
+on:
+  schedule:
+    - cron: '0 16 * * *'   # UTC 16:00 = 北京时间 0:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-build
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Check chars（词库质量门禁）
+        run: node scripts/check-chars.mjs
+      - name: Build
+        run: npm run build
+      - name: Daily data & history registry
+        run: node scripts/daily.mjs
+      - name: Commit history registry & daily data
+        run: |
+          git config user.name "daily-bot"
+          git config user.email "bot@qumingba.com"
+          git add public/history/dates.json daily-data/
+          git diff --cached --quiet || git commit -m "chore(daily): register $(date -u +%F)"
+          git push
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=qumingba --branch=main

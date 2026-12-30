@@ -1,0 +1,111 @@
+---
+// 全站基础布局：SEO + GEO 全部标准在这里统一输出
+const { title, description, canonical, keywords, jsonld = [], noindex = false } = Astro.props;
+const site = (Astro.site ?? new URL('https://qbadi.pages.dev')).toString();
+const url = site.replace(/\/$/, '') + Astro.url.pathname;
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  {keywords && <meta name="keywords" content={keywords} />}
+  <link rel="canonical" href={canonical ?? url} />
+  {noindex && <meta name="robots" content="noindex,follow" />}
+  <meta name="theme-color" content="#faf9f5">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description ?? ''} />
+  <meta property="og:url" content={canonical ?? url} />
+  <meta property="og:site_name" content="取名吧" />
+  <meta property="og:locale" content="zh_CN" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <!-- GEO（生成式引擎优化）：结构化数据让 AI 搜索与精选摘要都能准确引用 -->
+  {jsonld.map(d => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  <link rel="alternate" type="application/rss+xml" title="取名吧 · 每日网名" href={site + '/rss.xml'} />
+  <style is:global>
+  :root{--bg:#faf9f5;--surface:#fff;--surface-2:#f4f2ec;--border:#e8e4da;--text:#1f1e1a;--muted:#8a8477;--accent:#d97757;--accent-soft:#fbeee9;--radius:14px;--shadow:0 1px 2px rgba(31,30,26,.05),0 6px 24px rgba(31,30,26,.06)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Georgia,"Songti SC","Noto Serif SC",serif;line-height:1.3}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px}
+  header{position:sticky;top:0;z-index:50;background:rgba(250,249,245,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;gap:10px;height:54px}
+  .logo{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,#d97757,#c05b3c)}
+  .nav strong{font-size:16px}
+  .nav .tag{font-size:11px;color:var(--muted)}
+  .nav nav{margin-left:auto;display:flex;gap:14px;font-size:13px;color:var(--muted)}
+  .breadcrumb{font-size:12px;color:var(--muted);margin:18px 0 6px}
+  .breadcrumb a:hover{color:var(--accent)}
+  h1{font-size:clamp(24px,5vw,34px);margin:6px 0 10px}
+  h2{font-size:20px;margin:32px 0 14px}
+  .lead{color:var(--muted);font-size:15px}
+  .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:18px 0}
+  .name-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 10px 12px;text-align:center;transition:transform .15s,box-shadow .15s}
+  .name-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .name-card .nm{font-size:18px;font-weight:600;font-family:Georgia,"Songti SC",serif}
+  .name-card .acts{margin-top:10px;display:flex;gap:6px;justify-content:center}
+  .name-card .acts button{font-size:12px;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2)}
+  .name-card .acts .copy:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  @media(max-width:640px){.names{grid-template-columns:repeat(2,1fr)}}
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .cat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 14px;text-align:center;transition:transform .15s,box-shadow .15s}
+  .cat:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .cat .ico{font-size:24px}.cat .nm{margin-top:8px;font-weight:600;font-size:15px}.cat .ct{font-size:12px;color:var(--muted);margin-top:2px}
+  @media(max-width:640px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
+  .pill-row{display:flex;flex-wrap:wrap;gap:10px}
+  .pill{padding:7px 15px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:14px}
+  .pill:hover{border-color:var(--accent);color:var(--accent)}
+  .faq details{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 18px;margin-bottom:10px}
+  .faq summary{font-weight:600;cursor:pointer;font-size:15px}
+  .faq p{margin-top:8px;font-size:14px;color:var(--muted)}
+  .ad{display:flex;align-items:center;justify-content:center;min-height:60px;border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted);font-size:12px;letter-spacing:.05em;background:var(--surface-2)}
+  .ad b{color:var(--accent);font-weight:600;margin-right:6px}
+  .ad-inline{margin:28px 0}
+  .prose p{margin:10px 0;font-size:15px;color:#4a463f}
+  footer{margin-top:48px;border-top:1px solid var(--border);padding:26px 0 70px;color:var(--muted);font-size:13px}
+  footer .links{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
+  .toast{position:fixed;left:50%;bottom:60px;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:8px 18px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="/" style="display:flex;align-items:center;gap:10px">
+      <span class="logo">名</span>
+      <div><strong>取名吧</strong><br><span class="tag">每天更新好网名</span></div>
+    </a>
+    <nav>
+      <a href="/">首页</a>
+      <a href="/cats/">全部分类</a>
+      <a href="/topics/">全部专题</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <slot />
+</main>
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="/">首页</a><a href="/cats/">全部分类</a><a href="/topics/">全部专题</a><a href="/sitemap-index.xml">网站地图</a>
+    </div>
+    © 2026 取名吧 · 让每个人都能找到心仪的网名
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+const t=document.getElementById('toast');let tt;
+window.toast=m=>{t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)};
+window.copyText=async x=>{try{await navigator.clipboard.writeText(x)}catch(e){const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e2){}a.remove()}toast('已复制「'+x+'」')};
+</script>
+</body>
+</html>

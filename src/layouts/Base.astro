@@ -29,7 +29,7 @@ const adsClient = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? "";
   {jsonld.map(d => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   <!-- AdSense：async 加载不阻塞 LCP；未配置 client 时整体不输出 -->
   {adsClient && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsClient}`} crossorigin="anonymous"></script>}
-  <link rel="alternate" type="application/rss+xml" title="取名吧 · 每日网名" href={site + '/rss.xml'} />
+  <link rel="alternate" type="application/rss+xml" title="取名吧 · 每日网名" href={site.replace(/\/$/, '') + '/rss.xml'} />
   <style is:global>
   :root{--bg:#faf9f5;--surface:#fff;--surface-2:#f4f2ec;--border:#e8e4da;--text:#1f1e1a;--muted:#8a8477;--accent:#d97757;--accent-soft:#fbeee9;--radius:14px;--shadow:0 1px 2px rgba(31,30,26,.05),0 6px 24px rgba(31,30,26,.06)}
   *{box-sizing:border-box;margin:0;padding:0}

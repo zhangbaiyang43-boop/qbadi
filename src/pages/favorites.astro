@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+const title = '我的收藏_收藏的网名列表 | 取名吧';
+const description = '查看你在取名吧收藏的网名，一键复制或移除。';
+---
+<Base title={title} description={description} noindex={true}>
+  <p class="breadcrumb"><a href="/">首页</a> / 我的收藏</p>
+  <h1>我的收藏</h1>
+  <p class="lead">收藏保存在你的浏览器本地，换设备不会同步。纠结选哪个？过一天再来看，往往就有答案了。</p>
+
+  <div class="names" id="list" style="margin-top:18px"></div>
+  <div id="empty" style="display:none;text-align:center;padding:40px 0" class="lead">
+    还没有收藏。在网名卡片上点 ☆ 即可收藏。<br><br>
+    <a class="pill" href="/" style="border-color:var(--accent);color:var(--accent)">去逛逛全部网名 →</a>
+    <a class="pill" href="/cats/">按分类看 →</a>
+  </div>
+
+  <div class="ad ad-inline"><b>广告位</b>收藏页</div>
+
+  <script>
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const $ = id => document.getElementById(id);
+    function render() {
+      let f = [];
+      try { f = JSON.parse(localStorage.getItem('nmb_favs')||'[]') } catch(e) {}
+      $('empty').style.display = f.length ? 'none' : 'block';
+      $('list').innerHTML = f.map(n => `
+        <div class="name-card">
+          <div class="nm"><a href="/name/${encodeURIComponent(n)}/">${esc(n)}</a></div>
+          <div class="acts">
+            <button class="copy" onclick="copyText('${esc(n)}')">复制</button>
+            <button class="fav on" onclick="toggleFav('${esc(n)}',this)">★ 已收藏</button>
+          </div>
+        </div>`).join('');
+    }
+    document.addEventListener('favs-changed', render);
+    render();
+  </script>
+</Base>

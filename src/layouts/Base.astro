@@ -86,10 +86,15 @@ const adsClient = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? "";
       <span class="logo">名</span>
       <div><strong>取名吧</strong><br><span class="tag">每天更新好网名</span></div>
     </a>
+    <form action="/search/" method="get" style="margin-left:auto" role="search">
+      <input name="q" placeholder="搜索网名…" aria-label="搜索网名"
+             style="width:150px;height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--border);font-size:13px;background:var(--surface);color:var(--text);outline:none">
+    </form>
     <nav>
       <a href="/">首页</a>
       <a href="/cats/">全部分类</a>
       <a href="/topics/">全部专题</a>
+      <a href="/favorites/">我的收藏</a>
     </nav>
   </div>
 </header>
@@ -99,7 +104,7 @@ const adsClient = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? "";
 <footer>
   <div class="wrap">
     <div class="links">
-      <a href="/">首页</a><a href="/cats/">全部分类</a><a href="/topics/">全部专题</a><a href="/sitemap-index.xml">网站地图</a>
+      <a href="/">首页</a><a href="/cats/">全部分类</a><a href="/topics/">全部专题</a><a href="/favorites/">我的收藏</a><a href="/sitemap-index.xml">网站地图</a>
     </div>
     © 2026 取名吧 · 让每个人都能找到心仪的网名
   </div>
@@ -109,6 +114,9 @@ const adsClient = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? "";
 const t=document.getElementById('toast');let tt;
 window.toast=m=>{t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)};
 window.copyText=async x=>{try{await navigator.clipboard.writeText(x)}catch(e){const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e2){}a.remove()}toast('已复制「'+x+'」')};
+window.getFavs=()=>{try{return JSON.parse(localStorage.getItem('nmb_favs')||'[]')}catch(e){return[]}};
+window.isFav=n=>getFavs().includes(n);
+window.toggleFav=(n,btn)=>{const f=getFavs();const i=f.indexOf(n);if(i>-1){f.splice(i,1);toast('已取消收藏「'+n+'」')}else{f.unshift(n);toast('★ 已收藏「'+n+'」，可去"我的收藏"查看')}localStorage.setItem('nmb_favs',JSON.stringify(f));if(btn)btn.textContent=i>-1?'☆ 收藏':'★ 已收藏',btn.classList.toggle('on',!(i>-1));document.dispatchEvent(new CustomEvent('favs-changed'))};
 </script>
 </body>
 </html>

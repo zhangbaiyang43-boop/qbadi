@@ -31,9 +31,18 @@ const jsonld = [{
   <div class="names" style="grid-template-columns:minmax(0,280px)">
     <div class="name-card">
       <div class="nm" style="font-size:26px">{name}</div>
-      <div class="acts"><button class="copy" onclick={`copyText('${name}')`}>复制网名</button></div>
+      <div class="acts">
+        <button class="copy" onclick={`copyText('${name}')`}>复制网名</button>
+        <button id="favBtn" onclick={`toggleFav('${name}',this)`} style="font-size:12px;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2)">☆ 收藏</button>
+      </div>
     </div>
   </div>
+  <script is:inline>
+    (function(){var n=decodeURIComponent(location.pathname.replace(/^\/name\//,'').replace(/\/$/,''));
+    var b=document.getElementById('favBtn');if(!b)return;
+    try{var f=JSON.parse(localStorage.getItem('nmb_favs')||'[]');
+    if(f.includes(n)){b.textContent='★ 已收藏';b.style.borderColor='var(--accent)';b.style.color='var(--accent)';b.style.background='var(--accent-soft)'}}catch(e){}})();
+  </script>
 
   <h2>「{name}」是什么气质的网名？</h2>
   <div class="prose">

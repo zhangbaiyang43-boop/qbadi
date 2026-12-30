@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import { allNames } from '../data/index.mjs';
+
+/* 前端搜索索引：644 名字 + 分类，压缩后 ~8KB，随 HTML 一次下发 */
+const index = JSON.stringify(allNames().map(n => ({
+  n: n.name, c: n.cat.id, cn: n.cat.name, i: n.cat.icon,
+})));
+
+const title = '搜索网名_按关键词找网名 | 取名吧';
+const description = '输入关键词、字数、风格，从全部词库中即时筛选网名。';
+---
+<Base title={title} description={description} noindex={true}>
+  <p class="breadcrumb"><a href="/">首页</a> / 搜索</p>
+  <h1>搜索网名</h1>
+  <p class="lead">输入关键词（如"星""可爱""Luna"），实时从全部词库筛选。</p>
+
+  <div class="search-box" style="margin:16px 0 6px">
+    <input id="q" placeholder="关键词、分类名、英文名…" aria-label="搜索网名"
+           autocomplete="off" style="width:100%;height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--border);font-size:15px;outline:none;background:var(--surface)">
+  </div>
+  <div class="quick-tags pill-row" style="margin:10px 0">
+    {['两个字','三个字','古风','可爱','搞笑','高冷','英文','单字'].map(t =>
+      <button class="pill" data-q={t}>{t}</button>)}
+  </div>
+  <p id="stat" class="lead" style="font-size:13px"></p>
+  <div class="names" id="results"></div>
+  <div id="empty" class="lead" style="display:none;padding:30px 0;text-align:center">
+    没有匹配的网名。试试更短的关键词，或去<a href="/topics/" style="color:var(--accent)">专题页</a>逛逛。
+  </div>
+
+  <div class="ad ad-inline"><b>广告位</b>搜索结果页</div>
+
+  <script type="application/json" id="search-index" set:html={index} />
+  <script>
+    const IDX = JSON.parse(document.getElementById('search-index').textContent);
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const favs = () => { try { return JSON.parse(localStorage.getItem('nmb_favs')||'[]') } catch(e) { return [] } };
+
+    function matches(item, q) {
+      q = q.toLowerCase();
+      if (!q) return false;
+      if (item.n.toLowerCase().includes(q)) return true;
+      if (item.cn.includes(q)) return true;
+      const lenMap = {'一':'1','单字':'1','两':'2','二':'2','三':'3','四':'4','五':'5'};
+      for (const k in lenMap) {
+        if (q.includes(k) && (item.n.length === +lenMap[k] ||
+            (k==='单字' && item.n.length===1))) return true;
+      }
+      return false;
+    }
+
+    function render() {
+      const q = new URLSearchParams(location.search).get('q')?.trim() || '';
+      $('q').value = q;
+      const list = q ? IDX.filter(x => matches(x, q)) : IDX.slice(0, 48);
+      $('stat').textContent = q ? `关键词「${q}」匹配 ${list.length} 个网名` : '热门网名（输入关键词实时筛选）';
+      $('empty').style.display = (q && !list.length) ? 'block' : 'none';
+      const f = favs();
+      $('results').innerHTML = list.map(x => `
+        <a class="name-card" href="/name/${encodeURIComponent(x.n)}/">
+          <div class="nm">${esc(x.n)}</div>
+          <div class="ct">${x.i} ${x.cn}</div>
+          <div class="acts">
+            <button class="copy" onclick="event.preventDefault();copyText('${esc(x.n)}')">复制</button>
+            <button class="fav" onclick="event.preventDefault();toggleFav('${esc(x.n)}',this)">${f.includes(x.n)?'★':'☆'}</button>
+          </div>
+        </a>`).join('');
+    }
+
+    let timer;
+    $('q').addEventListener('input', e => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const v = e.target.value.trim();
+        const u = new URL(location); v ? u.searchParams.set('q', v) : u.searchParams.delete('q');
+        history.replaceState(null, '', u);   // URL 化：可分享、可回退
+        render();
+      }, 250);
+    });
+    document.querySelectorAll('.quick-tags .pill').forEach(b =>
+      b.addEventListener('click', () => { $('q').value = b.dataset.q;
+        const u = new URL(location); u.searchParams.set('q', b.dataset.q);
+        history.replaceState(null, '', u); render(); }));
+    document.addEventListener('favs-changed', render);
+    render();
+  </script>
+</Base>

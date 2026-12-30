@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import { CATS, allNames } from '../../data/index.mjs';
 import { buildCopy } from '../../data/copy.mjs';
 
@@ -16,8 +17,8 @@ const title = `${name}网名_${cat.name}风格_含义解析与搭配 | 取名吧
 const description = `「${name}」是${cat.name}风格的网名，逐字含义解析、适用场景与 ${copy.combos.length} 种搭配建议，一键复制。`;
 const jsonld = [{
   '@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
-    {'@type':'ListItem',position:1,name:'首页',item:'https://qbadi.pages.dev/'},
-    {'@type':'ListItem',position:2,name:cat.name,item:`https://qbadi.pages.dev/cat/${cat.id}/`},
+    {'@type':'ListItem',position:1,name:'首页',item:'https://www.qumingba.com/'},
+    {'@type':'ListItem',position:2,name:cat.name,item:`https://www.qumingba.com/cat/${cat.id}/`},
     {'@type':'ListItem',position:3,name:`${name}网名`},
   ],
 }];
@@ -53,7 +54,7 @@ const jsonld = [{
     {copy.scenes.map(s => <span class="pill">{s}</span>)}
   </div>
 
-  <div class="ad ad-inline"><b>广告位 ②</b>详情页信息流原生位</div>
+  <AdSlot slot="5555555555" label="广告位 · name" />
 
   <h2>{name} 的 3 种搭配玩法</h2>
   <div class="combo-list">

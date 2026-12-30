@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
 import { CATS, buildTopics } from '../data/index.mjs';
 import { dailyPick, fmt } from '../data/daily.mjs';
 
@@ -9,8 +10,8 @@ const todayItems = dailyPick(today);
 const title = '取名吧 - 网名大全 | 文艺、古风、可爱、高冷网名每日更新';
 const description = '取名吧提供文艺、古风、可爱、高冷、搞笑等风格网名大全，支持关键词筛选与每日更新，一键复制免注册。';
 const jsonld = [
-  { '@context':'https://schema.org','@type':'WebSite', name:'取名吧', url:'https://qbadi.pages.dev',
-    potentialAction:{'@type':'SearchAction',target:'https://qbadi.pages.dev/search?q={q}','query-input':'required name=q'} },
+  { '@context':'https://schema.org','@type':'WebSite', name:'取名吧', url:'https://www.qumingba.com',
+    potentialAction:{'@type':'SearchAction',target:'https://www.qumingba.com/search?q={q}','query-input':'required name=q'} },
 ];
 const faqs = [
   ['网名每天都会更新吗？','是的，取名吧每天更新精选网名，保证每天打开都能看到不一样的推荐。'],
@@ -24,7 +25,7 @@ const faqs = [
     <p class="lead">文艺 · 古风 · 可爱 · 高冷 — 每天更新，一键复制</p>
   </section>
 
-  <div class="ad"><b>广告位 ①</b>首屏横幅 · 728×90 / 320×50</div>
+  <AdSlot slot="1111111111" label="广告位 ① 首屏横幅" />
 
   <h2>今日推荐 · {today} <a class="pill" href={`/daily/${today}/`} style="border-color:var(--accent);color:var(--accent)">看全部 24 个 →</a></h2>
   <div class="pill-row">
@@ -40,7 +41,7 @@ const faqs = [
     ))}
   </div>
 
-  <div class="ad ad-inline"><b>广告位 ②</b>信息流原生位 · CTR 最高</div>
+  <AdSlot slot="2222222222" label="广告位 ② 信息流原生" />
 
   <h2>热门专题</h2>
   <div class="pill-row">

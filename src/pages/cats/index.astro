@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import { CATS } from '../../data/index.mjs';
 const title = '网名分类大全_8大风格风格分类 | 取名吧';
 const description = '取名吧网名分类大全：文艺清新、古风诗意、可爱软萌、高冷简约、沙雕搞笑、中二热血、英文小众、单字极简，按风格快速找到想要的网名。';
@@ -15,5 +16,5 @@ const description = '取名吧网名分类大全：文艺清新、古风诗意�
       </a>
     ))}
   </div>
-  <div class="ad ad-inline"><b>广告位</b>列表页原生位</div>
+  <AdSlot slot="7777777777" label="广告位 · cats" />
 </Base>

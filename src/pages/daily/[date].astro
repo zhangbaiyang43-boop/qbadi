@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import { dailyPick, allDates, fmt } from '../../data/daily.mjs';
 
 /* 生成日期页：最近 90 天 ∪ public/history/dates.json 登记的历史日期（永不 404） */
@@ -21,7 +22,7 @@ const jsonld = [
     '@context':'https://schema.org','@type':'CollectionPage',
     name:title, description, datePublished:date,
     breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
-      {'@type':'ListItem',position:1,name:'首页',item:'https://qbadi.pages.dev/'},
+      {'@type':'ListItem',position:1,name:'首页',item:'https://www.qumingba.com/'},
       {'@type':'ListItem',position:2,name:`${date} 每日精选`},
     ]},
   },
@@ -49,7 +50,7 @@ const jsonld = [
     ))}
   </div>
 
-  <div class="ad ad-inline"><b>广告位 ②</b>每日页信息流原生位</div>
+  <AdSlot slot="6666666666" label="广告位 · daily" />
 
   <h2>每日精选是什么？</h2>
   <div class="prose">

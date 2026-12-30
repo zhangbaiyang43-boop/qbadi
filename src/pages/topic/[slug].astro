@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import { buildTopics } from '../../data/index.mjs';
 
 export function getStaticPaths(){
@@ -12,8 +13,8 @@ const shown = list.map(w => withSym ? w + '꧁' : w);
 const jsonld = [{
   '@context':'https://schema.org','@type':'CollectionPage', name:seoTitle, description:seoDesc,
   breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
-    {'@type':'ListItem',position:1,name:'首页',item:'https://qbadi.pages.dev/'},
-    {'@type':'ListItem',position:2,name:'专题',item:'https://qbadi.pages.dev/topics/'},
+    {'@type':'ListItem',position:1,name:'首页',item:'https://www.qumingba.com/'},
+    {'@type':'ListItem',position:2,name:'专题',item:'https://www.qumingba.com/topics/'},
     {'@type':'ListItem',position:3,name:h1},
   ]},
 }];
@@ -36,7 +37,7 @@ const faqs = [
     ))}
   </div>
 
-  <div class="ad ad-inline"><b>广告位 ②</b>专题页信息流原生位</div>
+  <AdSlot slot="4444444444" label="广告位 · topic" />
 
   <h2>为什么选{cat.name}{q.title}网名？</h2>
   <div class="prose">

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import { CATS, buildTopics } from '../../data/index.mjs';
 
 export function getStaticPaths(){ return CATS.map(c => ({ params:{ id:c.id }, props:{ c } })); }
@@ -10,8 +11,8 @@ const description = `${c.desc}这里收录 ${c.words.length} 个${c.name}网名�
 const jsonld = [{
   '@context':'https://schema.org','@type':'CollectionPage', name:title, description,
   breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
-    {'@type':'ListItem',position:1,name:'首页',item:'https://qbadi.pages.dev/'},
-    {'@type':'ListItem',position:2,name:'分类',item:'https://qbadi.pages.dev/cats/'},
+    {'@type':'ListItem',position:1,name:'首页',item:'https://www.qumingba.com/'},
+    {'@type':'ListItem',position:2,name:'分类',item:'https://www.qumingba.com/cats/'},
     {'@type':'ListItem',position:3,name:c.name},
   ]},
 }];
@@ -30,7 +31,7 @@ const jsonld = [{
     ))}
   </div>
 
-  <div class="ad ad-inline"><b>广告位 ②</b>分类页信息流原生位</div>
+  <AdSlot slot="3333333333" label="广告位 · cat" />
 
   <h2>{c.name}网名怎么取？</h2>
   <div class="prose">

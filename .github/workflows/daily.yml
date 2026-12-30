@@ -1,0 +1,79 @@
+name: Daily Build & Deploy
+
+# 每天北京时间 0 点（UTC 16:00）自动执行：
+#   1. 词库缺字校验（失败即中止，保护内容质量）
+#   2. astro build（prebuild 自动再跑一次校验）
+#   3. daily.mjs 生成当日 JSON 并登记历史日期
+#   4. 提交 dates.json / daily-data（保证次日构建继续生成历史页）
+#   5. 部署 dist（SSH 到服务器，或换用 Cloudflare Pages）
+
+on:
+  schedule:
+    - cron: '0 16 * * *'   # UTC 16:00 = 北京时间 0:00
+  workflow_dispatch:        # 支持手动触发
+
+permissions:
+  contents: write          # 允许回推 dates.json / daily-data
+
+concurrency:
+  group: daily-build
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Check chars (词库质量门禁)
+        run: node scripts/check-chars.mjs
+
+      - name: Build site
+        run: npm run build
+
+      - name: Generate daily data & register date
+        run: node scripts/daily.mjs
+
+      - name: Submit sitemap & push URLs (GSC + Baidu)
+        env:
+          SITE_URL: https://qbadi.pages.dev
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          BAIDU_TOKEN: ${{ secrets.BAIDU_TOKEN }}
+          BAIDU_SITE: ${{ secrets.BAIDU_SITE }}
+        run: |
+          python3 scripts/submit-sitemap.py || echo "::warning::站长平台提交部分失败（不阻断部署）"
+      - name: Commit history registry & daily data
+        run: |
+          git config user.name "daily-bot"
+          git config user.email "bot@qumingba.com"
+          git add public/history/dates.json daily-data/
+          git diff --cached --quiet || git commit -m "chore(daily): register $(date -u +%F)"
+          git push
+
+      # ---- 部署方式 A：SSH 到自有服务器（nginx 静态托管）----
+      - name: Deploy via rsync
+        if: ${{ secrets.DEPLOY_HOST != '' }}
+        uses: burnett01/rsync-deployments@7.0.1
+        with:
+          switches: -avz --delete
+          path: dist/
+          remote_path: ${{ secrets.DEPLOY_PATH }}
+          remote_host: ${{ secrets.DEPLOY_HOST }}
+          remote_user: ${{ secrets.DEPLOY_USER }}
+          remote_key: ${{ secrets.DEPLOY_KEY }}
+
+      # ---- 部署方式 B：Cloudflare Pages（二选一，注释另一组）----
+      # - name: Deploy to Cloudflare Pages
+      #   uses: cloudflare/wrangler-action@v3
+      #   with:
+      #     apiToken: ${{ secrets.CF_API_TOKEN }}
+      #     accountId: ${{ secrets.CF_ACCOUNT_ID }}
+      #     command: pages deploy dist --project-name=qumingba

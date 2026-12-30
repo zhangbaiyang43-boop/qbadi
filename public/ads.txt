@@ -1,0 +1,2 @@
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# ↑ AdSense 过审后，把 pub-0 后面的数字换成你的发布商 ID（形如 pub-1234567890123456）

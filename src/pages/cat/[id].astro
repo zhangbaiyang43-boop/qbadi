@@ -87,6 +87,8 @@ const jsonld = [{
 
   <h2>{c.name}相关专题</h2>
   <div class="pill-row">
+    <a class="pill" href={`/generator/${c.id}/2/`} style="border-color:var(--accent);color:var(--accent)">🎲 两个字生成器</a>
+    <a class="pill" href={`/generator/${c.id}/3/`}>🎲 三个字生成器</a>
     {topics.map(t => <a class="pill" href={`/topic/${t.slug}/`}>{t.title}</a>)}
   </div>
 </Base>

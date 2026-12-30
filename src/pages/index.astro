@@ -32,6 +32,12 @@ const faqs = [
     {todayItems.slice(0,10).map(x => <a class="pill" href={x.catId==='single' ? `/cat/single/?n=${encodeURIComponent(x.name)}` : `/name/${x.name}/`}>{x.name}</a>)}
   </div>
 
+  <h2>🎲 网名生成器</h2>
+  <div class="pill-row">
+    <a class="pill" href="/generator/" style="border-color:var(--accent);color:var(--accent)">打开生成器 →</a>
+    {CATS.slice(0,4).map(c => <a class="pill" href={`/generator/${c.id}/2/`}>{c.name}两个字</a>)}
+  </div>
+
   <h2>按风格挑选</h2>
   <div class="cat-grid">
     {CATS.map(c => (

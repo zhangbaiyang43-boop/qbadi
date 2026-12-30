@@ -1,0 +1,85 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import AdSlot from '../../../../components/AdSlot.astro';
+import { CATS, isSingle } from '../../../../data/index.mjs';
+import { LEN_LABELS, genCombos, genPool, genBatch } from '../../../../data/generator.mjs';
+
+export function getStaticPaths(){
+  return genCombos().map(({ cat, len }) => ({ params:{ cat:cat.id, len:String(len) }, props:{ cat, len } }));
+}
+const { cat, len } = Astro.props;
+const lenLabel = LEN_LABELS[len];
+const pool = genPool(cat, len);
+const batch0 = genBatch(pool, cat.id, len, 0);
+const others = genCombos().filter(x => x.cat.id === cat.id && x.len !== len);
+const poolJson = JSON.stringify(pool);
+
+const link = (n, lib) => lib
+  ? (isSingle(cat.id) ? `/cat/single/?n=${encodeURIComponent(n)}` : `/name/${encodeURIComponent(n)}/`)
+  : `/cat/${cat.id}/`;
+const title = `${cat.name}${lenLabel}网名生成器_一键生成100个 | 取名吧`;
+const description = `${cat.desc}点一下生成 12 个${cat.name}${lenLabel}网名，可无限换一批，一键复制或收藏。`;
+const jsonld = [{
+  '@context':'https://schema.org','@type':'WebApplication', name:title.split('_')[0], applicationCategory:'UtilitiesApplication', operatingSystem:'Web', description,
+  offers:{'@type':'Offer', price:'0', priceCurrency:'CNY'},
+}];
+---
+<Base title={title} description={description} keywords={`${cat.name}${lenLabel}网名,${lenLabel}网名生成,${cat.kw}生成器`} jsonld={jsonld}>
+  <p class="breadcrumb"><a href="/">首页</a> / <a href="/generator/">生成器</a> / {cat.name} · {lenLabel}</p>
+  <h1>{cat.icon} {cat.name}{lenLabel}网名生成器</h1>
+  <p class="lead">{description}</p>
+
+  <div class="names" id="grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))"></div>
+  <div class="pill-row" style="margin:14px 0">
+    <button class="pill" id="more" style="border-color:var(--accent);color:var(--accent);cursor:pointer">🎲 换一批</button>
+    <a class="pill" href={`/cat/${cat.id}/`}>{cat.name}全部网名</a>
+    {others.map(o => <a class="pill" href={`/generator/${cat.id}/${o.len}/`}>{LEN_LABELS[o.len]}</a>)}
+  </div>
+
+  <AdSlot adSlot="8888888888" label="广告位 · generator" />
+
+  <h2>{cat.name}{lenLabel}网名怎么选？</h2>
+  <div class="prose">
+    <p>{cat.desc}建议读三遍：顺口、好记、不打错字，三个都过再定。带 ★ 的候选可以直接点进解析页看逐字含义。</p>
+  </div>
+
+  <script type="application/json" id="gen-pool" set:html={poolJson} />
+  <script is:inline define:vars={{ genCatId: cat.id, genLen: len, genIsSingle: isSingle(cat.id) }}>
+    (function(){
+      var pool = JSON.parse(document.getElementById('gen-pool').textContent);
+      var catId = genCatId;
+      var len = genLen;
+      var isSingleCat = genIsSingle;
+      var batch = 0, grid = document.getElementById('grid');
+      function esc(s){ return String(s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+      function q(s){ return s.replace(/'/g, '&#39;'); }
+      function seeded(arr, seed){
+        var s = 0;
+        for (var i = 0; i < seed.length; i++) s = (s*31 + seed.charCodeAt(i)) >>> 0;
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--){
+          s = (s*1103515245 + 12345) & 0x7fffffff;
+          var j = s % (i + 1);
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function render(){
+        var pick = seeded(pool, catId + '·' + len + '·批' + batch).slice(0, 12);
+        grid.innerHTML = pick.map(function(x){
+          var href = x.lib
+            ? (isSingleCat ? '/cat/single/?n=' + encodeURIComponent(x.n) : '/name/' + encodeURIComponent(x.n) + '/')
+            : '/cat/' + catId + '/';
+          return '<a class="name-card" href="' + href + '">' +
+            '<div class="nm">' + esc(x.n) + (x.lib ? ' ★' : '') + '</div>' +
+            '<div class="acts">' +
+            '<button class="copy" onclick="event.preventDefault();copyText(\'' + q(x.n) + '\')">复制</button>' +
+            '<button class="fav" onclick="event.preventDefault();toggleFav(\'' + q(x.n) + '\',this)">☆</button>' +
+            '</div></a>';
+        }).join('');
+      }
+      document.getElementById('more').addEventListener('click', function(){ batch++; render(); });
+      render();
+    })();
+  </script>
+</Base>

@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { CATS } from '../../data/index.mjs';
+import { LEN_LABELS, genCombos } from '../../data/generator.mjs';
+
+const combos = genCombos();
+const title = '网名生成器_一键生成个性网名（8种风格×3种字数）| 取名吧';
+const description = '按风格和字数生成网名：文艺清新、古风诗意、可爱软萌、高冷简约、沙雕搞笑、中二热血、英文小众、单字极简，一键复制或收藏。';
+const jsonld = [{
+  '@context':'https://schema.org','@type':'WebApplication', name:'取名吧网名生成器', applicationCategory:'UtilitiesApplication', operatingSystem:'Web', description,
+  offers:{'@type':'Offer', price:'0', priceCurrency:'CNY'},
+}];
+---
+<Base title={title} description={description} keywords={`网名生成器,个性网名生成,网名一键生成,昵称生成器`} jsonld={jsonld}>
+  <p class="breadcrumb"><a href="/">首页</a> / 网名生成器</p>
+  <h1>🎲 网名生成器</h1>
+  <p class="lead">选一个风格和字数，每页 12 个候选，不满意随时"换一批"——候选池够你翻几百批。</p>
+
+  {CATS.map(c => (
+    <section style="margin:18px 0">
+      <h2 style="font-size:17px">{c.icon} {c.name}</h2>
+      <div class="pill-row">
+        {[1,2,3].map(len => {
+          const combo = combos.find(x => x.cat.id===c.id && x.len===len);
+          return combo && <a class="pill" href={`/generator/${c.id}/${len}/`}>{LEN_LABELS[len]}</a>;
+        })}
+      </div>
+    </section>
+  ))}
+
+  <AdSlot adSlot="8888888888" label="广告位 · generator" />
+
+  <h2>怎么用生成器？</h2>
+  <div class="prose">
+    <p>先选风格再看字数：两个字最百搭，三个字更有记忆点。生成的名字点"复制"直接可用；带 ★ 的名字有完整解析页，点进去看逐字含义和搭配建议。</p>
+  </div>
+</Base>

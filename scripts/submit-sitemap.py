@@ -8,7 +8,7 @@ submit-sitemap.py — 站长平台提交（GSC + 百度），挂在 daily.yml �
   2. 百度站长平台：普通收录推送每日新增 URL（百度 sitemap 需在平台手动提交一次）
 
 环境变量（缺失时对应平台自动跳过，不报错）：
-  SITE_URL                  站点首页，如 https://qbadi.pages.dev（必填）
+  SITE_URL                  站点首页，如 https://qbadi.com（必填）
   GSC_SERVICE_ACCOUNT_JSON  Google 服务账号 JSON 文件路径（有则启用 GSC）
   BAIDU_TOKEN               百度站长平台推送 token（有则启用百度推送）
   BAIDU_SITE                百度平台登记的站点域名（默认取 SITE_URL 去协议）

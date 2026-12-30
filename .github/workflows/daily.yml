@@ -44,7 +44,7 @@ jobs:
 
       - name: Submit sitemap & push URLs (GSC + Baidu)
         env:
-          SITE_URL: https://qbadi.pages.dev
+          SITE_URL: https://qbadi.com
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           BAIDU_TOKEN: ${{ secrets.BAIDU_TOKEN }}
           BAIDU_SITE: ${{ secrets.BAIDU_SITE }}

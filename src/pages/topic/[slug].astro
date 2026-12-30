@@ -30,7 +30,7 @@ const faqs = [
 
   <div class="names">
     {shown.map((w,i) => (
-      <a class="name-card" href={`/name/${encodeURIComponent(list[i])}/`}>
+      <a class="name-card" href={cat.id==='single' ? `/cat/single/?n=${encodeURIComponent(list[i])}` : `/name/${encodeURIComponent(list[i])}/`}>
         <div class="nm">{w}</div>
         <div class="acts"><button class="copy" onclick={`event.preventDefault();copyText('${w}')`}>复制</button></div>
       </a>

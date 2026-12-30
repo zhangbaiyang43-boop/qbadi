@@ -57,3 +57,19 @@ export function allNames(){
 export function nameBySlug(slug){
   return allNames().find(n=>n.name===decodeURIComponent(slug));
 }
+
+/* 单字分类意象分组：8 组聚合（不再逐字生成详情页），覆盖词库全部 80 个单字 */
+export const SINGLE_GROUPS = [
+  { id:'shuize',  name:'水泽系', desc:'与水有关的清冷字，流动、干净、见底', chars:['清','澈','汐','澜','沉','溯','渡','汀','沫','泠'] },
+  { id:'shanye',  name:'山野系', desc:'旷野与山川，辽阔独立自在', chars:['野','屿','岚','岫','川','陌','隅','南','归','鹿'] },
+  { id:'shijian', name:'时序系', desc:'时间与节气，慢与等待的美学', chars:['舟','眠','迟','故','辞','暮','晏','晞','昙','昭'] },
+  { id:'caomu',   name:'草木系', desc:'植物与田园，质朴自然生长', chars:['栖','檀','樾','檐','篱','苓','荞','柠','楚','竹'] },
+  { id:'yubo',    name:'玉帛系', desc:'美玉文房，温润而有分量', chars:['砚','染','瑾','珩','玦','珂','琳','琅','瑟','筠'] },
+  { id:'qingxing',name:'情性系', desc:'情绪与性格，一字见性情', chars:['温','予','拾','稚','曼','默','恬','婉','慕','觅'] },
+  { id:'yinlv',   name:'音律系', desc:'声音与韵律，清越悠远', chars:['淙','潆','潇','沛','冽','沁','简','笙','箫','阶'] },
+  { id:'guangming',name:'光暗系', desc:'明与暗的对照，光影之间', chars:['灼','黎','疏','遥','澹','凛','熙','曦','晔','桑'] },
+];
+export function singleGroupOf(ch){
+  return SINGLE_GROUPS.find(g=>g.chars.includes(ch));
+}
+export function isSingle(catId){ return catId==='single'; }

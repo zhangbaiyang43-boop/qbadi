@@ -41,7 +41,7 @@ const jsonld = [
 
   <div class="names">
     {items.map(x => (
-      <a class="name-card" href={`/name/${x.name}/`}>
+      <a class="name-card" href={x.catId==='single' ? `/cat/single/?n=${encodeURIComponent(x.name)}` : `/name/${x.name}/`}>
         <div class="nm">{x.name}</div>
         <div class="ct" style="font-size:11px;color:var(--muted);margin-top:4px">{x.catIcon} {x.catName}</div>
         <div class="sum" style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5">{x.summary}</div>

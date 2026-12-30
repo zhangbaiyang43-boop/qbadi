@@ -59,7 +59,7 @@ const description = '输入关键词、字数、风格，从全部词库中即�
       $('empty').style.display = (q && !list.length) ? 'block' : 'none';
       const f = favs();
       $('results').innerHTML = list.map(x => `
-        <a class="name-card" href="/name/${encodeURIComponent(x.n)}/">
+        <a class="name-card" href="${x.c==='single'?'/cat/single/?n='+encodeURIComponent(x.n):'/name/'+encodeURIComponent(x.n)+'/'}">
           <div class="nm">${esc(x.n)}</div>
           <div class="ct">${x.i} ${x.cn}</div>
           <div class="acts">

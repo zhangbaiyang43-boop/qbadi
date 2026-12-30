@@ -29,7 +29,7 @@ const faqs = [
 
   <h2>今日推荐 · {today} <a class="pill" href={`/daily/${today}/`} style="border-color:var(--accent);color:var(--accent)">看全部 24 个 →</a></h2>
   <div class="pill-row">
-    {todayItems.slice(0,10).map(x => <a class="pill" href={`/name/${x.name}/`}>{x.name}</a>)}
+    {todayItems.slice(0,10).map(x => <a class="pill" href={x.catId==='single' ? `/cat/single/?n=${encodeURIComponent(x.name)}` : `/name/${x.name}/`}>{x.name}</a>)}
   </div>
 
   <h2>按风格挑选</h2>

@@ -1,13 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { CATS, buildTopics } from '../../data/index.mjs';
+import { CATS, buildTopics, SINGLE_GROUPS } from '../../data/index.mjs';
+import CHAR_MEANINGS from '../../data/charMeanings.mjs';
 
 export function getStaticPaths(){ return CATS.map(c => ({ params:{ id:c.id }, props:{ c } })); }
 const { c } = Astro.props;
 const topics = buildTopics().filter(t => t.cat.id === c.id);
-const title = `${c.name}网名大全_${c.words.length}个精选每日更新 | 取名吧`;
-const description = `${c.desc}这里收录 ${c.words.length} 个${c.name}网名，每日更新、一键复制。`;
+const isSingleCat = c.id === 'single';
+
+/* 单字分类：按意象分 8 组聚合展示（组锚点 id=组id），每个字带意象解析 */
+const groups = isSingleCat
+  ? SINGLE_GROUPS.map(g => ({ ...g, chars: g.chars.map(ch => ({ ch, meaning: CHAR_MEANINGS[ch] || '' })) }))
+  : null;
+const title = isSingleCat
+  ? `单字网名大全_按意象分组的${c.words.length}个单字 | 取名吧`
+  : `${c.name}网名大全_${c.words.length}个精选每日更新 | 取名吧`;
+const description = isSingleCat
+  ? `一个字也能当好网名。${c.words.length} 个单字按水泽、山野、时序等 8 种意象分组，附逐字解析，一键复制。`
+  : `${c.desc}这里收录 ${c.words.length} 个${c.name}网名，每日更新、一键复制。`;
 const jsonld = [{
   '@context':'https://schema.org','@type':'CollectionPage', name:title, description,
   breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
@@ -20,16 +31,51 @@ const jsonld = [{
 <Base title={title} description={description} keywords={`${c.kw},${c.kw}大全,${c.kw}两字,每日更新网名`} jsonld={jsonld}>
   <p class="breadcrumb"><a href="/">首页</a> / <a href="/cats/">分类</a> / {c.name}</p>
   <h1>{c.icon} {c.name}网名大全</h1>
-  <p class="lead">{c.desc}</p>
+  <p class="lead">{description}</p>
 
-  <div class="names">
-    {c.words.map(w => (
-      <a class="name-card" href={`/name/${w}/`}>
-        <div class="nm">{w}</div>
-        <div class="acts"><button class="copy" onclick={`event.preventDefault();copyText('${w}')`}>复制</button></div>
-      </a>
-    ))}
-  </div>
+  {isSingleCat && groups ? (
+    <div>
+      <div class="pill-row" style="margin:14px 0">
+        {groups.map(g => <a class="pill" href={`#${g.id}`}>{g.name}</a>)}
+      </div>
+      {groups.map(g => (
+        <section id={g.id} style="margin:20px 0;padding-top:8px;border-top:1px dashed var(--border)">
+          <h2 style="font-size:18px">{g.name} <span style="font-size:13px;color:var(--muted);font-weight:400">· {g.desc}</span></h2>
+          <div class="names" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+            {g.chars.map(x => (
+              <div class="name-card" id={`char-${x.ch}`}>
+                <div class="nm" style="font-size:20px">{x.ch}</div>
+                {x.meaning && <div class="ct" style="font-size:12px">{x.meaning}</div>}
+                <div class="acts"><button class="copy" onclick={`copyText('${x.ch}')`}>复制</button></div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+      <script is:inline>
+        /* 旧单字详情页 301 过来带 ?n=字 → 滚动到所属分组并高亮该字 */
+        (function(){
+          var q = new URLSearchParams(location.search).get('n');
+          if(!q) return;
+          var el = document.getElementById('char-' + q);
+          if(el){
+            el.scrollIntoView({behavior:'smooth', block:'center'});
+            el.style.outline = '2px solid var(--accent)';
+            setTimeout(function(){ el.style.outline = ''; }, 3000);
+          }
+        })();
+      </script>
+    </div>
+  ) : (
+    <div class="names">
+      {c.words.map(w => (
+        <a class="name-card" href={`/name/${w}/`}>
+          <div class="nm">{w}</div>
+          <div class="acts"><button class="copy" onclick={`event.preventDefault();copyText('${w}')`}>复制</button></div>
+        </a>
+      ))}
+    </div>
+  )}
 
   <AdSlot adSlot="3333333333" label="广告位 · cat" />
 

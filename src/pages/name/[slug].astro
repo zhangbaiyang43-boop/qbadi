@@ -1,17 +1,33 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { CATS, allNames } from '../../data/index.mjs';
+import { CATS, allNames, isSingle } from '../../data/index.mjs';
 import { buildCopy } from '../../data/copy.mjs';
+import { seededShuffle } from '../../data/daily.mjs';
 
 export function getStaticPaths(){
-  return allNames().map(n => ({ params:{ slug:n.name }, props:{ n } }));
+  /* 单字分类不再逐字生成详情页，合并为 /cat/single/ 聚合页 */
+  return allNames().filter(x => !isSingle(x.cat.id)).map(n => ({ params:{ slug:n.name }, props:{ n } }));
 }
 const { n } = Astro.props;
 const { name, cat } = n;
+const all = allNames();
 const siblings = cat.words.filter(w => w !== name);
-const prev = allNames()[(allNames().findIndex(x => x.name === name) - 1 + allNames().length) % allNames().length];
-const next = allNames()[(allNames().findIndex(x => x.name === name) + 1) % allNames().length];
+/* 三级推荐池：共享任意一个字的词 → 同字数 → 其余同风格，哈希种子保证跨构建稳定 */
+const chars = [...name];
+const others = all.filter(x => x.name !== name && x.cat.id !== 'single');
+const t1 = others.filter(x => [...x.name].some(c => chars.includes(c)));
+const t2 = others.filter(x => !t1.includes(x) && x.name.length === name.length);
+const t3 = others.filter(x => !t1.includes(x) && !t2.includes(x));
+const pool = [
+  ...seededShuffle(t1, name + '·一级').slice(0, 4),
+  ...seededShuffle(t2, name + '·二级').slice(0, 2),
+  ...seededShuffle(t3, name + '·三级').slice(0, 2),
+];
+const nonSingle = all.filter(x => x.cat.id !== 'single');
+const ni = nonSingle.findIndex(x => x.name === name);
+const prev = nonSingle[(ni - 1 + nonSingle.length) % nonSingle.length];
+const next = nonSingle[(ni + 1) % nonSingle.length];
 const copy = buildCopy(name, cat, siblings);
 const title = `${name}网名_${cat.name}风格_含义解析与搭配 | 取名吧`;
 const description = `「${name}」是${cat.name}风格的网名，逐字含义解析、适用场景与 ${copy.combos.length} 种搭配建议，一键复制。`;
@@ -82,6 +98,17 @@ const jsonld = [{
       <a class="name-card" href={`/name/${w}/`}>
         <div class="nm">{w}</div>
         <div class="acts"><button class="copy" onclick={`event.preventDefault();copyText('${w}')`}>复制</button></div>
+      </a>
+    ))}
+  </div>
+
+  <h2>看过「{name}」的人也在看</h2>
+  <div class="names">
+    {pool.map(x => (
+      <a class="name-card" href={`/name/${x.name}/`}>
+        <div class="nm">{x.name}</div>
+        <div class="ct">{x.cat.icon} {x.cat.name}{x.name.length === name.length ? ' · 同字数' : [...x.name].some(c => chars.includes(c)) ? ' · 共享用字' : ''}</div>
+        <div class="acts"><button class="copy" onclick={`event.preventDefault();copyText('${x.name}')`}>复制</button></div>
       </a>
     ))}
   </div>

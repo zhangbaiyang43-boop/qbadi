@@ -20,11 +20,25 @@ jobs:
       - run: npm ci
       - name: Build（复用本地 dist 做内链统计）
         run: npm run build
+      - name: Ad density summary（广告密度 Top10 摘要）
+        run: node scripts/ad-audit.mjs --json > reports/ad-audit.json || true
       - name: Check indexed
         env:
           SITE_URL: https://qbadi.com
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
         run: python3 scripts/check-indexed.py
+      - name: Append ad density Top10 to report
+        run: |
+          node -e '
+          const fs = require("fs");
+          const j = JSON.parse(fs.readFileSync("reports/ad-audit.json", "utf-8"));
+          const lines = ["", "## 广告密度 Top10（红线 " + j.redline_pct + "%，超标 " + j.over_redline + " 页）", "",
+            "| 占比 | 广告数 | 正文字数 | 页面 |", "|---|---|---|---|",
+            ...j.top10.map(r => "| " + r.ratio + "% | " + r.ads + " | " + r.text + " | " + r.page + " |"), ""];
+          const report = fs.existsSync("reports/not-indexed.md") ? "reports/not-indexed.md" : "reports/ad-density.md";
+          fs.appendFileSync(report, lines.join("\n"));
+          console.log("已追加到 " + report);
+          '
       - name: Commit report
         run: |
           git config user.name "index-bot"

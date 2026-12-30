@@ -7,7 +7,9 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-const dist = process.argv[2] || 'dist';
+const args = process.argv.slice(2);
+const jsonMode = args.includes('--json');
+const dist = args.find(a => !a.startsWith('--')) || 'dist';
 const AD_H = 280, CHARS_PER_LINE = 18, LINE_H = 26, REDLINE = 0.30;
 
 function walk(dir){
@@ -39,8 +41,21 @@ for (const file of walk(dist)){
 
 results.sort((a, b) => b.ratio - a.ratio);
 const bad = results.filter(r => r.ratio > REDLINE * 100);
-console.log(`共 ${results.length} 个含广告页面`);
-console.log(`占比最高 10 页:`);
-for (const r of results.slice(0, 10)) console.log(`  ${r.ratio}%  广告×${r.ads}  正文${r.text}字  ${r.page}`);
-console.log(bad.length ? `❌ 超红线(>${REDLINE * 100}%): ${bad.length} 页\n${bad.map(r => `  ${r.ratio}% ${r.page}`).join('\n')}` : `✅ 无页面超过 ${REDLINE * 100}% 红线`);
+
+if (jsonMode) {
+  /* 机器可读输出：供 CI / 报告消费 */
+  console.log(JSON.stringify({
+    generated_at: new Date().toISOString(),
+    redline_pct: REDLINE * 100,
+    pages_with_ads: results.length,
+    over_redline: bad.length,
+    pass: bad.length === 0,
+    top10: results.slice(0, 10),
+  }, null, 2));
+} else {
+  console.log(`共 ${results.length} 个含广告页面`);
+  console.log(`占比最高 10 页:`);
+  for (const r of results.slice(0, 10)) console.log(`  ${r.ratio}%  广告×${r.ads}  正文${r.text}字  ${r.page}`);
+  console.log(bad.length ? `❌ 超红线(>${REDLINE * 100}%): ${bad.length} 页\n${bad.map(r => `  ${r.ratio}% ${r.page}`).join('\n')}` : `✅ 无页面超过 ${REDLINE * 100}% 红线`);
+}
 process.exit(bad.length ? 1 : 0);

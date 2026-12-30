@@ -39,12 +39,24 @@ jobs:
       - name: Build site
         run: npm run build
 
+      - name: Ad density audit (广告密度门禁，超标只告警不阻断)
+        run: |
+          node scripts/ad-audit.mjs --json > ad-audit.json || true
+          node scripts/ad-audit.mjs || {
+            echo "::error::━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+            echo "::error::⛔ 广告密度超标：有页面广告占比超过 30% 红线"
+            echo "::error::━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+            echo "::warning::广告密度门禁未通过（不阻断部署），请尽快整改超标页面"
+          }
+          echo "广告密度审计结果（JSON）:"
+          cat ad-audit.json
+
       - name: Generate daily data & register date
         run: node scripts/daily.mjs
 
       - name: Submit sitemap & push URLs (GSC + Baidu)
         env:
-          SITE_URL: https://qbadi.com
+          SITE_URL: https://qbadi.pages.dev
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           BAIDU_TOKEN: ${{ secrets.BAIDU_TOKEN }}
           BAIDU_SITE: ${{ secrets.BAIDU_SITE }}

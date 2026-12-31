@@ -45,12 +45,21 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "";
   header{position:sticky;top:0;z-index:50;background:rgba(250,249,245,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
   .nav{display:flex;align-items:center;gap:10px;height:54px}
   .head-search{margin-left:auto}
+  /* 移动端：顶栏只留品牌+搜索图标，导航进底部 Tab 栏 */
+  .head-search-icon{font-size:20px;text-decoration:none}
+  .tabbar{display:none}
   @media(max-width:640px){
-    .head-search{display:none}       /* 手机端隐藏顶栏搜索，入口在页脚与搜索页 */
+    .head-search{display:none}
+    .head-nav{display:none}
+    .head-search-icon{display:block !important;margin-left:auto;padding:4px 6px}
     .nav{height:50px;gap:8px}
-    .nav nav{gap:10px;font-size:12px}
     .nav .tag{display:none}
-    body{overflow-x:hidden}
+    body{overflow-x:hidden;padding-bottom:0}
+    main.wrap{padding-bottom:70px}
+    .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+    .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--muted);text-decoration:none;padding:2px 0}
+    .tabbar a .ti{font-size:18px;line-height:1}
+    .tabbar a.active{color:var(--accent);font-weight:600}
   }
   .logo{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,#d97757,#c05b3c)}
   .nav strong{font-size:16px}
@@ -101,7 +110,8 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "";
       <input name="q" placeholder="搜索网名…" aria-label="搜索网名"
              style="width:150px;height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--border);font-size:13px;background:var(--surface);color:var(--text);outline:none">
     </form>
-    <nav>
+    <a class="head-search-icon" href="/search/" aria-label="搜索网名" style="display:none">🔍</a>
+    <nav class="head-nav">
       <a href="/">首页</a>
       <a href="/cats/">分类</a>
       <a href="/topics/">专题</a>
@@ -120,7 +130,28 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "";
     © 2026 取名吧 · 让每个人都能找到心仪的网名
   </div>
 </footer>
+<div class="tabbar" id="tabbar">
+  <a href="/" data-p="/"><span class="ti">🏠</span>首页</a>
+  <a href="/cats/" data-p="/cats"><span class="ti">🗂️</span>分类</a>
+  <a href="/generator/" data-p="/generator"><span class="ti">🎲</span>生成器</a>
+  <a href="/daily/" data-p="/daily"><span class="ti">📅</span>每日</a>
+  <a href="/favorites/" data-p="/favorites"><span class="ti">⭐</span>收藏</a>
+</div>
 <div class="toast" id="toast"></div>
+<script>
+(function(){
+  var cur=location.pathname;
+  var tab=document.querySelectorAll('#tabbar a');
+  tab.forEach(function(a){
+    var p=a.dataset.p;
+    if(p==='/'? cur==='/' : cur.indexOf(p)===0) a.classList.add('active');
+  });
+  /* 详情/专题/搜索页归属分类 Tab */
+  if(/^\/(name|topic|search)\//.test(cur)){
+    tab.forEach(function(a){ if(a.dataset.p==='/cats') a.classList.add('active'); });
+  }
+})();
+</script>
 <script>
 const t=document.getElementById('toast');let tt;
 window.toast=m=>{t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)};

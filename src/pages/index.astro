@@ -42,7 +42,7 @@ const faqs = [
   <div class="cat-grid">
     {CATS.map(c => (
       <a class="cat" href={`/cat/${c.id}/`}>
-        <div class="ico">{c.icon}</div><div class="nm">{c.name}</div><div class="ct">{c.words.length}+ 个网名</div>
+        <div class="ico">{c.icon}</div><div class="nm">{c.name}</div><div class="ct">{c.words.length} 个网名 · {c.sig.join(' · ')}</div>
       </a>
     ))}
   </div>

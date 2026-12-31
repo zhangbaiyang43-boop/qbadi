@@ -31,8 +31,7 @@ const jsonld = [{
 <Base title={title} description={description} keywords={`${c.kw},${c.kw}大全,${c.kw}两字,每日更新网名`} jsonld={jsonld}>
   <p class="breadcrumb"><a href="/">首页</a> / <a href="/cats/">分类</a> / {c.name}</p>
   <h1>{c.icon} {c.name}网名大全</h1>
-  <p class="lead">共 {c.words.length} 个网名，招牌：<a href={`/name/${c.sig[0]}/`} style="color:var(--accent)">{c.sig[0]}</a> · <a href={`/name/${c.sig[1]}/`} style="color:var(--accent)">{c.sig[1]}</a>。点击网名卡查看详情与推荐。</p>
-  <p class="lead">{description}</p>
+  <p class="lead">共 {c.words.length} 个网名，招牌：<a href={`/name/${c.sig[0]}/`} style="color:var(--accent)">{c.sig[0]}</a> · <a href={`/name/${c.sig[1]}/`} style="color:var(--accent)">{c.sig[1]}</a>。{description}</p>
 
   {isSingleCat && groups ? (
     <div>

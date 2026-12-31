@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const { p } = Astro.props;
 const kw = kwBuild(p);
 const { date, festival, platformName, adjName, type, names } = kw;
-const title = `${date}${festival || ''}${platformName}${adjName}的${type}${kw.days > 0 && kw.days <= 7 ? `【剩${kw.days}天】` : ''} | 取名吧`;
+const title = `${date}${festival || ''}${platformName}${adjName}的${type}${kw.nCount ? names.length + '个' : ''}${kw.days > 0 && kw.days <= 7 ? `【剩${kw.days}天】` : ''} | 取名吧`;
 const description = `${date}${festival ? '（' + festival + '）' : ''}${platformName}${adjName}的${type}推荐${names.length} 个，每个都带含义解析和一键复制，按${adjName}标准从真实词库精选，换新昵称不用翻半天。`;
 const jsonld = [{
   '@context':'https://schema.org','@type':'CollectionPage', name:title, description,

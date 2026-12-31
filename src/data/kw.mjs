@@ -8,6 +8,17 @@ export const PLATFORMS = {
   douyin: { name: '抖音', tip: '抖音昵称讲究一眼记住：4-7 个字最有记忆点，带情绪或画面感的更容易被评论区艾特，改名的频率也高，适合定期换新。' },
   weixin: { name: '微信', tip: '微信昵称偏长期稳定，同事和家人都看得到：两到四个字、干净不俗气最稳妥，避免过长的符号堆砌，否则通讯录里显示不全。' },
   xhs: { name: '小红书', tip: '小红书昵称吃"人设感"：软萌系、生活方式系的名字容易被记住，和头像、简介风格统一整套更吸粉。' },
+  /* —— 手游 —— */
+  wangzhe: { name: '王者荣耀', tip: '王者荣耀名字讲究气场和辨识度：2-5 个字最适合对局内显示，霸气或诗意都吃香，但注意官方会对敏感词和特殊符号做限制，纯中文最稳。', catIds: ['cool', 'chuuni'], n: 20 },
+  yuanshen: { name: '原神', tip: '原神玩家昵称吃世界观氛围：带自然意象（星、月、风、渊）的名字和游戏气质最搭，两到四个字，避免生造词。', catIds: ['fresh', 'ancient'], n: 20 },
+  /* —— 网游 —— */
+  lol: { name: '英雄联盟', tip: '英雄联盟 ID 要一眼有攻击性或美感：冷调短词和国风词都流行，注意大区重名率高，加一个字的变体更容易注册成功。', catIds: ['cool', 'ancient'], n: 20 },
+  mhxy: { name: '梦幻西游', tip: '梦幻西游名字偏古典：诗意、侠气、带故事感的词最搭这个游戏的画风，三个字上下最经典。', catIds: ['ancient', 'fresh'], n: 20 },
+  /* —— 社交平台 —— */
+  weibo: { name: '微博', tip: '微博昵称允许长一些：带话题感的名字容易蹭热点，但长期用还是简洁为主，方便被@和搜索。', catIds: ['funny', 'fresh'], n: 20 },
+  qq: { name: 'QQ', tip: 'QQ 昵称自由度最高：可以卖萌、可以中二、可以沙雕，年轻用户换得勤，符合当下心情的比"完美"的更重要。', catIds: ['cute', 'funny'], n: 20 },
+  /* —— 英语 —— */
+  english: { name: '英文名', tip: '英文名讲究好读好记：两三个音节最佳，含义积极但不烂大街（Luna/Sky 这类已经撞车严重），小众词根更有辨识度。', catIds: ['en'], n: 20 },
 };
 
 export const ADJS = {
@@ -30,6 +41,12 @@ export const KW_PAGES = [
   { slug: 'kw-20271001-douyin-best', iso: '2027-10-01', date: '2027年10月1日', festival: '国庆', platform: 'douyin', adj: 'best', type: '网名' },
 ];
 
+
+/* —— 手游专题（首批 2 条）—— */
+KW_PAGES.push(
+  { slug: 'kw-20270101-wangzhe-best', iso: '2027-01-01', date: '2027年1月1日', festival: '元旦', platform: 'wangzhe', adj: 'best', type: '名字' },
+  { slug: 'kw-20270101-yuanshen-handsome', iso: '2027-01-01', date: '2027年1月1日', festival: '元旦', platform: 'yuanshen', adj: 'handsome', type: '名字' },
+);
 
 /* —— 第二批：热门节日补齐 + 每周固定档（weekly: 5=周五）—— */
 KW_PAGES.push(
@@ -66,6 +83,21 @@ KW_PAGES.push(
   { slug: 'kw-weekly-sunday-xhs-cute', weekly: 7, date: '每周日', festival: '', platform: 'xhs', adj: 'cute', type: '网名' },
 );
 
+/* —— 每日自动扩量页（scripts/gen-kw-daily.mjs 产出，kwAuto.json）—— */
+import fs from 'node:fs';
+import path from 'node:path';
+const AUTO_PATH = path.resolve(process.cwd(), 'src/data/kwAuto.json');
+if (fs.existsSync(AUTO_PATH)) {
+  try {
+    const autoEntries = JSON.parse(fs.readFileSync(AUTO_PATH, 'utf8'));
+    KW_PAGES.push(...autoEntries);
+  } catch (e) {
+    console.warn('kwAuto.json 解析失败，忽略 auto 页:', e.message);
+  }
+} else if (!AUTO_PATH.includes('dist')) {
+  console.warn('kwAuto.json 不存在，跳过 auto 页:', AUTO_PATH);
+}
+
 export function kwBuild(p) {
   /* 构建期倒计时（北京时区）：d=0 当天，正数=还有 N 天，负数=已过 N 天 */
   const now = new Date(Date.now() + 8 * 3600 * 1000);
@@ -81,13 +113,17 @@ export function kwBuild(p) {
   }
   const platform = PLATFORMS[p.platform];
   const adj = ADJS[p.adj];
-  const names = adj.catIds.flatMap(cid => cats[cid].words.slice(0, 8)).slice(0, 12);
+  const poolIds = platform.catIds || adj.catIds;
+  const n = p.n || platform.n || 12;
+  const names = poolIds.flatMap(cid => cats[cid].words)
+    .filter(w => [...w].length <= 7)
+    .slice(0, n);
   const WDAY = { 5: '周五', 6: '周六', 7: '周日' };
   const weeklyVibe = p.weekly === 5 ? '每到周五晚上'
     : p.weekly === 6 ? '周六要出门，名字先换'
     : p.weekly === 7 ? '周日晚上收收心，顺手换个新名字迎接新一周'
     : '';
-  return { ...p, days, weeklyName: p.weekly ? WDAY[p.weekly] : '', weeklyVibe, platformName: platform.name, platformTip: platform.tip, adjName: adj.name, adjLine: adj.line, names };
+  return { ...p, days, nCount: p.n || platform.n || 0, weeklyName: p.weekly ? WDAY[p.weekly] : '', weeklyVibe, platformName: platform.name, platformTip: platform.tip, adjName: adj.name, adjLine: adj.line, names };
 }
 
 export function kwBySlug(slug) {

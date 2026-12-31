@@ -1,0 +1,80 @@
+#!/usr/bin/env node
+/*
+ * gen-kw-daily.mjs — 每日长尾矩阵扩量：5 类 × 30 = 150 篇
+ *   1 平台形容词 2 手游 3 网游 4 社交平台 5 英语
+ * 规则：
+ *   - 组合从 (日期变体 × 平台 × 形容词 × 类型) 笛卡尔积按确定性顺序取下一批，
+ *     游标存 reports/kw-auto-state.json，跨天不重复
+ *   - 名字全部来自 index.mjs 真实词库，≤7 字（kwBuild 内过滤）
+ *   - 日期标签用未来 N 天的轮换（倒计时徽章自动生效）
+ * 用法：node scripts/gen-kw-daily.mjs [--count 150]
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const autoPath = path.join(root, 'src', 'data', 'kwAuto.json');
+const statePath = path.join(root, 'reports', 'kw-auto-state.json');
+
+const BUCKETS = [
+  { key: 'plat-adj', platforms: ['douyin', 'weixin', 'xhs'], adjs: ['best', 'handsome', 'cute'], types: ['网名', '昵称'] },
+  { key: 'mobile-game', platforms: ['wangzhe', 'yuanshen'], adjs: ['best', 'handsome', 'cute'], types: ['名字', '网名'] },
+  { key: 'net-game', platforms: ['lol', 'mhxy'], adjs: ['best', 'handsome', 'cute'], types: ['网名', '名字'] },
+  { key: 'social', platforms: ['weibo', 'qq'], adjs: ['best', 'handsome', 'cute'], types: ['网名', '昵称'] },
+  { key: 'english', platforms: ['english'], adjs: ['best', 'handsome', 'cute'], types: ['网名', '英文名'] },
+];
+
+const argCount = process.argv.includes('--count') ? parseInt(process.argv[process.argv.indexOf('--count') + 1]) : 150;
+const per = Math.floor(argCount / BUCKETS.length);
+const perTail = argCount - per * BUCKETS.length;
+
+const state = fs.existsSync(statePath)
+  ? JSON.parse(fs.readFileSync(statePath, 'utf8'))
+  : { cursor: {} };
+const auto = fs.existsSync(autoPath)
+  ? JSON.parse(fs.readFileSync(autoPath, 'utf8'))
+  : [];
+const existSlugs = new Set(auto.map(x => x.slug));
+
+// 读取静态 KW_PAGES 的 slug，避免重复（简易正则抽取，不 import .astro）
+const kwMjs = fs.readFileSync(path.join(root, 'src', 'data', 'kw.mjs'), 'utf8');
+for (const m of kwMjs.matchAll(/slug:\s*'([^']+)'/g)) existSlugs.add(m[1]);
+
+const now = new Date(Date.now() + 8 * 3600 * 1000);
+const fmt = d => `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+let added = 0;
+for (let bi = 0; bi < BUCKETS.length; bi++) {
+  const b = BUCKETS[bi];
+  const cur = state.cursor[b.key] || 0;
+  const target = per + (bi < perTail ? 1 : 0);
+  let made = 0, i = cur;
+  while (made < target && i < cur + 5000) {
+    // 组合枚举：i → (日期偏移, 平台, 形容词, 类型)
+    const np = b.platforms.length, na = b.adjs.length, nt = b.types.length;
+    const dateIdx = Math.floor(i / (np * na * nt));
+    const pi = Math.floor(i / (na * nt)) % np;
+    const ai = Math.floor(i / nt) % na;
+    const ti = i % nt;
+    const off = dateIdx % 60 + 1; // 未来 1-60 天轮换，保证倒计时有效且页面随构建变新鲜
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + off);
+    const plat = b.platforms[pi], adj = b.adjs[ai], type = b.types[ti];
+    const date = fmt(d);
+    const slug = `kw-auto-${b.key}-${i + 1}`;
+    i++;
+    if (existSlugs.has(slug)) continue;
+    auto.push({ slug, iso: iso(d), date, festival: '', platform: plat, adj, type });
+    existSlugs.add(slug);
+    made++;
+    added++;
+  }
+  state.cursor[b.key] = i;
+}
+
+fs.mkdirSync(path.dirname(autoPath), { recursive: true });
+fs.writeFileSync(autoPath, JSON.stringify(auto, null, 1));
+fs.mkdirSync(path.dirname(statePath), { recursive: true });
+fs.writeFileSync(statePath, JSON.stringify(state));
+console.log(`✓ 本次新增 ${added} 篇（累计 ${auto.length} 篇 auto 页）`);

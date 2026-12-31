@@ -50,7 +50,9 @@ const chg = seededShuffle(names, p.slug + '·排序').slice(0, 12);
 
   {Object.keys(kw.meanings).length > 0 && (<><h2>名字含义速览</h2>
   <div class="prose">
-    {Object.entries(kw.meanings).map(([nm, m]) => <p><b>「{nm}」</b>：取「{m.ch}」——{m.text}。放在{platformName}的{type}里，单字点题、清爽不占位；和列表里的其他名字搭配着看，哪个的"字面气质"和你最像，答案通常一眼就有。</p>)}
+    {Object.entries(kw.meanings).map(([nm, m]) => m.ch === '词源'
+      ? <p><b>「{nm}」</b>：{m.text}</p>
+      : <p><b>「{nm}」</b>：取「{m.ch}」——{m.text}</p>)}
   </div></>)}
 
   <h2>常见问题</h2>

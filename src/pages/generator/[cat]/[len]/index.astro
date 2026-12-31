@@ -91,7 +91,14 @@ const jsonld = [{
             '</div></a>';
         }).join('');
       }
-      document.getElementById('more').addEventListener('click', function(){ batch++; render(); });
+      document.getElementById('more').addEventListener('click', function(){
+        if ((batch + 1) * 12 > pool.length){
+          grid.innerHTML = '<div class="lead" style="grid-column:1/-1;text-align:center;padding:24px 0">已经翻完啦～去<a href="/favorites/" style="color:var(--accent)">⭐ 收藏页</a>看看攒下的候选吧</div>';
+          this.style.display = 'none';
+          return;
+        }
+        batch++; render();
+      });
       render();
     })();
   </script>

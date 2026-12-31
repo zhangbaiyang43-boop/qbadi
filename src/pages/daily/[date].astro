@@ -64,4 +64,17 @@ const jsonld = [
     <button class="pill" onclick="scrollTo({top:0,behavior:'smooth'})" style="cursor:pointer">↑ 回顶部</button>
     <a class="pill" href="/">回到首页</a>
   </div>
+
+  <button id="toTop" aria-label="回到顶部" style="display:none;position:fixed;right:14px;bottom:84px;z-index:55;width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:18px;box-shadow:var(--shadow);cursor:pointer">↑</button>
+  <script is:inline>
+    (function(){
+      var b = document.getElementById('toTop');
+      var shown = false;
+      addEventListener('scroll', function(){
+        var s = scrollY > 600;
+        if (s !== shown){ shown = s; b.style.display = s ? 'block' : 'none'; }
+      }, {passive:true});
+      b.addEventListener('click', function(){ scrollTo({top:0, behavior:'smooth'}); });
+    })();
+  </script>
 </Base>

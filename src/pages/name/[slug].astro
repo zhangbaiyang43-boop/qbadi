@@ -139,13 +139,19 @@ const jsonld = [{
         return a;
       }
       document.getElementById('recMore').addEventListener('click', function(){
+        if ((batch + 1) * 12 > pool.length){
+          grid.innerHTML = '<div class="lead" style="grid-column:1/-1;text-align:center;padding:24px 0">已经翻完啦～去<a href="/favorites/" style="color:var(--accent)">⭐ 收藏页</a>看看攒下的候选吧</div>';
+          this.style.display = 'none';
+          return;
+        }
         batch++;
         var pick = seeded(pool, recName + '·推荐·批' + batch).slice(0, 12);
         grid.innerHTML = pick.map(function(x){
           return '<a class="name-card" href="/name/' + encodeURIComponent(x.n) + '/">' +
             '<div class="nm">' + esc(x.n) + '</div>' +
             (x.tag ? '<div class="ct">· ' + esc(x.tag) + '</div>' : '') +
-            '<div class="acts"><button class="copy" onclick="event.preventDefault();copyText(\'' + esc(x.n) + '\')">复制</button></div></a>';
+            '<div class="acts"><button class="copy" onclick="event.preventDefault();copyText(\'' + esc(x.n) + '\')">复制</button>' +
+            '<button class="fav" onclick="event.preventDefault();toggleFav(\'' + esc(x.n) + '\',this)">☆</button></div></a>';
         }).join('');
       });
     })();

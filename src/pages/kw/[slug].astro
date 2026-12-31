@@ -48,6 +48,11 @@ const chg = seededShuffle(names, p.slug + '·排序').slice(0, 12);
     <p>{kw.extra}</p>
   </div>
 
+  {Object.keys(kw.meanings).length > 0 && (<><h2>名字含义速览</h2>
+  <div class="prose">
+    {Object.entries(kw.meanings).map(([nm, m]) => <p><b>「{nm}」</b>：取「{m.ch}」——{m.text}。放在{platformName}的{type}里，单字点题、清爽不占位；和列表里的其他名字搭配着看，哪个的"字面气质"和你最像，答案通常一眼就有。</p>)}
+  </div></>)}
+
   <h2>常见问题</h2>
   <div class="prose">
     <p><b>Q：{date}改{platformName}{type}会不会重名？</b><br/>A：节日当天热门名字重名率确实会升高，建议从上面的列表里选两三个字的小众组合，或直接用<a href={`/generator/`} style="color:var(--accent)">网名生成器</a>现摇一批。</p>

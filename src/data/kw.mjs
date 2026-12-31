@@ -2,6 +2,7 @@
    所有名字均取自 index.mjs 的 CATS 真实词库，不编造热度数据 */
 import { CATS } from './index.mjs';
 import { seededShuffle } from './daily.mjs';
+import CHAR_MEANINGS from './charMeanings.mjs';
 
 const cats = Object.fromEntries(CATS.map(c => [c.id, c]));
 
@@ -165,7 +166,13 @@ export function kwBuild(p) {
     : p.weekly === 6 ? '周六要出门，名字先换'
     : p.weekly === 7 ? '周日晚上收收心，顺手换个新名字迎接新一周'
     : '';
-  return { ...p, days, nCount: p.n || platform.n || 0, extra, weeklyName: p.weekly ? WDAY[p.weekly] : '', weeklyVibe, platformName: platform.name, platformTip: platform.tip, adjName: adj.name, adjLine: adj.line, names };
+  /* 名字含义速览：确定性取前 2 个名字的首字，从 charMeanings 词典取释义，构成每页独特文本 */
+  const MEANINGS = {};
+  for (const nm of names.slice(0, 2)) {
+    const c = [...nm].find(ch => CHAR_MEANINGS[ch]);
+    if (c) MEANINGS[nm] = { ch: c, text: CHAR_MEANINGS[c] };
+  }
+  return { ...p, days, nCount: p.n || platform.n || 0, extra, meanings: MEANINGS, weeklyName: p.weekly ? WDAY[p.weekly] : '', weeklyVibe, platformName: platform.name, platformTip: platform.tip, adjName: adj.name, adjLine: adj.line, names };
 }
 
 export function kwBySlug(slug) {

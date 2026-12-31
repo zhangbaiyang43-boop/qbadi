@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { CATS } from '../../data/index.mjs';
+import { seededShuffle } from '../../data/daily.mjs';
 const title = '网名分类大全_8大风格风格分类 | 取名吧';
 const description = '取名吧网名分类大全：文艺清新、古风诗意、可爱软萌、高冷简约、沙雕搞笑、中二热血、英文小众、单字极简，按风格快速找到想要的网名。';
 ---
@@ -10,11 +11,15 @@ const description = '取名吧网名分类大全：文艺清新、古风诗意�
   <h1>网名分类大全</h1>
   <p class="lead">8 大风格分类，共 {CATS.reduce((s,c)=>s+c.words.length,0)}+ 个精选网名，点击进入查看。</p>
   <div class="cat-grid" style="margin-top:18px">
-    {CATS.map(c => (
+    {CATS.map(c => {
+      const rep = seededShuffle(c.words, 'cats·代表·' + c.id).slice(0, 2);
+      return (
       <a class="cat" href={`/cat/${c.id}/`}>
-        <div class="ico">{c.icon}</div><div class="nm">{c.name}</div><div class="ct">{c.words.length}+ 个网名</div>
+        <div class="ico">{c.icon}</div><div class="nm">{c.name}</div><div class="ct">{c.words.length} 个网名</div>
+        <div class="ct" style="color:var(--accent);margin-top:4px">{rep.join(' · ')}</div>
       </a>
-    ))}
+      );
+    })}
   </div>
 
   <AdSlot adSlot="7777777777" label="广告位 · cats" />

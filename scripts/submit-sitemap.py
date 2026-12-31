@@ -103,7 +103,8 @@ if bt:
             if "/name/" in u: return 2
             return 3
         rest.sort(key=lambda u: (rank(u), u))
-        return daily + rest
+        kw = [u for u in rest if "/kw/" in u]
+        return kw + daily + [u for u in rest if "/kw/" not in u]
     pool = all_dist_urls()
     # 收录优先：未推送过的新 URL 先推（状态记在 reports/baidu-pushed.json，随 repo 提交）
     state_path = os.path.join(root, "reports", "baidu-pushed.json")

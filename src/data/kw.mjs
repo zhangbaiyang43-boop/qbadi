@@ -30,13 +30,44 @@ export const KW_PAGES = [
   { slug: 'kw-20271001-douyin-best', iso: '2027-10-01', date: '2027年10月1日', festival: '国庆', platform: 'douyin', adj: 'best', type: '网名' },
 ];
 
+
+/* —— 第二批：热门节日补齐 + 每周固定档（weekly: 5=周五）—— */
+KW_PAGES.push(
+  { slug: 'kw-20270214-douyin-best', iso: '2027-02-14', date: '2027年2月14日', festival: '情人节', platform: 'douyin', adj: 'best', type: '网名' },
+  { slug: 'kw-20270214-xhs-cute', iso: '2027-02-14', date: '2027年2月14日', festival: '情人节', platform: 'xhs', adj: 'cute', type: '网名' },
+  { slug: 'kw-20271224-weixin-cute', iso: '2027-12-24', date: '2027年12月24日', festival: '平安夜', platform: 'weixin', adj: 'cute', type: '昵称' },
+  { slug: 'kw-20271224-douyin-best', iso: '2027-12-24', date: '2027年12月24日', festival: '平安夜', platform: 'douyin', adj: 'best', type: '网名' },
+  { slug: 'kw-20271225-xhs-best', iso: '2027-12-25', date: '2027年12月25日', festival: '圣诞节', platform: 'xhs', adj: 'best', type: '网名' },
+  { slug: 'kw-20271231-douyin-handsome', iso: '2027-12-31', date: '2027年12月31日', festival: '跨年夜', platform: 'douyin', adj: 'handsome', type: '网名' },
+  { slug: 'kw-20271231-weixin-best', iso: '2027-12-31', date: '2027年12月31日', festival: '跨年夜', platform: 'weixin', adj: 'best', type: '昵称' },
+  { slug: 'kw-20280101-douyin-best', iso: '2028-01-01', date: '2028年1月1日', festival: '元旦', platform: 'douyin', adj: 'best', type: '网名' },
+  { slug: 'kw-20280101-weixin-cute', iso: '2028-01-01', date: '2028年1月1日', festival: '元旦', platform: 'weixin', adj: 'cute', type: '昵称' },
+  { slug: 'kw-20280101-xhs-best', iso: '2028-01-01', date: '2028年1月1日', festival: '元旦', platform: 'xhs', adj: 'best', type: '网名' },
+  { slug: 'kw-20270701-douyin-best', iso: '2027-07-01', date: '2027年7月1日', festival: '暑假开始', platform: 'douyin', adj: 'best', type: '网名' },
+  { slug: 'kw-20270801-xhs-cute', iso: '2027-08-01', date: '2027年8月1日', festival: '暑假', platform: 'xhs', adj: 'cute', type: '昵称' },
+  { slug: 'kw-20270808-xhs-best', iso: '2027-08-08', date: '2027年8月8日', festival: '七夕', platform: 'xhs', adj: 'best', type: '网名' },
+  { slug: 'kw-20270901-weixin-best', iso: '2027-09-01', date: '2027年9月1日', festival: '开学日', platform: 'weixin', adj: 'best', type: '网名' },
+  { slug: 'kw-20270910-xhs-handsome', iso: '2027-09-10', date: '2027年9月10日', festival: '教师节', platform: 'xhs', adj: 'handsome', type: '网名' },
+  { slug: 'kw-20271001-weixin-cute', iso: '2027-10-01', date: '2027年10月1日', festival: '国庆', platform: 'weixin', adj: 'cute', type: '昵称' },
+  { slug: 'kw-20271111-douyin-handsome', iso: '2027-11-11', date: '2027年11月11日', festival: '双十一', platform: 'douyin', adj: 'handsome', type: '网名' },
+  { slug: 'kw-20280126-douyin-handsome', iso: '2028-01-26', date: '2028年1月26日', festival: '春节', platform: 'douyin', adj: 'handsome', type: '网名' },
+  { slug: 'kw-weekly-friday-douyin-best', weekly: 5, date: '每周五', festival: '', platform: 'douyin', adj: 'best', type: '网名' },
+  { slug: 'kw-weekly-friday-xhs-cute', weekly: 5, date: '每周五', festival: '', platform: 'xhs', adj: 'cute', type: '昵称' },
+);
+
 export function kwBuild(p) {
   /* 构建期倒计时（北京时区）：d=0 当天，正数=还有 N 天，负数=已过 N 天 */
   const now = new Date(Date.now() + 8 * 3600 * 1000);
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const [y, mo, d] = p.iso.split('-').map(Number);
-  const target = new Date(y, mo - 1, d);
-  const days = Math.round((target - today) / 86400000);
+  let target, days;
+  if (p.weekly) {
+    const wd = now.getDay() === 0 ? 7 : now.getDay();
+    days = (p.weekly - wd + 7) % 7;
+  } else {
+    const [y, mo, d] = p.iso.split('-').map(Number);
+    target = new Date(y, mo - 1, d);
+    days = Math.round((target - today) / 86400000);
+  }
   const platform = PLATFORMS[p.platform];
   const adj = ADJS[p.adj];
   const names = adj.catIds.flatMap(cid => cats[cid].words.slice(0, 8)).slice(0, 12);

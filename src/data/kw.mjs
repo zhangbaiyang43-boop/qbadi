@@ -187,7 +187,12 @@ export function kwBuild(p) {
           : `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字合体，${adj.name}的气质就立住了`;
         MEANINGS[nm] = { ch: c1 + c2, text: tail };
       }
-      else if (c1) MEANINGS[nm] = { ch: c1, text: CHAR_MEANINGS[c1] };
+      else if (c1) {
+        const tail1 = FAMILY[p.platform] === 'game' ? `${CHAR_MEANINGS[c1]}——单字点题，加载界面那一行里最不占位的气场`
+          : FAMILY[p.platform] === 'social' ? `${CHAR_MEANINGS[c1]}——单字点题，主页签名里留白最多的一格`
+          : `${CHAR_MEANINGS[c1]}——单字点题，${adj.name}的气质一个字就立住了`;
+        MEANINGS[nm] = { ch: c1, text: tail1 };
+      }
     }
   }
   return { ...p, days, nCount: p.n || platform.n || 0, extra, meanings: MEANINGS, weeklyName: p.weekly ? WDAY[p.weekly] : '', weeklyVibe, platformName: platform.name, platformTip: platform.tip, adjName: adj.name, adjLine: adj.line, names };

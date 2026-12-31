@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/check-chars.mjs",
+    "prebuild": "node scripts/check-chars.mjs && node scripts/check-meanings-coverage.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },

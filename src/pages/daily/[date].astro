@@ -59,8 +59,9 @@ const jsonld = [
   </div>
 
   <div class="pill-row" style="margin:18px 0 8px">
-    {prev && <a class="pill" href={`/daily/${prev}/`}>← 昨日 {prev}</a>}
-    {next && <a class="pill" href={`/daily/${next}/`}>明日 {next} →</a>}
+    {prev && <a class="pill" href={`/daily/${prev}/`} onclick="setTimeout(()=>scrollTo({top:0,behavior:'smooth'}),80)">← 昨日 {prev}</a>}
+    {next && <a class="pill" href={`/daily/${next}/`} onclick="setTimeout(()=>scrollTo({top:0,behavior:'smooth'}),80)">明日 {next} →</a>}
+    <button class="pill" onclick="scrollTo({top:0,behavior:'smooth'})" style="cursor:pointer">↑ 回顶部</button>
     <a class="pill" href="/">回到首页</a>
   </div>
 </Base>

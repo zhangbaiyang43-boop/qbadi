@@ -24,6 +24,14 @@ const pool = [
   ...seededShuffle(t2, name + '·二级').slice(0, 2),
   ...seededShuffle(t3, name + '·三级').slice(0, 2),
 ];
+/* 全量候选（≤60，构建期定序），供"换一批"确定性翻页；tag 用于卡片角标 */
+const tag = x => x.name.length === name.length ? '同字数' : [...x.name].some(c => chars.includes(c)) ? '共享用字' : '';
+const poolAll = [
+  ...seededShuffle(t1, name + '·全池1'),
+  ...seededShuffle(t2, name + '·全池2'),
+  ...seededShuffle(t3, name + '·全池3'),
+].slice(0, 60).map(x => ({ n: x.name, tag: tag(x) }));
+const poolJson = JSON.stringify(poolAll);
 const nonSingle = all.filter(x => x.cat.id !== 'single');
 const ni = nonSingle.findIndex(x => x.name === name);
 const prev = nonSingle[(ni - 1 + nonSingle.length) % nonSingle.length];
@@ -102,16 +110,46 @@ const jsonld = [{
     ))}
   </div>
 
-  <h2>看过「{name}」的人也在看</h2>
-  <div class="names">
+  <h2>看过「{name}」的人也在看 <button id="recMore" class="copy" style="font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);cursor:pointer;margin-left:8px">🔄 换一批</button></h2>
+  <div class="names" id="recGrid">
     {pool.map(x => (
       <a class="name-card" href={`/name/${x.name}/`}>
         <div class="nm">{x.name}</div>
-        <div class="ct">{x.cat.icon} {x.cat.name}{x.name.length === name.length ? ' · 同字数' : [...x.name].some(c => chars.includes(c)) ? ' · 共享用字' : ''}</div>
+        <div class="ct">{x.cat.icon} {x.cat.name}{tag(x) ? ' · ' + tag(x) : ''}</div>
         <div class="acts"><button class="copy" onclick={`event.preventDefault();copyText('${x.name}')`}>复制</button></div>
       </a>
     ))}
   </div>
+  <script type="application/json" id="rec-pool" set:html={poolJson} />
+  <script is:inline define:vars={{ recName: name }}>
+    (function(){
+      var pool = JSON.parse(document.getElementById('rec-pool').textContent);
+      var batch = 0, grid = document.getElementById('recGrid');
+      function esc(s){ return String(s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+      /* 与构建期 seededShuffle 完全一致的确定性洗牌 */
+      function seeded(arr, seed){
+        var s = 0;
+        for (var i = 0; i < seed.length; i++) s = (s*31 + seed.charCodeAt(i)) >>> 0;
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--){
+          s = (s*1103515245 + 12345) & 0x7fffffff;
+          var j = s % (i + 1);
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      document.getElementById('recMore').addEventListener('click', function(){
+        batch++;
+        var pick = seeded(pool, recName + '·推荐·批' + batch).slice(0, 12);
+        grid.innerHTML = pick.map(function(x){
+          return '<a class="name-card" href="/name/' + encodeURIComponent(x.n) + '/">' +
+            '<div class="nm">' + esc(x.n) + '</div>' +
+            (x.tag ? '<div class="ct">· ' + esc(x.tag) + '</div>' : '') +
+            '<div class="acts"><button class="copy" onclick="event.preventDefault();copyText(\'' + esc(x.n) + '\')">复制</button></div></a>';
+        }).join('');
+      });
+    })();
+  </script>
 
   <h2>换个字试试</h2>
   <div class="pill-row">

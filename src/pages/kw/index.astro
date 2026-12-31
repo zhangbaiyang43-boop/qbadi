@@ -10,15 +10,22 @@ const description = '按日期和平台策划的网名昵称专题：元旦、�
   <h1>日期×平台网名专题</h1>
   <p class="lead">节日和纪念日是改名高峰——按「哪天 + 哪个平台 + 什么风格」策划了 {KW_PAGES.length} 个专题，每个专题从真实词库精选 {12} 个候选。</p>
   <div class="names" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
-    {KW_PAGES.map(p => {
-      const kw = kwBuild(p);
-      return (
+    {(() => {
+      // 临近日期优先：有日期的页按倒计时升序在前，已过的沉底，每周固定档紧随其后
+      const items = KW_PAGES.map(p => ({ p, kw: kwBuild(p) }));
+      const dated = items.filter(x => !x.p.weekly).sort((a, b) => {
+        const da = a.kw.days < 0 ? 9999 : a.kw.days;
+        const db = b.kw.days < 0 ? 9999 : b.kw.days;
+        return da - db;
+      });
+      const weekly = items.filter(x => x.p.weekly).sort((a, b) => a.kw.days - b.kw.days);
+      return [...dated, ...weekly].map(({ p, kw }) => (
         <a class="name-card" href={`/kw/${p.slug}/`}>
           <div class="nm">{p.date} {kw.platformName}</div>
-          <div class="ct">{p.festival ? `${p.festival} · ` : ''}{kw.adjName}的{p.type}</div>
+          <div class="ct">{kw.days === 0 ? '⏳ 就是今天！ ' : kw.days > 0 && !p.weekly ? `⏳ ${kw.days} 天后 · ` : kw.days > 0 ? `⏳ ${kw.weeklyName} · ` : ''}{p.festival ? `${p.festival} · ` : ''}{kw.adjName}的{p.type}</div>
         </a>
-      );
-    })}
+      ));
+    })()}
   </div>
   <h2>换个平台/日期看看</h2>
   <p class="lead">同类专题都在 <a href="/cats/" style="color:var(--accent)">全部分类</a> 和 <a href="/topics/" style="color:var(--accent)">全部专题</a> 里，或直接去 <a href="/generator/" style="color:var(--accent)">网名生成器</a> 现摇一批。</p>

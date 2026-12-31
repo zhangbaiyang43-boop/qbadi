@@ -55,6 +55,17 @@ KW_PAGES.push(
   { slug: 'kw-weekly-friday-xhs-cute', weekly: 5, date: '每周五', festival: '', platform: 'xhs', adj: 'cute', type: '昵称' },
 );
 
+
+/* —— 第三批：周末档（weekly: 6=周六 7=周日）—— */
+KW_PAGES.push(
+  { slug: 'kw-weekly-saturday-douyin-best', weekly: 6, date: '每周六', festival: '', platform: 'douyin', adj: 'best', type: '网名' },
+  { slug: 'kw-weekly-saturday-xhs-cute', weekly: 6, date: '每周六', festival: '', platform: 'xhs', adj: 'cute', type: '昵称' },
+  { slug: 'kw-weekly-saturday-xhs-best', weekly: 6, date: '每周六', festival: '', platform: 'xhs', adj: 'best', type: '网名' },
+  { slug: 'kw-weekly-sunday-douyin-cute', weekly: 7, date: '每周日', festival: '', platform: 'douyin', adj: 'cute', type: '昵称' },
+  { slug: 'kw-weekly-sunday-douyin-best', weekly: 7, date: '每周日', festival: '', platform: 'douyin', adj: 'best', type: '网名' },
+  { slug: 'kw-weekly-sunday-xhs-cute', weekly: 7, date: '每周日', festival: '', platform: 'xhs', adj: 'cute', type: '网名' },
+);
+
 export function kwBuild(p) {
   /* 构建期倒计时（北京时区）：d=0 当天，正数=还有 N 天，负数=已过 N 天 */
   const now = new Date(Date.now() + 8 * 3600 * 1000);
@@ -71,7 +82,12 @@ export function kwBuild(p) {
   const platform = PLATFORMS[p.platform];
   const adj = ADJS[p.adj];
   const names = adj.catIds.flatMap(cid => cats[cid].words.slice(0, 8)).slice(0, 12);
-  return { ...p, days, platformName: platform.name, platformTip: platform.tip, adjName: adj.name, adjLine: adj.line, names };
+  const WDAY = { 5: '周五', 6: '周六', 7: '周日' };
+  const weeklyVibe = p.weekly === 5 ? '每到周五晚上'
+    : p.weekly === 6 ? '周六要出门，名字先换'
+    : p.weekly === 7 ? '周日晚上收收心，顺手换个新名字迎接新一周'
+    : '';
+  return { ...p, days, weeklyName: p.weekly ? WDAY[p.weekly] : '', weeklyVibe, platformName: platform.name, platformTip: platform.tip, adjName: adj.name, adjLine: adj.line, names };
 }
 
 export function kwBySlug(slug) {

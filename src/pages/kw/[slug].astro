@@ -22,13 +22,13 @@ const jsonld = [{
   ]},
 }];
 const related = KW_PAGES.filter(x => x.slug !== p.slug).slice(0, 6);
-const when = kw.weekly ? '每到周五晚上' : (festival ? `${festival}当天` : '这一天');
+const when = kw.weekly ? kw.weeklyVibe : (festival ? `${festival}当天` : '这一天');
 const chg = seededShuffle(names, p.slug + '·排序').slice(0, 12);
 ---
 <Base title={title} description={description} keywords={`${date}${platformName}网名,${platformName}${adjName}的${type},${date}昵称`} jsonld={jsonld}>
   <p class="breadcrumb"><a href="/">首页</a> / <a href="/kw/">日期×平台专题</a> / {date} {platformName}</p>
   <h1>{date}{platformName}{adjName}的{type}</h1>
-  <p class="lead">{kw.days === 0 ? <span class="sig-badge" style="margin-right:8px">⏳ 就是今天！</span> : kw.weekly ? <span class="sig-badge" style="margin-right:8px">⏳ 周五见（还有 {kw.days} 天）</span> : kw.days > 0 ? <span class="sig-badge" style="margin-right:8px">⏳ 距{festival || date}还有 {kw.days} 天</span> : <span style="color:var(--muted)">（该日期已过 {0 - kw.days} 天，名字长期有效，放心挑）</span>}{when}想换{type}的人最多——下面 {names.length} 个都是按「{adjName}」标准从真实词库里挑的，点卡片看含义，一键复制即用。</p>
+  <p class="lead">{kw.days === 0 ? <span class="sig-badge" style="margin-right:8px">⏳ 就是今天！</span> : kw.weekly ? <span class="sig-badge" style="margin-right:8px">⏳ {kw.weeklyName}见（还有 {kw.days} 天）</span> : kw.days > 0 ? <span class="sig-badge" style="margin-right:8px">⏳ 距{festival || date}还有 {kw.days} 天</span> : <span style="color:var(--muted)">（该日期已过 {0 - kw.days} 天，名字长期有效，放心挑）</span>}{when}想换{type}的人最多——下面 {names.length} 个都是按「{adjName}」标准从真实词库里挑的，点卡片看含义，一键复制即用。</p>
 
   <div class="names">
     {chg.map(n => (

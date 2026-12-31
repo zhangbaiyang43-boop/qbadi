@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { KW_PAGES, kwBuild, PLATFORMS, ADJS } from '../../data/kw.mjs';
+const title = '日期×平台网名专题_节日昵称大全 | 取名吧';
+const description = '按日期和平台策划的网名昵称专题：元旦、春节、情人节等节点的抖音、微信、小红书改名推荐，最好听、最帅、最萌三个标准，每个名字带含义解析。';
+---
+<Base title={title} description={description}>
+  <p class="breadcrumb"><a href="/">首页</a> / 日期×平台专题</p>
+  <h1>日期×平台网名专题</h1>
+  <p class="lead">节日和纪念日是改名高峰——按「哪天 + 哪个平台 + 什么风格」策划了 {KW_PAGES.length} 个专题，每个专题从真实词库精选 {12} 个候选。</p>
+  <div class="names" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+    {KW_PAGES.map(p => {
+      const kw = kwBuild(p);
+      return (
+        <a class="name-card" href={`/kw/${p.slug}/`}>
+          <div class="nm">{p.date} {kw.platformName}</div>
+          <div class="ct">{p.festival ? `${p.festival} · ` : ''}{kw.adjName}的{p.type}</div>
+        </a>
+      );
+    })}
+  </div>
+  <h2>换个平台/日期看看</h2>
+  <p class="lead">同类专题都在 <a href="/cats/" style="color:var(--accent)">全部分类</a> 和 <a href="/topics/" style="color:var(--accent)">全部专题</a> 里，或直接去 <a href="/generator/" style="color:var(--accent)">网名生成器</a> 现摇一批。</p>
+</Base>

@@ -22,20 +22,35 @@ jobs:
         run: npm run build
       - name: Ad density summary（广告密度 Top10 摘要）
         run: node scripts/ad-audit.mjs --json > reports/ad-audit.json || true
+      - name: SEO final audit（SEO 终审摘要）
+        run: python3 scripts/seo-final-audit.py --json > reports/seo-audit.json || true
       - name: Check indexed
         env:
           SITE_URL: https://qbadi.com
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
         run: python3 scripts/check-indexed.py
-      - name: Append ad density Top10 to report
+      - name: Append ad density & SEO summary to report
         run: |
           node -e '
           const fs = require("fs");
-          const j = JSON.parse(fs.readFileSync("reports/ad-audit.json", "utf-8"));
-          const lines = ["", "## 广告密度 Top10（红线 " + j.redline_pct + "%，超标 " + j.over_redline + " 页）", "",
+          const a = JSON.parse(fs.readFileSync("reports/ad-audit.json", "utf-8"));
+          const s = JSON.parse(fs.readFileSync("reports/seo-audit.json", "utf-8"));
+          const lines = ["", "---", "",
+            "## 广告密度 Top10（红线 " + a.redline_pct + "%，超标 " + a.over_redline + " 页）", "",
             "| 占比 | 广告数 | 正文字数 | 页面 |", "|---|---|---|---|",
-            ...j.top10.map(r => "| " + r.ratio + "% | " + r.ads + " | " + r.text + " | " + r.page + " |"), ""];
-          const report = fs.existsSync("reports/not-indexed.md") ? "reports/not-indexed.md" : "reports/ad-density.md";
+            ...a.top10.map(r => "| " + r.ratio + "% | " + r.ads + " | " + r.text + " | " + r.page + " |"),
+            "", "## SEO 终审", "",
+            "| 指标 | 数值 |", "|---|---|",
+            "| 页面总数 | " + s.pages + " |",
+            "| sitemap URL 数 | " + s.sitemap_urls + " |",
+            "| 旧域名残留页 | " + s.old_domain_pages + " |",
+            "| canonical 缺失 | " + s.canonical_missing + " |",
+            "| canonical 错误 | " + s.canonical_wrong + " |",
+            "| JSON-LD 抽检失败 | " + s.jsonld_sample_fail + " |",
+            "| 内链孤页（<3 链） | " + s.orphan_count + " |",
+            "", "### 孤页 Top10", "", "| 内链数 | 页面 |", "|---|---|",
+            ...s.orphan_top10.map(r => "| " + r.links + " | " + r.path + " |"), ""];
+          const report = fs.existsSync("reports/not-indexed.md") ? "reports/not-indexed.md" : "reports/site-audit.md";
           fs.appendFileSync(report, lines.join("\n"));
           console.log("已追加到 " + report);
           '

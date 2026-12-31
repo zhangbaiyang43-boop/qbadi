@@ -44,6 +44,14 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "";
   .wrap{max-width:900px;margin:0 auto;padding:0 16px}
   header{position:sticky;top:0;z-index:50;background:rgba(250,249,245,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
   .nav{display:flex;align-items:center;gap:10px;height:54px}
+  .head-search{margin-left:auto}
+  @media(max-width:640px){
+    .head-search{display:none}       /* 手机端隐藏顶栏搜索，入口在页脚与搜索页 */
+    .nav{height:50px;gap:8px}
+    .nav nav{gap:10px;font-size:12px}
+    .nav .tag{display:none}
+    body{overflow-x:hidden}
+  }
   .logo{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,#d97757,#c05b3c)}
   .nav strong{font-size:16px}
   .nav .tag{font-size:11px;color:var(--muted)}
@@ -89,15 +97,15 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "";
       <span class="logo">名</span>
       <div><strong>取名吧</strong><br><span class="tag">每天更新好网名</span></div>
     </a>
-    <form action="/search/" method="get" style="margin-left:auto" role="search">
+    <form class="head-search" action="/search/" method="get" role="search">
       <input name="q" placeholder="搜索网名…" aria-label="搜索网名"
              style="width:150px;height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--border);font-size:13px;background:var(--surface);color:var(--text);outline:none">
     </form>
     <nav>
       <a href="/">首页</a>
-      <a href="/cats/">全部分类</a>
-      <a href="/topics/">全部专题</a>
-      <a href="/favorites/">我的收藏</a>
+      <a href="/cats/">分类</a>
+      <a href="/topics/">专题</a>
+      <a href="/favorites/">收藏</a>
     </nav>
   </div>
 </header>

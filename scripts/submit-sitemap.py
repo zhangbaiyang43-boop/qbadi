@@ -105,19 +105,39 @@ if bt:
         rest.sort(key=lambda u: (rank(u), u))
         return daily + rest
     pool = all_dist_urls()
+    # 收录优先：未推送过的新 URL 先推（状态记在 reports/baidu-pushed.json，随 repo 提交）
+    state_path = os.path.join(root, "reports", "baidu-pushed.json")
+    pushed = []
+    if os.path.exists(state_path):
+        try:
+            pushed = json.load(open(state_path))
+        except Exception:
+            pushed = []
+    fresh = [u for u in pool if u not in pushed]
     today = datetime.date.today()
     day_no = (today - datetime.date(2026, 12, 30)).days  # 上线日为轮换起点
     n_per_day, cycle = 10, max(1, (len(pool) + 9) // 10)
-    start = (day_no % cycle) * n_per_day
-    batch = pool[start:start + n_per_day]
+    if fresh:
+        batch = fresh[:n_per_day]
+        mode = f"新页优先（未推 {len(fresh)} 条，本轮推前 {len(batch)} 条）"
+    else:
+        start = (day_no % cycle) * n_per_day
+        batch = pool[start:start + n_per_day]
+        mode = f"轮换（第 {day_no % cycle + 1}/{cycle} 天，{start + 1}-{min(start + n_per_day, len(pool))} 池位）"
     urls = "\n".join(batch)
     try:
         resp = http_post(
             f"http://data.zz.baidu.com/urls?site={urllib.parse.quote(bsite)}&token={urllib.parse.quote(bt)}",
             urls.encode(), {"Content-Type": "text/plain"})
         r = json.loads(resp.read())
-        print(f"✓ 百度推送: 成功 {r.get('success', 0)} 条 / 剩余额度 {r.get('remain', '?')} / 今日批: 第 {day_no % cycle + 1}/{cycle} 天（{start + 1}-{min(start + n_per_day, len(pool))} 池位，池共 {len(pool)} 条）")
-        if int(r.get("success", 0)) < 1:
+        ok = int(r.get("success", 0))
+        print(f"✓ 百度推送: 成功 {ok} 条 / 剩余额度 {r.get('remain', '?')} / {mode}")
+        if ok >= 1:
+            pushed += batch[:ok]
+            os.makedirs(os.path.dirname(state_path), exist_ok=True)
+            json.dump(pushed, open(state_path, "w"))
+            print(f"✓ 已记录推送进度（累计 {len(pushed)}/{len(pool)}）")
+        if ok < 1:
             baidu_fail = True
     except Exception as e:
         baidu_fail = True

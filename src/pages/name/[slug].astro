@@ -38,7 +38,8 @@ const prev = nonSingle[(ni - 1 + nonSingle.length) % nonSingle.length];
 const next = nonSingle[(ni + 1) % nonSingle.length];
 const copy = buildCopy(name, cat, siblings);
 const title = `${name}网名_${cat.name}风格_含义解析与搭配 | 取名吧`;
-const description = `「${name}」是${cat.name}风格的网名，逐字含义解析、适用场景与 ${copy.combos.length} 种搭配建议，一键复制。`;
+const lenLabel = cat.id === 'en' ? '小众' : name.length === 1 ? '单字' : name.length + ' 字';
+const description = `「${name}」是一个${cat.kw}、${lenLabel}网名，适合微信、游戏、小红书等平台昵称使用，附含义解析与搭配推荐，一键复制。`;
 const jsonld = [{
   '@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
     {'@type':'ListItem',position:1,name:'首页',item:'https://qbadi.com/'},

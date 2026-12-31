@@ -39,6 +39,8 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "";
   html{-webkit-text-size-adjust:100%}
   body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
   /* 卡片迷你收藏钮 + 已收藏态（全局，配合 Base 收藏同步脚本） */
+  .sig-badge{display:inline-block;margin:0 4px;padding:1px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:600}
+  .sig-badge:hover{background:var(--accent);color:#fff}
   button.fav{font-size:12px;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--muted);cursor:pointer}
   button.fav:hover{color:var(--accent)}
   button.fav.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}

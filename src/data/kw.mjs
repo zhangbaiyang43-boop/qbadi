@@ -18,23 +18,29 @@ export const ADJS = {
 
 /* 10 个落地组合：slug = kw-序号，逐条人工策划的日期/平台/形容词交叉 */
 export const KW_PAGES = [
-  { slug: 'kw-20270101-douyin-best', date: '2027年1月1日', festival: '元旦', platform: 'douyin', adj: 'best', type: '网名' },
-  { slug: 'kw-20270101-weixin-cute', date: '2027年1月1日', festival: '元旦', platform: 'weixin', adj: 'cute', type: '昵称' },
-  { slug: 'kw-20270115-xhs-best', date: '2027年1月15日', festival: '', platform: 'xhs', adj: 'best', type: '网名' },
-  { slug: 'kw-20270206-douyin-handsome', date: '2027年2月6日', festival: '春节', platform: 'douyin', adj: 'handsome', type: '网名' },
-  { slug: 'kw-20270214-weixin-best', date: '2027年2月14日', festival: '情人节', platform: 'weixin', adj: 'best', type: '昵称' },
-  { slug: 'kw-20270308-xhs-cute', date: '2027年3月8日', festival: '妇女节', platform: 'xhs', adj: 'cute', type: '网名' },
-  { slug: 'kw-20270404-douyin-best', date: '2027年4月4日', festival: '清明', platform: 'douyin', adj: 'best', type: '昵称' },
-  { slug: 'kw-20270520-weixin-handsome', date: '2027年5月20日', festival: '520', platform: 'weixin', adj: 'handsome', type: '网名' },
-  { slug: 'kw-20270601-xhs-cute', date: '2027年6月1日', festival: '儿童节', platform: 'xhs', adj: 'cute', type: '昵称' },
-  { slug: 'kw-20271001-douyin-best', date: '2027年10月1日', festival: '国庆', platform: 'douyin', adj: 'best', type: '网名' },
+  { slug: 'kw-20270101-douyin-best', iso: '2027-01-01', date: '2027年1月1日', festival: '元旦', platform: 'douyin', adj: 'best', type: '网名' },
+  { slug: 'kw-20270101-weixin-cute', iso: '2027-01-01', date: '2027年1月1日', festival: '元旦', platform: 'weixin', adj: 'cute', type: '昵称' },
+  { slug: 'kw-20270115-xhs-best', iso: '2027-01-15', date: '2027年1月15日', festival: '', platform: 'xhs', adj: 'best', type: '网名' },
+  { slug: 'kw-20270206-douyin-handsome', iso: '2027-02-06', date: '2027年2月6日', festival: '春节', platform: 'douyin', adj: 'handsome', type: '网名' },
+  { slug: 'kw-20270214-weixin-best', iso: '2027-02-14', date: '2027年2月14日', festival: '情人节', platform: 'weixin', adj: 'best', type: '昵称' },
+  { slug: 'kw-20270308-xhs-cute', iso: '2027-03-08', date: '2027年3月8日', festival: '妇女节', platform: 'xhs', adj: 'cute', type: '网名' },
+  { slug: 'kw-20270404-douyin-best', iso: '2027-04-04', date: '2027年4月4日', festival: '清明', platform: 'douyin', adj: 'best', type: '昵称' },
+  { slug: 'kw-20270520-weixin-handsome', iso: '2027-05-20', date: '2027年5月20日', festival: '520', platform: 'weixin', adj: 'handsome', type: '网名' },
+  { slug: 'kw-20270601-xhs-cute', iso: '2027-06-01', date: '2027年6月1日', festival: '儿童节', platform: 'xhs', adj: 'cute', type: '昵称' },
+  { slug: 'kw-20271001-douyin-best', iso: '2027-10-01', date: '2027年10月1日', festival: '国庆', platform: 'douyin', adj: 'best', type: '网名' },
 ];
 
 export function kwBuild(p) {
+  /* 构建期倒计时（北京时区）：d=0 当天，正数=还有 N 天，负数=已过 N 天 */
+  const now = new Date(Date.now() + 8 * 3600 * 1000);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const [y, mo, d] = p.iso.split('-').map(Number);
+  const target = new Date(y, mo - 1, d);
+  const days = Math.round((target - today) / 86400000);
   const platform = PLATFORMS[p.platform];
   const adj = ADJS[p.adj];
   const names = adj.catIds.flatMap(cid => cats[cid].words.slice(0, 8)).slice(0, 12);
-  return { ...p, platformName: platform.name, platformTip: platform.tip, adjName: adj.name, adjLine: adj.line, names };
+  return { ...p, days, platformName: platform.name, platformTip: platform.tip, adjName: adj.name, adjLine: adj.line, names };
 }
 
 export function kwBySlug(slug) {

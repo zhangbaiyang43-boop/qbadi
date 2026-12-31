@@ -1,0 +1,175 @@
+{
+  "date": "2027-01-01",
+  "count": 24,
+  "url": "https://qbadi.com/daily/2027-01-01/",
+  "names": [
+    {
+      "name": "云归",
+      "catId": "fresh",
+      "catName": "文艺清新",
+      "catIcon": "🌿",
+      "summary": "「云」舒卷自如，天空的呼吸"
+    },
+    {
+      "name": "Nirvana",
+      "catId": "en",
+      "catName": "英文小众",
+      "catIcon": "🌐",
+      "summary": "英文小众风格，气质干净"
+    },
+    {
+      "name": "谪仙",
+      "catId": "ancient",
+      "catName": "古风诗意",
+      "catIcon": "🏮",
+      "summary": "「谪」谪仙一醉，人间暂住"
+    },
+    {
+      "name": "慕",
+      "catId": "single",
+      "catName": "单字极简",
+      "catIcon": "✨",
+      "summary": "「慕」慕名而来，心动一下"
+    },
+    {
+      "name": "归鹤",
+      "catId": "ancient",
+      "catName": "古风诗意",
+      "catIcon": "🏮",
+      "summary": "「归」归来之时，一切有归属"
+    },
+    {
+      "name": "星域行者",
+      "catId": "chuuni",
+      "catName": "中二热血",
+      "catIcon": "🔥",
+      "summary": "「星」一颗星，微光不灭"
+    },
+    {
+      "name": "江南",
+      "catId": "ancient",
+      "catName": "古风诗意",
+      "catIcon": "🏮",
+      "summary": "「江」一江水，日夜向海"
+    },
+    {
+      "name": "Aspen",
+      "catId": "en",
+      "catName": "英文小众",
+      "catIcon": "🌐",
+      "summary": "英文小众风格，气质干净"
+    },
+    {
+      "name": "断舍离",
+      "catId": "cool",
+      "catName": "高冷简约",
+      "catIcon": "❄️",
+      "summary": "「断」断舍离之后，轻了"
+    },
+    {
+      "name": "拖延本延",
+      "catId": "funny",
+      "catName": "沙雕搞笑",
+      "catIcon": "🤪",
+      "summary": "「拖」拖到最后一刻，拖延实录"
+    },
+    {
+      "name": "沉默",
+      "catId": "cool",
+      "catName": "高冷简约",
+      "catIcon": "❄️",
+      "summary": "「沉」沉得住气，静水深流"
+    },
+    {
+      "name": "传说之人",
+      "catId": "chuuni",
+      "catName": "中二热血",
+      "catIcon": "🔥",
+      "summary": "「传」口口相传，故事流传"
+    },
+    {
+      "name": "一只困困",
+      "catId": "cute",
+      "catName": "可爱软萌",
+      "catIcon": "🍓",
+      "summary": "「一」数之始，也有专一的诚"
+    },
+    {
+      "name": "Sora",
+      "catId": "en",
+      "catName": "英文小众",
+      "catIcon": "🌐",
+      "summary": "英文小众风格，气质干净"
+    },
+    {
+      "name": "关机",
+      "catId": "cool",
+      "catName": "高冷简约",
+      "catIcon": "❄️",
+      "summary": "「关」是关口也是关照"
+    },
+    {
+      "name": "澈",
+      "catId": "single",
+      "catName": "单字极简",
+      "catIcon": "✨",
+      "summary": "「澈」澈到见底，一眼望穿"
+    },
+    {
+      "name": "草莓",
+      "catId": "cute",
+      "catName": "可爱软萌",
+      "catIcon": "🍓",
+      "summary": "「草」草地一躺，云替我忙"
+    },
+    {
+      "name": "淙",
+      "catId": "single",
+      "catName": "单字极简",
+      "catIcon": "✨",
+      "summary": "「淙」淙淙流过，石头听歌"
+    },
+    {
+      "name": "社畜本畜",
+      "catId": "funny",
+      "catName": "沙雕搞笑",
+      "catIcon": "🤪",
+      "summary": "「社」社恐上岗，社交下线"
+    },
+    {
+      "name": "铁憨憨",
+      "catId": "funny",
+      "catName": "沙雕搞笑",
+      "catIcon": "🤪",
+      "summary": "「铁」铁憨憨一枚，憨得可靠"
+    },
+    {
+      "name": "蓝桉",
+      "catId": "fresh",
+      "catName": "文艺清新",
+      "catIcon": "🌿",
+      "summary": "「蓝」蓝色一调，冷静温柔"
+    },
+    {
+      "name": "观云",
+      "catId": "fresh",
+      "catName": "文艺清新",
+      "catIcon": "🌿",
+      "summary": "「观」观一观风，静看局势"
+    },
+    {
+      "name": "糯米团",
+      "catId": "cute",
+      "catName": "可爱软萌",
+      "catIcon": "🍓",
+      "summary": "「糯」糯叽叽一口，甜软到位"
+    },
+    {
+      "name": "亡灵法师",
+      "catId": "chuuni",
+      "catName": "中二热血",
+      "catIcon": "🔥",
+      "summary": "「亡」空无之地，冷感留白"
+    }
+  ]
+}

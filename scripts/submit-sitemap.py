@@ -8,7 +8,7 @@ submit-sitemap.py — 站长平台提交（GSC + 百度），挂在 daily.yml �
   2. 百度站长平台：普通收录推送每日新增 URL（百度 sitemap 需在平台手动提交一次）
 
 环境变量（缺失时对应平台自动跳过，不报错）：
-  SITE_URL                  站点首页，如 https://qbadi.com（必填）
+  SITE_URL                  站点首页，如 https://qbadi.pages.dev（必填）
   GSC_SERVICE_ACCOUNT_JSON  Google 服务账号 JSON 文件路径（有则启用 GSC）
   BAIDU_TOKEN               百度站长平台推送 token（有则启用百度推送）
   BAIDU_SITE                百度平台登记的站点域名（默认取 SITE_URL 去协议）
@@ -85,13 +85,38 @@ baidu_fail = False
 bt = os.environ.get("BAIDU_TOKEN", "")
 if bt:
     bsite = os.environ.get("BAIDU_SITE", SITE_URL.split("//")[-1])
-    urls = "\n".join(daily_urls(1))
+    # 每日 10 条轮换池：daily 页优先 → 其余页按层级排序，按天轮转 10 条，74 天覆盖全站一遍
+    def all_dist_urls():
+        import glob as _g
+        urls = []
+        for f in sorted(_g.glob(os.path.join(dist, "**", "index.html"), recursive=True)):
+            rel = os.path.relpath(os.path.dirname(f), dist)
+            urls.append(f"{SITE_URL}/{'' if rel == '.' else rel.replace(os.sep, '/')}/")
+        daily = [u for u in urls if "/daily/" in u]
+        # daily 按日期倒序（今天的最新页最优先）
+        daily.sort(reverse=True)
+        rest = [u for u in urls if "/daily/" not in u]
+        # 静态页层级：分类聚合 → 专题 → 详情 → 其他
+        def rank(u):
+            if "/cat/" in u: return 0
+            if "/topic/" in u: return 1
+            if "/name/" in u: return 2
+            return 3
+        rest.sort(key=lambda u: (rank(u), u))
+        return daily + rest
+    pool = all_dist_urls()
+    today = datetime.date.today()
+    day_no = (today - datetime.date(2026, 12, 30)).days  # 上线日为轮换起点
+    n_per_day, cycle = 10, max(1, (len(pool) + 9) // 10)
+    start = (day_no % cycle) * n_per_day
+    batch = pool[start:start + n_per_day]
+    urls = "\n".join(batch)
     try:
         resp = http_post(
             f"http://data.zz.baidu.com/urls?site={urllib.parse.quote(bsite)}&token={urllib.parse.quote(bt)}",
             urls.encode(), {"Content-Type": "text/plain"})
         r = json.loads(resp.read())
-        print(f"✓ 百度推送: 成功 {r.get('success', 0)} 条 / 剩余额度 {r.get('remain', '?')}")
+        print(f"✓ 百度推送: 成功 {r.get('success', 0)} 条 / 剩余额度 {r.get('remain', '?')} / 今日批: 第 {day_no % cycle + 1}/{cycle} 天（{start + 1}-{min(start + n_per_day, len(pool))} 池位，池共 {len(pool)} 条）")
         if int(r.get("success", 0)) < 1:
             baidu_fail = True
     except Exception as e:

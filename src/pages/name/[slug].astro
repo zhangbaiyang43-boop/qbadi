@@ -51,7 +51,7 @@ const jsonld = [{
 <Base title={title} description={description} keywords={`${name},${name}网名,${name}含义,${cat.kw}`} jsonld={jsonld}>
   <p class="breadcrumb"><a href="/">首页</a> / <a href={`/cat/${cat.id}/`}>{cat.name}</a> / {name}</p>
   <h1>「{name}」</h1>
-  <p class="lead">{cat.icon} {cat.name}风格网名 · {name.length} 个字 · 逐字解析 + 搭配建议</p>
+  <p class="lead" style="margin-bottom:14px"><a class="sig-badge" href={`/cat/${cat.id}/`}>{cat.icon} {cat.name}</a> · {name.length === 1 ? '单字' : name.length + ' 个字'} · 逐字解析 + 搭配建议</p>
 
   <div class="names" style="grid-template-columns:minmax(0,280px)">
     <div class="name-card">

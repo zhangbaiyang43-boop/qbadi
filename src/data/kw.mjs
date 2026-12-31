@@ -3,6 +3,7 @@
 import { CATS } from './index.mjs';
 import { seededShuffle } from './daily.mjs';
 import CHAR_MEANINGS from './charMeanings.mjs';
+import ETYM from './etymologies.mjs';
 
 const cats = Object.fromEntries(CATS.map(c => [c.id, c]));
 
@@ -167,42 +168,12 @@ export function kwBuild(p) {
     : p.weekly === 7 ? '周日晚上收收心，顺手换个新名字迎接新一周'
     : '';
   /* 名字含义速览（双字版）：每名取首字 + 字典命中的次字，各一句释义；英文页走词源短句池 */
-  const EN_ETYM = {
-    Luna: '源自拉丁语"月亮"，罗马神话中的月亮女神——自带清冷光辉感。',
-    Nova: '拉丁语"新星"，天文学里指亮度骤增的星——适合重启新阶段的人。',
-    Aurora: '罗马黎明女神，也是极光的学名——晨光与极光的双重意象。',
-    Echo: '希腊神话中的回声仙女——喜欢用声音和文字回应世界的人。',
-    Zenith: '天顶、顶点的意思——干脆利落地宣告野心。',
-    Serene: '平静安详，一个自带呼吸感的词。',
-    Solace: '慰藉——把柔软藏在三个音节里。',
-    Ember: '余烬、暗火——表面平静底下有温度。',
-    Wren: '鹪鹩，一种小而灵巧的鸟——小巧但不脆弱。',
-    Sage: '鼠尾草，也是"智者"——草本和智慧双关。',
-    Vesper: '拉丁语"暮星"——黄昏时第一颗亮起来的星。',
-    Celeste: '拉丁语"天空的"——轻盈又有高度。',
-    Aria: '意语"咏叹调"，歌剧里最动人的独唱段落。',
-    Lyra: '天琴座——俄耳甫斯的那把琴，挂在夜空里。',
-    Orion: '猎户座，冬夜最醒目的星座——自带猎手的锋芒。',
-    Vega: '织女星，夏季大三角最亮的一颗——隔着银河也在发光。',
-    Muse: '缪斯，掌管灵感的女神——创作者的本命词。',
-    Yuki: '日语"雪"——干净、安静，落地无声。',
-    Sora: '日语"天空"——平假名的空气感，轻盈无边。',
-    Kiki: '《魔女宅急便》的小魔女——俏皮又有行动力。',
-    Rei: '日语"零/灵"——克制、留白，一个字说完。',
-    Zephyr: '希腊语"西风"，诸神里最温柔的那阵风。',
-    Cosmo: '希腊语"宇宙秩序"——把整个星空装进五个字母。',
-    Aether: '希腊神话第五元素"以太"——天空之上的那层透明。',
-    Mirage: '法语"海市蜃楼"——沙漠尽头的幻影，神秘感拉满。',
-    Nirvana: '梵语"涅槃"——走过轮回后的彻底平静。',
-    Pixel: '像素——数字时代最小的发光单位。',
-    Neon: '霓虹——深夜街头的赛博光感。',
-    Cipher: '密码、暗号——懂的人才读得懂。',
-  };
+
   const MEANINGS = {};
   if (p.platform === 'english' || p.platform === 'en') {
     for (const nm of names) {
       if (Object.keys(MEANINGS).length >= 2) break;
-      if (EN_ETYM[nm]) MEANINGS[nm] = { ch: '词源', text: EN_ETYM[nm] };
+      if (ETYM[nm]) MEANINGS[nm] = { ch: '词源', text: ETYM[nm] };
     }
   } else {
     for (const nm of names.slice(0, 2)) {
@@ -210,7 +181,12 @@ export function kwBuild(p) {
       const c1 = chars.find(ch => CHAR_MEANINGS[ch]);
       const rest = chars.filter(ch => ch !== c1 && CHAR_MEANINGS[ch]);
       const c2 = rest.find(ch => ch !== c1);
-      if (c1 && c2) MEANINGS[nm] = { ch: c1 + c2, text: `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字相配，${adj.name}的气质就立住了` };
+      if (c1 && c2) {
+        const tail = FAMILY[p.platform] === 'game' ? `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字合起来，开局报给队友的就是这两个字的气场`
+          : FAMILY[p.platform] === 'social' ? `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字放在主页，别人扫一眼就能接住你的气质`
+          : `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字合体，${adj.name}的气质就立住了`;
+        MEANINGS[nm] = { ch: c1 + c2, text: tail };
+      }
       else if (c1) MEANINGS[nm] = { ch: c1, text: CHAR_MEANINGS[c1] };
     }
   }

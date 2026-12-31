@@ -56,10 +56,13 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "";
     .nav .tag{display:none}
     body{overflow-x:hidden;padding-bottom:0}
     main.wrap{padding-bottom:70px}
-    .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-    .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--muted);text-decoration:none;padding:2px 0}
-    .tabbar a .ti{font-size:18px;line-height:1}
+    .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom));animation:tabup .35s ease-out both}
+    @keyframes tabup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+    @media(prefers-reduced-motion:reduce){.tabbar{animation:none}}
+    .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--muted);text-decoration:none;padding:2px 0;transition:color .2s}
+    .tabbar a .ti{width:20px;height:20px;transition:transform .2s}
     .tabbar a.active{color:var(--accent);font-weight:600}
+    .tabbar a.active .ti{transform:scale(1.1)}
   }
   .logo{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,#d97757,#c05b3c)}
   .nav strong{font-size:16px}
@@ -131,11 +134,11 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "";
   </div>
 </footer>
 <div class="tabbar" id="tabbar">
-  <a href="/" data-p="/"><span class="ti">🏠</span>首页</a>
-  <a href="/cats/" data-p="/cats"><span class="ti">🗂️</span>分类</a>
-  <a href="/generator/" data-p="/generator"><span class="ti">🎲</span>生成器</a>
-  <a href="/daily/" data-p="/daily"><span class="ti">📅</span>每日</a>
-  <a href="/favorites/" data-p="/favorites"><span class="ti">⭐</span>收藏</a>
+  <a href="/" data-p="/" aria-label="首页"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>首页</a>
+  <a href="/cats/" data-p="/cats" aria-label="分类"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>分类</a>
+  <a href="/generator/" data-p="/generator" aria-label="网名生成器"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.2" cy="8.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.3" fill="currentColor" stroke="none"/></svg>生成器</a>
+  <a href="/daily/" data-p="/daily" aria-label="每日精选"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18"/><path d="M8 2.5v4M16 2.5v4"/><path d="M12 13v4M10 15h4"/></svg>每日</a>
+  <a href="/favorites/" data-p="/favorites" aria-label="我的收藏"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>收藏</a>
 </div>
 <div class="toast" id="toast"></div>
 <script>
@@ -146,8 +149,8 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "";
     var p=a.dataset.p;
     if(p==='/'? cur==='/' : cur.indexOf(p)===0) a.classList.add('active');
   });
-  /* 详情/专题/搜索页归属分类 Tab */
-  if(/^\/(name|topic|search)\//.test(cur)){
+  /* 详情/专题/搜索/分类归档页归属分类 Tab */
+  if(/^\/(name|topic|topics|search)\//.test(cur)||cur==='/topics'){
     tab.forEach(function(a){ if(a.dataset.p==='/cats') a.classList.add('active'); });
   }
 })();

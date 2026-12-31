@@ -1,6 +1,7 @@
 /* 长尾关键词页数据：日期 × 平台 × 形容词 × 网名/昵称/名字
    所有名字均取自 index.mjs 的 CATS 真实词库，不编造热度数据 */
 import { CATS } from './index.mjs';
+import { seededShuffle } from './daily.mjs';
 
 const cats = Object.fromEntries(CATS.map(c => [c.id, c]));
 
@@ -115,15 +116,28 @@ export function kwBuild(p) {
   const adj = ADJS[p.adj];
   const poolIds = platform.catIds || adj.catIds;
   const n = p.n || platform.n || 12;
-  const names = poolIds.flatMap(cid => cats[cid].words)
-    .filter(w => [...w].length <= 7)
-    .slice(0, n);
+  /* 更大候选池 + 确定性洗牌：同主题不同页面不再总是前 N 个名字 */
+  const names = seededShuffle(
+    poolIds.flatMap(cid => cats[cid].words).filter(w => [...w].length <= 7),
+    p.slug + '·names'
+  ).slice(0, n);
+  /* 内容分层：按 平台×形容词 确定性选取补充段落，防模板同构 */
+  const EXTRA = [
+    `很多${platform.name}用户在改${p.type}时会陷入"越想越俗"的循环——其实换个思路：先定一个意象（天气、食物、颜色、地点都行），再在这个意象里挑两三个字，比直接想"要酷要好看"容易得多。`,
+    `${platform.name}的搜索和推荐机制里，${adj.name}的${p.type}容易被同一批人反复使用，重名率天然偏高——把上面列表里的名字改造一下（换一个字、加一个语气词），既是你的版本，又保留了原来的气质。`,
+    `选${p.type}有个"三天法则"：挑出三个候选，分别用三天，每天想一次"这个字念出来顺不顺口、别人叫起来尴不尴尬"，最后留下的那个通常能用半年以上。`,
+    `${platform.name}上${adj.name}的${p.type}有个隐含标准——别人看到时会问"怎么起的？"，能引发一句追问的名字，就是成功的社会化名字，纯自嗨的反而留不住。`,
+    `改${p.type}前先想清楚这个${platform.name}账号的用途：给陌生人看的偏向气质，给朋友看的偏向情绪，给客户看的偏向稳定——同一个名字在不同场景的得分完全不同。`,
+    `${platform.name}的${p.type}更新节奏建议跟着内容走：换头像、换简介、换名字最好一批批来，整体人设的连贯性比单个名字的惊艳更影响路人观感。`,
+  ];
+  const h = [...p.slug].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 0);
+  const extra = EXTRA[h % EXTRA.length].replace('{platform}', platform.name).replace('{adj}', adj.name);
   const WDAY = { 5: '周五', 6: '周六', 7: '周日' };
   const weeklyVibe = p.weekly === 5 ? '每到周五晚上'
     : p.weekly === 6 ? '周六要出门，名字先换'
     : p.weekly === 7 ? '周日晚上收收心，顺手换个新名字迎接新一周'
     : '';
-  return { ...p, days, nCount: p.n || platform.n || 0, weeklyName: p.weekly ? WDAY[p.weekly] : '', weeklyVibe, platformName: platform.name, platformTip: platform.tip, adjName: adj.name, adjLine: adj.line, names };
+  return { ...p, days, nCount: p.n || platform.n || 0, extra, weeklyName: p.weekly ? WDAY[p.weekly] : '', weeklyVibe, platformName: platform.name, platformTip: platform.tip, adjName: adj.name, adjLine: adj.line, names };
 }
 
 export function kwBySlug(slug) {

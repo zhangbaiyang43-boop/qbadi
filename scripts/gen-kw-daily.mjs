@@ -62,7 +62,12 @@ for (let bi = 0; bi < BUCKETS.length; bi++) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + off);
     const plat = b.platforms[pi], adj = b.adjs[ai], type = b.types[ti];
     const date = fmt(d);
-    const slug = `kw-auto-${b.key}-${i + 1}`;
+    const PLAT_PINYIN = { douyin: 'douyin', weixin: 'weixin', xhs: 'xiaohongshu', wangzhe: 'wangzhe', yuanshen: 'yuanshen', lol: 'lol', mhxy: 'menghuan', weibo: 'weibo', qq: 'qq', english: 'yingwen' };
+    const ADJ_PINYIN = { best: 'zuihaoting', handsome: 'zuishuai', cute: 'zuimeng' };
+    const TYPE_PINYIN = { '网名': 'wangming', '昵称': 'nicheng', '名字': 'mingzi', '英文名': 'yingwen' };
+    let slug = `kw-${PLAT_PINYIN[plat]}-${iso(d).replaceAll('-', '')}-${ADJ_PINYIN[adj]}-${TYPE_PINYIN[type]}`;
+    let sn = 2;
+    while (existSlugs.has(slug)) slug = `kw-${PLAT_PINYIN[plat]}-${iso(d).replaceAll('-', '')}-${ADJ_PINYIN[adj]}-${TYPE_PINYIN[type]}-${sn++}`;
     i++;
     if (existSlugs.has(slug)) continue;
     auto.push({ slug, iso: iso(d), date, festival: '', platform: plat, adj, type });

@@ -1,51 +1,46 @@
 ---
 import Base from '../../layouts/Base.astro';
-import AdSlot from '../../components/AdSlot.astro';
-import { KW_PAGES, kwHubSorted, KW_PER_PAGE, DICT_COUNTS } from '../../data/kw.mjs';
+import { kwHubSorted, kwGroupSorted, KW_GROUPS, KW_PER_PAGE, DICT_COUNTS } from '../../data/kw.mjs';
 const title = '日期×平台网名专题_节日昵称大全 | 取名吧';
-const description = '按日期和平台策划的网名昵称专题：元旦、春节、情人节等节点的抖音、微信、小红书改名推荐，最好听、最帅、最萌三个标准，每个名字带含义解析。';
+const description = '按平台类型分类的网名昵称专题：游戏平台、社交平台、英文网名，节日节点改名推荐按临近日期排序每天更新，每个名字带含义解析。';
+const sorted = kwHubSorted();
+const archivePages = Math.max(1, Math.ceil(sorted.length / KW_PER_PAGE));
+const soon = sorted.filter(x => x.kw.days >= 0 && x.kw.days <= 3 && !x.p.weekly).slice(0, 12);
 ---
 <Base title={title} description={description}>
   <p class="breadcrumb"><a href="/">首页</a> / 日期×平台专题</p>
   <h1>日期×平台网名专题</h1>
-  <p class="lead">节日和纪念日是改名高峰——按「哪天 + 哪个平台 + 什么风格」策划了 {KW_PAGES.length} 个专题，每个专题从真实词库精选 {12} 个候选。</p>
-  <div class="names" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
-    {(() => {
-      const PER = KW_PER_PAGE;
-      const sorted = kwHubSorted();
-      const totalPages = Math.max(1, Math.ceil(sorted.length / PER));
-      return sorted.slice(0, PER).map(({ p, kw }) => (
-        <a class="name-card" href={`/kw/${p.slug}/`}>
-          <div class="nm">{p.date} {kw.platformName}</div>
-          <div class="ct">{kw.days === 0 ? '⏳ 就是今天！ ' : kw.days > 0 && !p.weekly ? `⏳ ${kw.days} 天后 · ` : kw.days > 0 ? `⏳ ${kw.weeklyName} · ` : ''}{p.festival ? `${p.festival} · ` : ''}{kw.adjName}的{p.type}</div>
+  <p class="lead">按平台类型挑专题：先选游戏/社交/英文，进去就是每一天的更新内容——今天能用的排最前。</p>
+
+  <div class="cat-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+    {KW_GROUPS.map(g => {
+      const items = kwGroupSorted(g.id);
+      const latest = items.slice(0, 2);
+      return (
+        <a class="cat" href={`/kw/g/${g.id}/`}>
+          <div class="ico">{g.icon}</div>
+          <div class="nm">{g.name}</div>
+          <div class="ct">{items.length} 个专题 · 最新：{latest.map(x => x.p.festival || x.p.date).join('、')}</div>
+          <div class="ct" style="color:var(--muted-foreground,#888)">{g.desc}</div>
         </a>
-      ));
-    })()}
+      );
+    })}
   </div>
-  <div class="pill-row" style="margin:20px 0">
-    {(() => {
-      const PER = KW_PER_PAGE;
-      const totalPages = Math.max(1, Math.ceil(kwHubSorted().length / PER));
-      return (<>
-        {Array.from({ length: totalPages }, (_, i) => i + 1).map(n => (
-          n === 1 ? <span class="pill" style="background:var(--accent-soft);color:var(--accent);font-weight:600">{n}</span>
-          : <a class="pill" href={`/kw/page/${n}/`}>{n}</a>
-        ))}
-        <a class="pill" href="/kw/page/2/">下一页 →</a>
-      </>);
-    })()}
+
+  <h2>临近日期速览</h2>
+  <div class="pill-row">
+    {soon.map(({ p, kw }) => (
+      <a class="pill" href={'/kw/' + p.slug + '/'}>{p.date}{p.festival ? ' ' + p.festival : ''} {kw.platformName}{kw.days === 0 ? ' · 今天' : ' · ' + kw.days + '天'}</a>
+    ))}
   </div>
+
   <h2>往期归档</h2>
   <div class="pill-row">
-    {(() => {
-      const PER = KW_PER_PAGE;
-      const totalPages = Math.max(1, Math.ceil(kwHubSorted().length / PER));
-      return Array.from({ length: totalPages - 1 }, (_, i) => i + 2).map(n => (
-        <a class="pill" href={`/kw/page/${n}/`}>往期专题归档第{n}页</a>
-      ));
-    })()}
+    {Array.from({ length: archivePages - 1 }, (_, i) => i + 2).map(n => (
+      <a class="pill" href={'/kw/page/' + n + '/'}>往期专题归档第{n}页</a>
+    ))}
   </div>
-  <p class="meanings-note">全部 {kwHubSorted().length} 个专题按临近日期排在前、往期沉底，分{Math.ceil(kwHubSorted().length / KW_PER_PAGE)}页展示；本页是最新的一页。</p>
+  <p class="meanings-note">全部 {sorted.length} 个专题按临近日期排在前、往期沉底，分{Math.ceil(sorted.length / KW_PER_PAGE)}页展示；本页是最新的一页。</p>
 
   <h2>数据来源</h2>
   <p class="meanings-note">本页所有专题的候选名字均取自本站人工维护的 8 类真实词库（共 {DICT_COUNTS.names} 个网名），名字释义来自单字意象字典（{DICT_COUNTS.chars} 字）与英文名词源库（{DICT_COUNTS.etym} 词），全部由人工编纂、构建期确定性生成——本站不编造任何热度或排行数据，节日日期为公开日历信息。</p>

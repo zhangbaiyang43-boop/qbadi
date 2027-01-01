@@ -198,6 +198,30 @@ export function kwBuild(p) {
   return { ...p, days, nCount: p.n || platform.n || 0, extra, meanings: MEANINGS, weeklyName: p.weekly ? WDAY[p.weekly] : '', weeklyVibe, platformName: platform.name, platformTip: platform.tip, adjName: adj.name, adjLine: adj.line, names };
 }
 
+/* hub 分组：社交/游戏/英文三大类，用户先选类、再看每日更新 */
+export const KW_GROUPS = [
+  { id: 'game', name: '游戏平台', icon: '🎮', desc: '王者荣耀、原神、英雄联盟、梦幻西游——游戏 ID 专用，名字要和打法对味', platforms: ['wangzhe', 'yuanshen', 'lol', 'mhxy'] },
+  { id: 'social', name: '社交平台', icon: '💬', desc: '抖音、微信、小红书、微博、QQ——头像昵称一套搭，改起来最勤的地方', platforms: ['douyin', 'weixin', 'xhs', 'weibo', 'qq'] },
+  { id: 'english', name: '英文网名', icon: '🌍', desc: '词源含义一次讲清——Luna、Nova、Aurora 这类小众英文名', platforms: ['english'] },
+];
+export const KW_GROUP_IDS = KW_GROUPS.map(g => g.id);
+
+/* 组内专题列表：按日期倒序（每天更新在前），每周档附后；用于组页渲染 */
+export function kwGroupSorted(groupId) {
+  const group = KW_GROUPS.find(g => g.id === groupId);
+  if (!group) return [];
+  const inGroup = KW_PAGES.filter(p => group.platforms.includes(p.platform)).map(p => ({ p, kw: kwBuild(p) }));
+  /* 临近日期优先：今天/倒计时小的在前，已过的沉底（与 hub 排序一致） */
+  const dated = inGroup.filter(x => x.p.iso).sort((a, b) => {
+    const da = a.kw.days < 0 ? 9999 : a.kw.days;
+    const db = b.kw.days < 0 ? 9999 : b.kw.days;
+    if (da !== db) return da - db;
+    return b.p.iso.localeCompare(a.p.iso); /* 同天数（同一天多平台）按日期新在前 */
+  });
+  const weekly = inGroup.filter(x => !x.p.iso);
+  return [...dated, ...weekly];
+}
+
 /* hub 分页每页专题数（首页与分页页共用） */
 export const KW_PER_PAGE = 60;
 

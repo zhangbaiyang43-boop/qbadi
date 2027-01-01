@@ -14,6 +14,7 @@ const cur = months.find(x => x.y === defY && x.m === defM) || months[0];
     <button class="cal-nav" data-dir="-1" aria-label="上个月">‹</button>
     <span class="cal-label">{cur.label}</span>
     <button class="cal-nav" data-dir="1" aria-label="下个月">›</button>
+    <button class="cal-back" type="button" hidden>跳回本月</button>
     <span class="cal-hint">有绿点的日期有更新</span>
   </div>
   <div class="cal-grid">
@@ -41,10 +42,20 @@ const cur = months.find(x => x.y === defY && x.m === defM) || months[0];
       var map = {};
       pairs.forEach(function (s) { var kv = s.split('='); map[kv[0]] = kv[1]; });
       map[id] = y + '-' + ('0' + m).slice(-2);
-      var order = [];
-      pairs.forEach(function (s) { var k = s.split('=')[0]; if (order.indexOf(k) < 0) order.push(k); });
-      if (order.indexOf(id) < 0) order.push(id);
-      history.replaceState(null, '', '#' + order.map(function (k) { return k + '=' + map[k]; }).join('&'));
+      calWriteHash(map, pairs.map(function (s) { return s.split('=')[0]; }).filter(function (k, i, a) { return a.indexOf(k) === i; }).concat(Object.keys(map).filter(function (k) { return pairs.every(function (s) { return s.split('=')[0] !== k; }); })));
+    }
+    function calClearHash(id) {
+      var h = (location.hash || '').replace(/^#/, '');
+      var pairs = h ? h.split('&').filter(function (s) { return s && s.indexOf('=') > 0; }) : [];
+      var map = {};
+      pairs.forEach(function (s) { var kv = s.split('='); map[kv[0]] = kv[1]; });
+      delete map[id];
+      var order = pairs.map(function (s) { return s.split('=')[0]; }).filter(function (k) { return k !== id && map[k] !== undefined; });
+      calWriteHash(map, order);
+    }
+    function calWriteHash(map, order) {
+      var str = order.filter(function (k) { return map[k] !== undefined; }).map(function (k) { return k + '=' + map[k]; }).join('&');
+      history.replaceState(null, '', str ? '#' + str : location.pathname + location.search);
     }
     function calRender(box, entry, y, m) {
       var mon = entry.months.find(function (x) { return x.y === y && x.m === m; }) || entry.months.find(function (x) { return x.y === entry.defY && x.m === entry.defM; }) || entry.months[0];
@@ -65,6 +76,8 @@ const cur = months.find(x => x.y === defY && x.m === defM) || months[0];
       }
       box.querySelector('.cal-days').innerHTML = html;
       box.dataset.y = mon.y; box.dataset.m = mon.m;
+      var back = box.querySelector('.cal-back');
+      if (back) back.hidden = (mon.y === entry.defY && mon.m === entry.defM);
     }
     function calInit() {
       document.querySelectorAll('.cal-box').forEach(function (box) {
@@ -85,6 +98,14 @@ const cur = months.find(x => x.y === defY && x.m === defM) || months[0];
               calSetHash(entry.id, ny, nm);
             });
           });
+          var back = box.querySelector('.cal-back');
+          if (back && !back.__calBound) {
+            back.__calBound = true;
+            back.addEventListener('click', function () {
+              calRender(box, entry, entry.defY, entry.defM);
+              calClearHash(entry.id);
+            });
+          }
         }
       });
     }
@@ -109,6 +130,8 @@ a.cal-cell:hover{background:var(--accent-soft)}
 .cal-future{color:var(--muted-foreground,#bbb);opacity:.45}
 .cal-nav{width:26px;height:26px;border-radius:8px;border:1px solid var(--border);background:var(--surface,#fff);color:var(--accent);cursor:pointer;font-size:15px;line-height:1;padding:0}
 .cal-nav:hover{background:var(--accent-soft)}
+.cal-back{margin-left:10px;padding:4px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface,#fff);color:var(--accent);font-size:12px;cursor:pointer}
+.cal-back:hover{border-color:var(--accent);background:var(--accent-soft)}
 .cal-label{font-weight:600;margin:0 6px}
 .cal-hint{font-size:12px;color:var(--muted-foreground,#999);margin-left:8px}
 .cal-side-title{font-size:13px;color:var(--muted-foreground,#888);margin:10px 0 6px}

@@ -58,7 +58,7 @@ const REG_INDS = ['科技', '商贸', '咨询', '建材', '文化', '贸易'];
 const CITY_INDS = ['会展', '文旅', '家政', '婚庆', '民宿', '康养', '研学', '宠物'];
 /* 城市画像：每城 2-3 个主打行业（本地产业常识配对，零编造），词库生成按画像加权——
    主打行业每字号必占 2 席（24 词/城/行业），其余 6 行业轮转填充 */
-const CITY_PROFILE = {
+export const CITY_PROFILE = {
   shanghai: ['会展', '文旅', '家政'], hangzhou: ['文旅', '民宿', '研学'], suzhou: ['文旅', '民宿', '家政'],
   nanjing: ['文旅', '研学', '康养'], ningbo: ['会展', '研学', '宠物'], wuxi: ['康养', '研学', '文旅'],
   wenzhou: ['宠物', '家政', '会展'], changzhou: ['文旅', '康养', '研学'], hefei: ['研学', '家政', '文旅'], qingdao: ['文旅', '康养', '会展'],
@@ -111,6 +111,9 @@ const CITY_PINS = {
   west: { chengdu: '成都', chongqing: '重庆', xian: '西安', kunming: '昆明', guiyang: '贵阳', lanzhou: '兰州', nanning: '南宁', nanchang: '南昌', lasa: '拉萨', yinchuan: '银川' },
 };
 export const QIYE_CITY_PINS = CITY_PINS;
+export const CITY_PIN_TO_NAME = Object.fromEntries(
+  Object.values(CITY_PINS).flatMap(cs => Object.entries(cs).map(([pin, name]) => [pin, name]))
+);
 export const QIYE_CITY_PLATFORMS = Object.fromEntries(
   Object.entries(CITY_PINS).flatMap(([rid, cities], ri) =>
     Object.entries(cities).map(([pin, city], ci) => [

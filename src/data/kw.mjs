@@ -198,6 +198,18 @@ export function kwBuild(p) {
   return { ...p, days, nCount: p.n || platform.n || 0, extra, meanings: MEANINGS, weeklyName: p.weekly ? WDAY[p.weekly] : '', weeklyVibe, platformName: platform.name, platformTip: platform.tip, adjName: adj.name, adjLine: adj.line, names };
 }
 
+/* hub 专题排序：临近日期优先（已过沉底），每周固定档紧随其后——分页共用，确定性 */
+export function kwHubSorted() {
+  const items = KW_PAGES.map(p => ({ p, kw: kwBuild(p) }));
+  const dated = items.filter(x => !x.p.weekly).sort((a, b) => {
+    const da = a.kw.days < 0 ? 9999 : a.kw.days;
+    const db = b.kw.days < 0 ? 9999 : b.kw.days;
+    return da - db;
+  });
+  const weekly = items.filter(x => x.p.weekly).sort((a, b) => a.kw.days - b.kw.days);
+  return [...dated, ...weekly];
+}
+
 /* 字典/词源实数（构建期注入，防页面硬编码数字漂移失真） */
 export const DICT_COUNTS = { names: CATS.reduce((s, c) => s + c.words.length, 0), chars: Object.keys(CHAR_MEANINGS).length, etym: Object.keys(ETYM).length };
 

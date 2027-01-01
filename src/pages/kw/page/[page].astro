@@ -1,0 +1,39 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { kwHubSorted } from '../../../data/kw.mjs';
+const PER = 60;
+const sorted = kwHubSorted();
+const totalPages = Math.max(1, Math.ceil(sorted.length / PER));
+export function getStaticPaths() {
+  const PER = 60;
+  const sorted = kwHubSorted();
+  const totalPages = Math.max(1, Math.ceil(sorted.length / PER));
+  return Array.from({ length: totalPages - 1 }, (_, i) => ({ params: { page: String(i + 2) } }));
+}
+const pageNo = parseInt(Astro.params.page, 10);
+const items = sorted.slice((pageNo - 1) * PER, pageNo * PER);
+const title = `日期×平台网名专题 第${pageNo}页_节日昵称大全 | 取名吧`;
+const description = '按日期和平台策划的网名昵称专题：元旦、春节、情人节等节点的抖音、微信、小红书改名推荐，最好听、最帅、最萌三个标准，每个名字带含义解析。';
+const pager = (n) => n === 1 ? '/kw/' : `/kw/page/${n}/`;
+---
+<Base title={title} description={description}>
+  <p class="breadcrumb"><a href="/">首页</a> / <a href="/kw/">日期×平台专题</a> / 第 {pageNo} 页</p>
+  <h1>日期×平台网名专题（第 {pageNo} 页）</h1>
+  <p class="lead">本页共 {totalPages} 页，这里是第 {pageNo} 页；最新日期的专题在 <a href="/kw/" style="color:var(--accent)">第一页</a>。</p>
+  <div class="names" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+    {items.map(({ p, kw }) => (
+      <a class="name-card" href={`/kw/${p.slug}/`}>
+        <div class="nm">{p.date} {kw.platformName}</div>
+        <div class="ct">{kw.days === 0 ? '⏳ 就是今天！ ' : kw.days > 0 && !p.weekly ? `⏳ ${kw.days} 天后 · ` : kw.days > 0 ? `⏳ ${kw.weeklyName} · ` : ''}{p.festival ? `${p.festival} · ` : ''}{kw.adjName}的{p.type}</div>
+      </a>
+    ))}
+  </div>
+  <div class="pill-row" style="margin:20px 0">
+    {pageNo > 1 && <a class="pill" href={pager(pageNo - 1)}>← 上一页</a>}
+    {Array.from({ length: totalPages }, (_, i) => i + 1).map(n => (
+      n === pageNo ? <span class="pill" style="background:var(--accent-soft);color:var(--accent);font-weight:600">{n}</span>
+      : <a class="pill" href={pager(n)}>{n}</a>
+    ))}
+    {pageNo < totalPages && <a class="pill" href={pager(pageNo + 1)}>下一页 →</a>}
+  </div>
+</Base>

@@ -41,10 +41,10 @@ const chg = seededShuffle(names, p.slug + '·排序').slice(0, 12);
 
   <div class="names">
     {chg.map(n => (
-      <a class="name-card" href={`/name/${n}/`}>
+      <div class="name-card" id={'nm-' + n}>
         <div class="nm">{n}</div>
-        <div class="acts"><button class="copy" onclick={`event.preventDefault();copyText('${n}')`}>复制</button><button class="fav" onclick={`event.preventDefault();toggleFav('${n}',this)`}>☆</button></div>
-      </a>
+        <div class="acts"><button class="copy" onclick={`copyText('${n}')`}>复制</button><button class="fav" onclick={`toggleFav('${n}',this)`}>☆</button></div>
+      </div>
     ))}
   </div>
 

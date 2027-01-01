@@ -1,7 +1,7 @@
 ---
 import Base from '../../../../layouts/Base.astro';
 import Calendar from '../../../../components/Calendar.astro';
-import { PLATFORMS, ADJS, kwPlatformSorted, KW_PER_PAGE } from '../../../../data/kw.mjs';
+import { PLATFORMS, ADJS, kwPlatformSorted, KW_PER_PAGE, KW_GROUPS } from '../../../../data/kw.mjs';
 export function getStaticPaths() {
   const paths = [];
   for (const pid of Object.keys(PLATFORMS)) {
@@ -73,7 +73,7 @@ const adjCals = adjSections.map(s => {
 const CAL_MONTHS = Object.fromEntries(adjCals.map(c => [c.key, c.months]));
 ---
 <Base title={title} description={description}>
-  <p class="breadcrumb"><a href="/">首页</a> / <a href="/kw/">日期专题</a> / <a href={'/kw/g/' + pid + '/'}>{plat.name}</a>{pageNo > 1 ? `（第 ${pageNo} 页）` : ''}</p>
+  <p class="breadcrumb"><a href="/">首页</a> / <a href="/kw/">日期专题</a> / <a href={KW_GROUPS.find(g => g.platforms.includes(pid)) ? '/kw/g/' + KW_GROUPS.find(g => g.platforms.includes(pid)).id + '/' : '/kw/'}>{plat.name}</a>{pageNo > 1 ? `（第 ${pageNo} 页）` : ''}</p>
   <h1>{plat.name}网名专题{pageNo > 1 ? `（第 ${pageNo} 页）` : ''}</h1>
   <p class="lead">{plat.tip} 日历上有绿点的日期就是有更新的专题，点进去直接挑名字。</p>
   {adjSections.map(s => (

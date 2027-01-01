@@ -34,6 +34,14 @@ try {
   adOk ? ok('广告密度：无页面超过 30% 红线') : fail('广告密度超标\n' + out);
 } catch (e) { fail('广告密度审计运行失败'); }
 
+/* 5) title 长度门禁（>30 全角字符即失败，展示不被搜索截断） */
+try {
+  const out = execSync('node scripts/audit-titles.mjs', { cwd: ROOT, stdio: 'pipe' }).toString().trim().split('\n')[0];
+  ok('title 长度门禁：' + out);
+} catch (e) {
+  fail('title 超长（>30 全角）\\n' + e.stdout?.toString());
+}
+
 /* 4) 页面数统计 + 与基线对比 */
 const countPages = (prefix) => {
   const dir = path.join(ROOT, 'dist', prefix);

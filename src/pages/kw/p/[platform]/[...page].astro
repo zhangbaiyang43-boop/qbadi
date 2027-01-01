@@ -1,5 +1,6 @@
 ---
 import Base from '../../../../layouts/Base.astro';
+import Calendar from '../../../../components/Calendar.astro';
 import { PLATFORMS, ADJS, kwPlatformSorted, KW_PER_PAGE } from '../../../../data/kw.mjs';
 export function getStaticPaths() {
   const paths = [];
@@ -59,7 +60,7 @@ const buildCal = (y, m, byDate, slugOf) => {
     const hits = byDate[iso];
     cells.push(hits ? { d, n: hits.length, href: '/kw/' + slugOf(hits[0].p) + '/', tip: iso + '：' + hits.length + ' 个专题' } : { d, n: 0 });
   }
-  return { label: y + ' 年 ' + (m + 1) + ' 月', cells };
+  return { y, m: m + 1, label: y + ' 年 ' + (m + 1) + ' 月', cells };
 };
 const adjCals = adjSections.map(s => {
   const months = [];
@@ -69,7 +70,7 @@ const adjCals = adjSections.map(s => {
   }
   return { key: s.key, months };
 });
-const CAL_DATA = Object.fromEntries(adjCals.map(c => [c.key, c.months]));
+const CAL_MONTHS = Object.fromEntries(adjCals.map(c => [c.key, c.months]));
 ---
 <Base title={title} description={description}>
   <p class="breadcrumb"><a href="/">首页</a> / <a href="/kw/">日期专题</a> / <a href={'/kw/g/' + pid + '/'}>{plat.name}</a>{pageNo > 1 ? `（第 ${pageNo} 页）` : ''}</p>
@@ -79,19 +80,9 @@ const CAL_DATA = Object.fromEntries(adjCals.map(c => [c.key, c.months]));
     <>
       <h2>{plat.name}{s.adj.name}的{s.all[0].p.type}<span style="font-size:14px;font-weight:400;color:var(--muted-foreground,#888)">（{adjCount(s.key)} 个日期专题）</span></h2>
       <div class="cal-wrap">
-        <div class="cal-box" data-cal={s.key}>
-          <div class="cal-title">
-            <button class="cal-nav" data-dir="-1" aria-label="上个月">‹</button>
-            <span class="cal-label">{monthLabel}</span>
-            <button class="cal-nav" data-dir="1" aria-label="下个月">›</button>
-            <span class="cal-hint">有绿点的日期有更新</span>
-          </div>
-          <div class="cal-grid">
-            <span class="cal-wd">一</span><span class="cal-wd">二</span><span class="cal-wd">三</span><span class="cal-wd">四</span><span class="cal-wd">五</span><span class="cal-wd">六</span><span class="cal-wd">日</span>
-          </div>
-          <div class="cal-days"></div>
+        <Calendar id={s.key} months={CAL_MONTHS[s.key]} todayIso={todayISO} defY={Y} defM={M + 1}>
           {s.today && <a class="pill" href={'/kw/' + s.today.p.slug + '/'} style="border-color:var(--accent);color:var(--accent)">⏳ 今天正好有更新 →</a>}
-        </div>
+        </Calendar>
         <div class="cal-side">
           {s.festivals.length > 0 && <>
             <div class="cal-side-title">节日专题</div>
@@ -138,71 +129,5 @@ const CAL_DATA = Object.fromEntries(adjCals.map(c => [c.key, c.months]));
     <a class="pill" href="/kw/">← 返回专题总览</a>
   </div>
 </Base>
-<script is:inline define:vars={{ CAL_DATA, TODAY_ISO: todayISO, CUR_Y: Y, CUR_M: M }}>
-  (function(){
-    var WD = ['一','二','三','四','五','六','日'];
-    function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
-    function render(box, data, y, m){
-      var mon = data[m - 1] || data[0];
-      box.querySelector('.cal-label').textContent = mon.label;
-      var fw = new Date(y, m - 1, 1).getDay(); fw = (fw + 6) % 7;
-      var dim = new Date(y, m, 0).getDate();
-      var html = '';
-      for (var i = 0; i < fw; i++) html += '<span class="cal-cell cal-empty"></span>';
-      for (var d = 1; d <= dim; d++) {
-        var cell = mon.cells[fw + d - 1];
-        var iso = y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2);
-        var todayCls = iso === TODAY_ISO ? ' cal-today' : '';
-        if (cell && cell.n > 0) {
-          var dotCls = cell.n >= 2 ? ' cal-dot-lv2' : ' cal-dot-lv1';
-          html += '<a class="cal-cell cal-has' + todayCls + '" href="' + esc(cell.href) + '" title="' + esc(cell.tip) + '">' + d + '<span class="cal-dot' + dotCls + '"></span></a>';
-        } else {
-          html += '<span class="cal-cell' + todayCls + '">' + d + '</span>';
-        }
-      }
-      box.querySelector('.cal-days').innerHTML = html;
-      box.dataset.y = y; box.dataset.m = m;
-    }
-    document.querySelectorAll('.cal-box[data-cal]').forEach(function(box){
-      var key = box.dataset.cal;
-      var data = CAL_DATA[key] || [];
-      var y = CUR_Y, m = CUR_M + 1;
-      render(box, data, y, m);
-      box.querySelectorAll('.cal-nav').forEach(function(btn){
-        btn.addEventListener('click', function(){
-          var dir = parseInt(btn.dataset.dir, 10);
-          var ny = parseInt(box.dataset.y, 10), nm = parseInt(box.dataset.m, 10) + dir;
-          if (nm < 1) { nm = 12; ny--; } if (nm > 12) { nm = 1; ny++; }
-          if (nm < 1 || nm > 12 || ny < CUR_Y - 1 || ny > CUR_Y + 2) return;
-          render(box, data, ny, nm);
-        });
-      });
-    });
-  })();
-</script>
-<style is:global>
-.cal-wrap{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:24px;align-items:start;margin:12px 0 28px}
-.cal-box{background:var(--surface,#fff);border:1px solid var(--border);border-radius:12px;padding:14px}
-.cal-title{font-size:13px;color:var(--muted-foreground,#888);margin-bottom:10px}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:320px}
-.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:320px}
-.cal-nav{width:26px;height:26px;border-radius:8px;border:1px solid var(--border);background:var(--surface,#fff);color:var(--accent);cursor:pointer;font-size:15px;line-height:1;padding:0}
-.cal-nav:hover{background:var(--accent-soft)}
-.cal-label{font-weight:600;margin:0 6px}
-.cal-hint{font-size:12px;color:var(--muted-foreground,#999);margin-left:8px}
-.cal-dot-lv1{background:#9be9a8 !important}
-.cal-dot-lv2{background:#2da44e !important}
-.cal-wd{text-align:center;font-size:12px;color:var(--muted-foreground,#999);padding:2px 0}
-.cal-cell{position:relative;text-align:center;font-size:13px;padding:7px 0;border-radius:8px;min-height:30px;display:block;color:var(--text)}
-a.cal-cell{color:var(--accent);font-weight:600}
-a.cal-cell:hover{background:var(--accent-soft)}
-.cal-empty{min-height:30px}
-.cal-today{background:var(--accent-soft)}
-.cal-dot{position:absolute;left:50%;transform:translateX(-50%);bottom:1px;width:6px;height:6px;border-radius:50%;background:#2da44e;display:inline-block}
-.cal-side-title{font-size:13px;color:var(--muted-foreground,#888);margin:10px 0 6px}
-.cal-fest{display:block;padding:8px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;text-decoration:none}
-.cal-fest:hover{border-color:var(--accent)}
-.cal-fest b{display:block;color:var(--text);font-size:14px}
-.cal-fest span{color:var(--muted-foreground,#888);font-size:12px}
-@media (max-width:720px){.cal-wrap{grid-template-columns:1fr}}
-</style>
+
+

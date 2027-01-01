@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
+import Calendar from '../../components/Calendar.astro';
 import { dailyPick, allDates, fmt } from '../../data/daily.mjs';
 
 /* 生成日期页：最近 90 天 ∪ public/history/dates.json 登记的历史日期（永不 404） */
@@ -14,6 +15,25 @@ const all = allDates();
 const i = all.indexOf(date);
 const prev = i < all.length-1 ? all[i+1] : null;   // 昨日（更早）
 const next = i > 0 ? all[i-1] : null;              // 明日（未来页在当天构建后才存在）
+
+/* 日历组件数据：本日期所在月 ±1 月，有日期页的格子带绿点直达 */
+import reg from '../../public/history/dates.json';
+const dSet = new Set(all);
+const [dy, dm] = date.split('-').map(Number);
+const dailyMonths = [-1, 0, 1].map(off => {
+  const d0 = new Date(dy, dm - 1 + off, 1);
+  const y = d0.getFullYear(), m0 = d0.getMonth(), mm = m0 + 1;
+  const fw = (new Date(y, m0, 1).getDay() + 6) % 7;
+  const dim = new Date(y, mm, 0).getDate();
+  const cells = [];
+  for (let k = 0; k < fw; k++) cells.push(null);
+  for (let d = 1; d <= dim; d++) {
+    const iso = y + '-' + String(mm).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    cells.push(dSet.has(iso) ? { d, n: 1, href: '/daily/' + iso + '/', tip: iso + ' 每日精选' } : { d, n: 0 });
+  }
+  return { y, m: mm, label: y + ' 年 ' + mm + ' 月', cells };
+});
+const [ty, tm, td] = date.split('-').map(Number);
 
 const title = `${date} 每日精选网名_今日推荐${items.length}个 | 取名吧`;
 const description = `${date} 精选网名推荐：${items.slice(0,4).map(x=>x.name).join('、')} 等 ${items.length} 个，每日更新，一键复制。`;
@@ -64,5 +84,8 @@ const jsonld = [
     <button class="pill" onclick="scrollTo({top:0,behavior:'smooth'})" style="cursor:pointer">↑ 回顶部</button>
     <a class="pill" href="/">回到首页</a>
   </div>
+
+  <h2>每日精选日历</h2>
+  <Calendar id="daily" months={dailyMonths} todayIso={date} defY={ty} defM={tm} />
 
 </Base>

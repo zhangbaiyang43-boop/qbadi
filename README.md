@@ -38,3 +38,43 @@ npm run preview    # 本地预览 dist
 - **daily 历史页机制**：日期页 = 最近 90 天 ∪ `public/history/dates.json` 登记的历史日期（由 daily.mjs 每日追加）。已上线的日期页永不再生成时消失 → 不产生 404。
 - 服务器方案：crontab `0 0 * * * cd /workspace/qumingba && node scripts/check-chars.mjs && npm run build && node scripts/daily.mjs && rsync ...`
 
+---
+
+# 人工扩容速查卡（cron 之外动手时照这里做）
+
+> 现状：`prebuild` 挂了**两道门禁**——`check-chars.mjs`（缺字阻断）+ `check-meanings-coverage.mjs`（字典/词源覆盖率阻断）。任何扩容不达标，构建直接 exit 1。**改完必跑 `npm run build`，全绿才算完。**
+
+## A. 加词库（给某个分类加名字）
+
+1. 改 `src/data/index.mjs`：在对应 CATS 分类的 `words` 数组里加名字（≤7 字；加完同步更新 `sig` 招牌名断言要求——sig 必须仍在 words 里）。
+2. **新名字的每个用字必须已在 `src/data/charMeanings.mjs` 字典里**——不在就给缺的字补一条（8-12 字意象短句，句式不得与已有条目雷同）。运行 `node scripts/check-chars.mjs` 可列出所有缺字。
+3. 若该名字进 en（英文）词库：必须在 `src/data/etymologies.mjs` 补词源（真实语源；不确定就写意象来源，**不许编造语源**）。
+4. 验证：`npm run build`（prebuild 两道门禁自动跑）→ 全绿 → 页面数增加量符合预期。
+
+## B. 补字典（加中文字释义）
+
+1. 改 `src/data/charMeanings.mjs`：`'字':'8-12字意象短句'`，句式差异化（现状 711 字，全站中文词库用字已全覆盖，此步只为新用字服务）。
+2. 无需改页面：`kw.mjs` 的 `DICT_COUNTS.chars` 构建期自动取实数，页面上的"711 字"自动跟随。
+3. 验证：`node scripts/check-meanings-coverage.mjs` + `npm run build`。
+
+## C. 补词源（加英文名）
+
+1. 改 `src/data/etymologies.mjs`：`'Word': '语源/意象一句'`；en 词库当前 80 词全覆盖（门禁断言 80/80，加词不加词源会 **prebuild exit 1**）。
+2. 页面上"80 词"经 `DICT_COUNTS.etym` 自动跟随，无需改模板。
+
+## D. 加 kw 专题（手动长尾页）
+
+1. 改 `src/data/kw.mjs` 的 `KW_PAGES`：`{slug:'kw-YYYYMMDD-平台-形容词(-类型)', platform, adj, type, date:'2027年X月X日', iso:'YYYY-MM-DD', festival?, weekly?, n?}`。
+2. slug 规则：手动页 `kw-YYYYMMDD-platform-adj(-type)`；**不得手改** `src/data/kwAuto.json`（cron 02:30 自动生成，游标在 `reports/kw-auto-state.json`）。
+3. 改 POOLS 文案/收尾句后必做**确定性对拍**：同 slug 两次构建 `meanings`/`extra` 必须 JSON 相等（无 Math.random，全哈希）。
+4. 注意 `FAMILY[...]` 的 key 是**平台 slug**（如 `'wangzhe'`），不是 PLATFORMS 对象——传错会静默走通用版。
+
+## E. 构建与发布
+
+```bash
+npm run build    # 门禁 + 产出 dist/（kw 详情自动带上槽位段落+含义速览+出处小字）
+node scripts/ad-audit.mjs   # 广告密度红线 30%
+```
+
+推送按 `reports/git-sync-rules.md` 执行（先 fetch+rebase，git 身份已全局配置）；页面数字（字典/词源/词库总量）全部构建期实数注入，**永远不要在模板里手写数据规模**。
+

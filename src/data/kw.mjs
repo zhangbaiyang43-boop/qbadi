@@ -6,7 +6,7 @@ import { PLATFORM_POOLS_P1 } from './platformPoolsP1.mjs';
 import { QIYE_POOLS, QIYE_CITY_PLATFORMS, QIYE_CITY_PINS } from './platformPoolsQiye.mjs';
 import { XIAOHAI_NANBAO, XIAOHAI_NVBAO, XIAOHAI_RUMING } from './platformPoolsXiaohai.mjs';
 import { XIAOSHUO_XUANHUAN, XIAOSHUO_DUSHI, XIAOSHUO_GUOFENG } from './platformPoolsXiaoshuo.mjs';
-import { seededShuffle } from './daily.mjs';
+import { seededShuffle, beijingNow } from './daily.mjs';
 import CHAR_MEANINGS from './charMeanings.mjs';
 import ETYM from './etymologies.mjs';
 
@@ -146,7 +146,7 @@ if (fs.existsSync(AUTO_PATH)) {
 
 export function kwBuild(p) {
   /* 构建期倒计时（北京时区）：d=0 当天，正数=还有 N 天，负数=已过 N 天 */
-  const now = new Date(Date.now() + 8 * 3600 * 1000);
+  const now = beijingNow();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   let target, days;
   if (p.weekly) {

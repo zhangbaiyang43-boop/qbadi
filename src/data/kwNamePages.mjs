@@ -48,6 +48,19 @@ const KW_COMBOS = [
   (w, p) => `英文名配对：给「${w}」配一个首字母或含义呼应的英文小名，中英双卡在${p}资料页交替使用。`,
 ];
 
+/* en 平台英文词专属玩法（建议型零编造） */
+const EN_COMBOS = [
+  (w, p) => `Case variants: try ${w.toLowerCase()} / ${titleCase(w)} / ${w.toUpperCase()} — pick the casing that reads best as a ${p} ID, then keep it consistent across platforms.`,
+  (w, p) => `Underscore or hyphen: ${w.toLowerCase()} reads cleaner, ${w.toLowerCase().replace(/\s+/g,'_')} feels more "username", ${w.toLowerCase().replace(/\s+/g,'-')} more "brand" — choose by the vibe you want on ${p}.`,
+  (w, p) => `Initials shortcut: take the first letters of "${w}" as a compact handle, and keep the full "${w}" in your ${p} bio so friends can still find you.`,
+  (w, p) => `Double-meaning twist: "${w}" carries a mood on its own — pair it with a short Chinese line in your ${p} bio to translate the vibe without over-explaining.`,
+  (w, p) => `Number dressing: swapping one letter with a look-alike digit changes the shape of "${w}" without changing how it sounds — test readability on ${p} before settling.`,
+  (w, p) => `Emoji pairing: put one emoji that echoes "${w}"'s mood right after it, so the ${p} profile stays minimal yet memorable.`,
+  (w, p) => `Signature reuse: "${w}" is short enough for a ${p} signature line — copy it there when the nickname field is taken by something else.`,
+  (w, p) => `Cross-platform lock: register "${w}" on ${p} first, then reuse the exact same casing elsewhere so search engines and friends both match it to you.`,
+];
+function titleCase(w){ return w.replace(/\b[a-z]/g, c => c.toUpperCase()); }
+
 /**
  * 词页加厚数据：同平台相关词 8（只链已有页面）+ 追更日历 months（词的命中日期绿点直链）。
  * 确定性：相关词 seededShuffle(word·相关)；玩法 seededShuffle(word·玩法)；日历锚月 = 最新命中月，前 1 后 3。
@@ -58,7 +71,8 @@ export function kwNameExtras(word, pid) {
   const slugs = buildNameSlugSet();
   const pool = ((PLATFORMS[pid] && PLATFORMS[pid].words) || []).filter(w => w !== word && slugs.has(w) && (idx.get(w) || []).length > 0);
   const related = seededShuffle([...new Set(pool)], word + '·相关').slice(0, 8).map(w => ({ w, hits: idx.get(w).length }));
-  const combos = seededShuffle(KW_COMBOS, word + '·玩法').slice(0, 4).map(f => f(word, (PLATFORMS[pid] && PLATFORMS[pid].name) || pid));
+  const isEn = /^[a-zA-Z\s]+$/.test(word);
+  const combos = seededShuffle(isEn ? EN_COMBOS : KW_COMBOS, word + '·玩法' + (isEn ? '·en' : '')).slice(0, 4).map(f => f(word, (PLATFORMS[pid] && PLATFORMS[pid].name) || pid));
   /* 日历：锚月 = 最新命中的月份；范围前 1 后 3 */
   const byIso = {};
   for (const l of links) (byIso[l.iso] = byIso[l.iso] || []).push(l);

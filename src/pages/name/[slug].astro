@@ -4,7 +4,7 @@ import AdSlot from '../../components/AdSlot.astro';
 import Calendar from '../../components/Calendar.astro';
 import { CATS, allNames, isSingle } from '../../data/index.mjs';
 import { buildCopy } from '../../data/copy.mjs';
-import { seededShuffle } from '../../data/daily.mjs';
+import { seededShuffle, todayBJ } from '../../data/daily.mjs';
 import { PLATFORMS, KW_GROUPS } from '../../data/kw.mjs';
 import { buildKwNameIndex, kwNameData, kwNameExtras } from '../../data/kwNamePages.mjs';
 
@@ -33,7 +33,7 @@ const kwChars = isKw ? kwNameData(kwWord).chars : [];
 const kwTop = isKw ? kwLinks.slice(0, 12) : [];
 const kwPlatName = isKw ? (PLATFORMS[Astro.props.kw.platform]?.name || '') : '';
 const kwExtras = isKw ? kwNameExtras(kwWord, Astro.props.kw.platform) : null;
-const kwTodayIso = isKw ? new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10) : '';
+const kwTodayIso = isKw ? todayBJ() : '';
 const kwGroupHref = isKw ? (() => { const g = KW_GROUPS.find(g => g.platforms.includes(Astro.props.kw.platform)); return g ? '/kw/g/' + g.id + '/' : '/kw/'; })() : '';
 const kwGroupName = isKw ? (() => { const g = KW_GROUPS.find(g => g.platforms.includes(Astro.props.kw.platform)); return g ? g.name : '日期专题'; })() : '';
 const kwTitle = isKw ? `${kwWord}网名_含义解析_反查${kwLinks.length}个专题 | 取名吧` : '';

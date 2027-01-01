@@ -50,6 +50,10 @@ export function fmt(d){ return d.toISOString().slice(0,10); }
 export function beijingNow(){
   return new Date(Date.now() + 8 * 3600 * 1000);
 }
+/** 北京时间当天 ISO 日期（YYYY-MM-DD）——全站统一口径 */
+export function todayBJ(){
+  return fmt(beijingNow());
+}
 export function lastNDays(n, base=beijingNow()){
   const days=[];
   for(let i=0;i<n;i++){ const d=new Date(base); d.setUTCDate(d.getUTCDate()-i); days.push(fmt(d)); }

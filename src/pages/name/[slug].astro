@@ -1,11 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
+import Calendar from '../../components/Calendar.astro';
 import { CATS, allNames, isSingle } from '../../data/index.mjs';
 import { buildCopy } from '../../data/copy.mjs';
 import { seededShuffle } from '../../data/daily.mjs';
 import { PLATFORMS } from '../../data/kw.mjs';
-import { buildKwNameIndex, kwNameData } from '../../data/kwNamePages.mjs';
+import { buildKwNameIndex, kwNameData, kwNameExtras } from '../../data/kwNamePages.mjs';
 
 export function getStaticPaths(){
   /* 单字分类不再逐字生成详情页，合并为 /cat/single/ 聚合页 */
@@ -31,6 +32,8 @@ const kwLinks = isKw ? Astro.props.kw.links : [];
 const kwChars = isKw ? kwNameData(kwWord).chars : [];
 const kwTop = isKw ? kwLinks.slice(0, 12) : [];
 const kwPlatName = isKw ? (PLATFORMS[Astro.props.kw.platform]?.name || '') : '';
+const kwExtras = isKw ? kwNameExtras(kwWord, Astro.props.kw.platform) : null;
+const kwTodayIso = isKw ? new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10) : '';
 const kwTitle = isKw ? `${kwWord}网名_含义解析_反查${kwLinks.length}个专题 | 取名吧` : '';
 const kwDesc = isKw ? `「${kwWord}」网名逐字含义解析，出现在${kwLinks.length}个日期更新专题里，一键复制即用，附相关专题直达。` : '';
 
@@ -120,6 +123,32 @@ const jsonld = isKw ? [{
     ))}
   </div>
   {kwLinks.length > kwTop.length && <p class="lead">…以及另外 {kwLinks.length - kwTop.length} 期更新，<a href="/kw/" style="color:var(--accent)">日期专题总览</a>按日期挑最新的一期。</p>}
+
+  <h2>「{name}」按日期追更</h2>
+  <Calendar id="kwname" months={kwExtras.months} todayIso={kwTodayIso} defY={+kwLinks[0].iso.slice(0, 4)} defM={+kwLinks[0].iso.slice(5, 7)} />
+
+  <h2>「{name}」的 3 种搭配玩法</h2>
+  <div class="combo-list">
+    {kwExtras.combos.map(c => (
+      <div class="combo-row">
+        <span class="lbl">玩法</span>
+        <span class="val">{c}</span>
+      </div>
+    ))}
+  </div>
+
+  <AdSlot adSlot="5555555555" label="广告位 · name" />
+
+  <h2>同平台相关词推荐</h2>
+  <div class="names">
+    {kwExtras.related.map(x => (
+      <a class="name-card" href={`/name/${x.w}/`}>
+        <div class="nm">{x.w}</div>
+        <div class="ct">{x.hits} 个日期专题收录</div>
+        <div class="acts"><button class="copy" onclick={`event.preventDefault();copyText('${x.w}')`}>复制</button></div>
+      </a>
+    ))}
+  </div>
 
   <h2>相关入口</h2>
   <div class="pill-row">

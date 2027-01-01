@@ -1,8 +1,9 @@
 /* kw 词级长尾页（/name/{词}/）数据单点：
    反查索引复刻 shownNames 铁律（seededShuffle(slug·排序).slice(0,12)），
    逐页记录词的命中列表；薄内容红线：反查 < minLinks 条的词不生成页。 */
-import { KW_PAGES, kwBuild } from './kw.mjs';
+import { KW_PAGES, kwBuild, PLATFORMS } from './kw.mjs';
 import { seededShuffle } from './daily.mjs';
+import { allNames, isSingle } from './index.mjs';
 import CHAR_MEANINGS from './charMeanings.mjs';
 
 /** word -> [{slug, date, iso, platform, type, adj}] 按 iso 倒序（最新在前） */
@@ -26,6 +27,58 @@ export function kwNameData(word) {
   const chars = [...new Set([...word])].map(c => ({ char: c, meaning: CHAR_MEANINGS[c] || '' })).filter(x => x.meaning);
   return { links, chars };
 }
+
+/** 全站会生成的 /name/ slug 集合（老站词 ∪ kw 反查≥3 词）——相关词推荐只链这些，防死链 */
+let _slugSet = null;
+export function buildNameSlugSet() {
+  if (_slugSet) return _slugSet;
+  const s = new Set(allNames().filter(x => !isSingle(x.cat.id)).map(x => x.name));
+  for (const [w, list] of buildKwNameIndexCache()) if (list.length >= 3) s.add(w);
+  return (_slugSet = s);
+}
+
+const KW_COMBOS = [
+  (w, p) => `把「${w}」当${p}的签名用：复制后直接贴进资料卡，比长句签名更醒目，换头像时一起换成功率更高。`,
+  (w, p) => `「${w}」+ 表情组合：先复制名字，再挑一个贴合字义的 emoji 放在后面，${p}上辨识度立刻高一档。`,
+  (w, p) => `用「${w}」做${p}文集/收藏夹标题：内容主题跟着名字走，关注你的人一眼就知道这个账号在更新什么。`,
+];
+
+/**
+ * 词页加厚数据：同平台相关词 8（只链已有页面）+ 追更日历 months（词的命中日期绿点直链）。
+ * 确定性：相关词 seededShuffle(word·相关)；玩法 seededShuffle(word·玩法)；日历锚月 = 最新命中月，前 1 后 3。
+ */
+export function kwNameExtras(word, pid) {
+  const idx = buildKwNameIndexCache();
+  const links = idx.get(word) || [];
+  const slugs = buildNameSlugSet();
+  const pool = ((PLATFORMS[pid] && PLATFORMS[pid].words) || []).filter(w => w !== word && slugs.has(w) && (idx.get(w) || []).length > 0);
+  const related = seededShuffle([...new Set(pool)], word + '·相关').slice(0, 8).map(w => ({ w, hits: idx.get(w).length }));
+  const combos = seededShuffle(KW_COMBOS, word + '·玩法').slice(0, 3).map(f => f(word, (PLATFORMS[pid] && PLATFORMS[pid].name) || pid));
+  /* 日历：锚月 = 最新命中的月份；范围前 1 后 3 */
+  const byIso = {};
+  for (const l of links) (byIso[l.iso] = byIso[l.iso] || []).push(l);
+  const months = [];
+  if (links.length) {
+    const latest = links[0].iso; // 'YYYY-MM-DD'
+    const Y = +latest.slice(0, 4), M = +latest.slice(5, 7) - 1;
+    for (let off = -1; off <= 3; off++) {
+      const d0 = new Date(Y, M + off, 1);
+      const y = d0.getFullYear(), m = d0.getMonth() + 1;
+      const fw = (new Date(y, m - 1, 1).getDay() + 6) % 7;
+      const dim = new Date(y, m, 0).getDate();
+      const cells = [...Array(fw).fill(null)];
+      for (let d = 1; d <= dim; d++) {
+        const iso = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        const hits = byIso[iso];
+        cells.push(hits ? { d, n: hits.length, href: '/kw/' + hits[0].slug + '/', tip: iso + '：含「' + word + '」' + hits.length + ' 期' } : { d, n: 0 });
+      }
+      months.push({ y, m, label: y + ' 年 ' + m + ' 月', cells });
+    }
+  }
+  return { related, combos, months };
+}
+
+
 
 let _cache = null;
 function buildKwNameIndexCache() { return _cache || (_cache = buildKwNameIndex()); }

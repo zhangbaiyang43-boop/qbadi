@@ -3,6 +3,7 @@ import { PLATFORM_CHAR_MEANINGS_P1 } from './platformCharMeaningsP1.mjs';
 import { PLATFORM_CHAR_MEANINGS_QIYE } from './platformCharMeaningsQiye.mjs';
 import { PLATFORM_CHAR_MEANINGS_XIAOHAI } from './platformCharMeaningsXiaohai.mjs';
 import { PLATFORM_CHAR_MEANINGS_XIAOSHUO } from './platformCharMeaningsXiaoshuo.mjs';
+import { PLATFORM_CHAR_MEANINGS_XIAOSHUO2 } from './platformCharMeaningsXiaoshuo2.mjs';
 
 /* 全量单字意象字典（覆盖词库全部用字）
    每条 8-12 字，句式刻意差异化，避免整站解析段落同构 */
@@ -190,4 +191,5 @@ export default {
   ...PLATFORM_CHAR_MEANINGS_QIYE,
   ...PLATFORM_CHAR_MEANINGS_XIAOHAI,
   ...PLATFORM_CHAR_MEANINGS_XIAOSHUO,
+  ...PLATFORM_CHAR_MEANINGS_XIAOSHUO2,
 };

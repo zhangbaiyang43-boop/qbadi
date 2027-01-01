@@ -26,6 +26,7 @@ const BUCKETS = [
   { key: 'english', platforms: ['english'], adjs: ['best', 'handsome', 'cute'], types: ['网名', '英文名'] },
   { key: 'qiye-co', platforms: ['gongsi', 'qiye-east', 'qiye-south', 'qiye-north', 'qiye-west', 'qiye-zhejiang', 'qiye-guangdong', 'qiye-hebei', 'qiye-sichuan', 'qiye-jiangsu', 'qiye-fujian', 'qiye-henan', 'qiye-hubei', 'qiye-hunan', 'qiye-shaanxi', 'qiye-anhui', 'qiye-liaoning', ...Object.keys(QIYE_CITY_PLATFORMS)], adjs: ['dasha', 'best', 'handsome'], types: ['公司名字', '公司名称'] },
   { key: 'qiye-ge', platforms: ['getihu'], adjs: ['cute', 'best', 'dasha'], types: ['个体户名字', '店名'] },
+  { key: 'xiaohai', platforms: ['nanbao', 'nvbao', 'ruming'], adjs: ['best', 'cute'], types: ['名字', '小名'] },
 ];
 
 const argCount = process.argv.includes('--count') ? parseInt(process.argv[process.argv.indexOf('--count') + 1]) : 150;
@@ -65,9 +66,9 @@ for (let bi = 0; bi < BUCKETS.length; bi++) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + off);
     const plat = b.platforms[pi], adj = b.adjs[ai], type = b.types[ti];
     const date = fmt(d);
-    const PLAT_PINYIN = { douyin: 'douyin', weixin: 'weixin', xhs: 'xiaohongshu', wangzhe: 'wangzhe', yuanshen: 'yuanshen', lol: 'lol', mhxy: 'menghuan', weibo: 'weibo', qq: 'qq', english: 'yingwen', hepingshiying: 'heping', kuaishou: 'kuaishou', bilibili: 'bilibili', sanjiao: 'sanjiao', danzai: 'danzai', xingqiong: 'xingqiong', diwu: 'diwu', gongsi: 'gongsi', getihu: 'getihu', 'qiye-east': 'huadong', 'qiye-south': 'huanan', 'qiye-north': 'huabei', 'qiye-west': 'xinan', 'qiye-zhejiang': 'zhejiang', 'qiye-guangdong': 'guangdong', 'qiye-hebei': 'hebei', 'qiye-sichuan': 'sichuan', 'qiye-jiangsu': 'jiangsu', 'qiye-fujian': 'fujian', 'qiye-henan': 'henan', 'qiye-hubei': 'hubei', 'qiye-hunan': 'hunan', 'qiye-shaanxi': 'shaanxi', 'qiye-anhui': 'anhui', 'qiye-liaoning': 'liaoning', ...Object.fromEntries(Object.keys(QIYE_CITY_PLATFORMS).map(k => [k, k.replace('city-', '')])) };
+    const PLAT_PINYIN = { douyin: 'douyin', weixin: 'weixin', xhs: 'xiaohongshu', wangzhe: 'wangzhe', yuanshen: 'yuanshen', lol: 'lol', mhxy: 'menghuan', weibo: 'weibo', qq: 'qq', english: 'yingwen', hepingshiying: 'heping', kuaishou: 'kuaishou', bilibili: 'bilibili', sanjiao: 'sanjiao', danzai: 'danzai', xingqiong: 'xingqiong', diwu: 'diwu', gongsi: 'gongsi', getihu: 'getihu', nanbao: 'nanbao', nvbao: 'nvbao', ruming: 'ruming', 'qiye-east': 'huadong', 'qiye-south': 'huanan', 'qiye-north': 'huabei', 'qiye-west': 'xinan', 'qiye-zhejiang': 'zhejiang', 'qiye-guangdong': 'guangdong', 'qiye-hebei': 'hebei', 'qiye-sichuan': 'sichuan', 'qiye-jiangsu': 'jiangsu', 'qiye-fujian': 'fujian', 'qiye-henan': 'henan', 'qiye-hubei': 'hubei', 'qiye-hunan': 'hunan', 'qiye-shaanxi': 'shaanxi', 'qiye-anhui': 'anhui', 'qiye-liaoning': 'liaoning', ...Object.fromEntries(Object.keys(QIYE_CITY_PLATFORMS).map(k => [k, k.replace('city-', '')])) };
     const ADJ_PINYIN = { best: 'zuihaoting', handsome: 'zuishuai', cute: 'zuimeng', dasha: 'zuidaqi' };
-    const TYPE_PINYIN = { '网名': 'wangming', '昵称': 'nicheng', '名字': 'mingzi', '英文名': 'yingwen', '公司名字': 'gongsi', '公司名称': 'gongsicheng', '个体户名字': 'getihu', '店名': 'dianming' };
+    const TYPE_PINYIN = { '网名': 'wangming', '昵称': 'nicheng', '名字': 'mingzi', '英文名': 'yingwen', '公司名字': 'gongsi', '公司名称': 'gongsicheng', '个体户名字': 'getihu', '店名': 'dianming', '小名': 'xiaoming' };
     let slug = `kw-${PLAT_PINYIN[plat]}-${iso(d).replaceAll('-', '')}-${ADJ_PINYIN[adj]}-${TYPE_PINYIN[type]}`;
     let sn = 2;
     while (existSlugs.has(slug)) slug = `kw-${PLAT_PINYIN[plat]}-${iso(d).replaceAll('-', '')}-${ADJ_PINYIN[adj]}-${TYPE_PINYIN[type]}-${sn++}`;

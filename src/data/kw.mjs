@@ -4,6 +4,7 @@ import { CATS } from './index.mjs';
 import { PLATFORM_POOLS } from './platformPools.mjs';
 import { PLATFORM_POOLS_P1 } from './platformPoolsP1.mjs';
 import { QIYE_POOLS, QIYE_CITY_PLATFORMS, QIYE_CITY_PINS } from './platformPoolsQiye.mjs';
+import { XIAOHAI_NANBAO, XIAOHAI_NVBAO, XIAOHAI_RUMING } from './platformPoolsXiaohai.mjs';
 import { seededShuffle } from './daily.mjs';
 import CHAR_MEANINGS from './charMeanings.mjs';
 import ETYM from './etymologies.mjs';
@@ -52,6 +53,10 @@ export const PLATFORMS = {
   'qiye-liaoning': { name: '辽宁公司', words: QIYE_POOLS.liaoning, tip: '辽宁公司名字自带老工业的底气：辽宁 + 两字字号 + 行业词，装备制造与商贸客户都认实在的名字。', n: 20, maxLen: 10 },
   /* —— 城市公司（40 城独立平台，确定性生成）—— */
   ...QIYE_CITY_PLATFORMS,
+  /* —— 小孩组（男宝/女宝/乳名）—— */
+  nanbao: { name: '男宝', words: XIAOHAI_NANBAO, tip: '男宝名字讲究立得住：诗词典故里取两字名，写出来端正、念起来响亮，上户口前先念给长辈听三遍不拗口再定。', n: 20 },
+  nvbao: { name: '女宝', words: XIAOHAI_NVBAO, tip: '女宝名字讲究清雅有画面：草木、天光、溪月类意象从诗词里来，写在小名签上好看，长大了签文件也不幼态。', n: 20 },
+  ruming: { name: '乳名', words: XIAOHAI_RUMING, tip: '乳名图个亲昵好喊：叠字、食物、节气都是现成的素材，全家叫得顺口最重要，大名正式小名撒欢，一套搭配正好。', n: 20 },
   /* —— 英语 —— */
   english: { name: '英文', tip: '英文名讲究好读好记：两三个音节最佳，含义积极但不烂大街（Luna/Sky 这类已经撞车严重），小众词根更有辨识度。', catIds: ['en'], n: 20 },
 };
@@ -159,7 +164,7 @@ export function kwBuild(p) {
     p.slug + '·names'
   ).slice(0, n);
   /* 内容分层：按平台族分池（游戏族/社交族/通用）各 6 段，确定性选取，防模板同构 */
-  const FAMILY = { wangzhe: 'game', yuanshen: 'game', lol: 'game', mhxy: 'game', hepingshiying: 'game', sanjiao: 'game', danzai: 'game', xingqiong: 'game', diwu: 'game', weibo: 'social', qq: 'social', douyin: 'social', xhs: 'social', weixin: 'social', kuaishou: 'social', bilibili: 'social', english: 'common', gongsi: 'qiye', getihu: 'qiye', 'qiye-east': 'qiye', 'qiye-south': 'qiye', 'qiye-north': 'qiye', 'qiye-west': 'qiye', 'qiye-zhejiang': 'qiye', 'qiye-guangdong': 'qiye', 'qiye-hebei': 'qiye', 'qiye-sichuan': 'qiye', 'qiye-jiangsu': 'qiye', 'qiye-fujian': 'qiye', 'qiye-henan': 'qiye', 'qiye-hubei': 'qiye', 'qiye-hunan': 'qiye', 'qiye-shaanxi': 'qiye', 'qiye-anhui': 'qiye', 'qiye-liaoning': 'qiye', ...Object.fromEntries(Object.keys(QIYE_CITY_PLATFORMS).map(k => [k, 'qiye'])) };
+  const FAMILY = { wangzhe: 'game', yuanshen: 'game', lol: 'game', mhxy: 'game', hepingshiying: 'game', sanjiao: 'game', danzai: 'game', xingqiong: 'game', diwu: 'game', weibo: 'social', qq: 'social', douyin: 'social', xhs: 'social', weixin: 'social', kuaishou: 'social', bilibili: 'social', english: 'common', gongsi: 'qiye', getihu: 'qiye', 'qiye-east': 'qiye', 'qiye-south': 'qiye', 'qiye-north': 'qiye', 'qiye-west': 'qiye', 'qiye-zhejiang': 'qiye', 'qiye-guangdong': 'qiye', 'qiye-hebei': 'qiye', 'qiye-sichuan': 'qiye', 'qiye-jiangsu': 'qiye', 'qiye-fujian': 'qiye', 'qiye-henan': 'qiye', 'qiye-hubei': 'qiye', 'qiye-hunan': 'qiye', 'qiye-shaanxi': 'qiye', 'qiye-anhui': 'qiye', 'qiye-liaoning': 'qiye', nanbao: 'xiaohai', nvbao: 'xiaohai', ruming: 'xiaohai', ...Object.fromEntries(Object.keys(QIYE_CITY_PLATFORMS).map(k => [k, 'qiye'])) };
   const POOLS = {
     game: [
       `在${platform.name}里，${p.type}是[[队友对你的第一印象|开局时对手的第一眼|身份卡片上最醒目的一行]]：[[加载界面上就一行字，两到四个字最耐看|太长会被截断显示，两到四字刚刚好|对局显示宽度有限，短名字永远占优]]——[[太长容易被截断，太短容易撞车|过长显示不全，过短又容易和别人重了]]。`,
@@ -184,6 +189,14 @@ export function kwBuild(p) {
       `${platform.name}的${p.type}里[[行业词要落在实处|行业词得和实际经营对上]]：[[做建材写\"建材\"、做咨询写\"咨询\"，客户一眼懂|经营什么就写什么，别为了大气乱套\"科技\"]]——[[行业词与执照经营范围一致，后续开票、投标都不折腾|名实相符，后端手续才顺]]。`,
       `如果${platform.name}是${p.type}，[[带城市词的收益很直接|地名前缀很划算]]：[[本地客户一看就知道你扎根在哪|\"杭州 + 字号 + 行业\"本地搜索占优]]，[[后续在不同城市开分号，同一字号换城市词就能复用|以后开分店，字号不动、城市词一换就是新名字]]。`,
       `${platform.name}的${p.type}定下来之前[[先查一遍在册同名|先把同名查一遍]]：[[企业信用信息公示系统按字号搜一圈|先在公示系统里搜同字号]]，[[注册商标和域名顺手一起查，避免将来被迫改名|商标和域名同步查，省得做大后被迫换名]]。`,
+    ],
+    xiaohai: [
+      `给宝宝取${p.type}，[[念三遍是最低门槛|顺口是第一关]]：[[和姓氏连着念，声调有起有伏才好听|姓+名一起读，别全是同一声调]]——[[拗口的名字长辈记不住，孩子自己写也费劲|名字是天天要喊的，别让嗓子别扭]]。`,
+      `${p.type}从诗词里取字[[自带出处和画面|有典故的名字自带故事]]：[[草木、天光、山川意象最耐长大|\"知夏\"\"望晴\"这类名字小时候好听，长大也端方]]，[[避免太幼态的字，孩子是要长大的|名字要陪人一生，别只适配婴儿期]]。`,
+      `${p.type}定稿前[[先查重名率|重名查询别省掉]]：[[公安重名查询小程序输入即可|本地公安 APP 一般都能查]]，[[\"梓萱\"\"子轩\"级别的爆款要避开|年度重名榜前几名的组合慎选]]，[[想独特一点，换一个意象字就能拉开距离|换个画面字，撞名率立刻下来]]。`,
+      `给宝宝取${p.type}还要[[过一遍书写关|笔画也是考题]]：[[考试写名字，笔画太多孩子吃亏|名字笔画简单，孩子写字快人一步]]，[[生僻字上户口、办证件都可能卡壳|生僻字系统里打不出来最麻烦]]——[[常用字里的好组合，比生僻字高级得多|真正的好名字藏在常用字里]]。`,
+      `${p.type}和大名[[是一套系统|大名小名要呼应]]：[[大名\"知远\"、乳名\"小满\"，一套意象两个温度|正式场合用大名，家里喊乳名，各有各的亲]]——[[别让两个名字风格打架|一个端方一个软糯，搭配才完整]]。`,
+      `定${p.type}的[[家庭共识法|全家表决法]]最实用：[[选出三个候选贴在冰箱上，一周后自然留下一个|每天喊一遍，喊得最顺口的就是答案]]——[[名字是喊出来的，不是想出来的|纸上的名字都要过嘴巴这一关]]。`,
     ],
     common: [
       `[[挑${p.type}有个通用的"三天法则"|有个普适的"三天法则"可以用来挑${p.type}]]：[[选出三个候选轮流用三天|挑三个候选各用一天]]，每天问自己一次[[念出来顺不顺口、别人叫起来尴不尴尬|看到它的第一眼还有没有当初的感觉]]，最后留下的那个[[往往能用半年以上|大概率能陪你很久]]。`,
@@ -228,6 +241,7 @@ export function kwBuild(p) {
         const tail = FAMILY[p.platform] === 'game' ? `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字合起来，开局报给队友的就是这两个字的气场`
           : FAMILY[p.platform] === 'social' ? `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字放在主页，别人扫一眼就能接住你的气质`
           : FAMILY[p.platform] === 'qiye' ? `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字字号核名好过、招牌好挂，客户记一遍就忘不掉`
+          : FAMILY[p.platform] === 'xiaohai' ? `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字合起来，户口本上最好看的一行字`
           : `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字合体，${adj.name}的气质就立住了`;
         MEANINGS[nm] = { ch: c1 + c2, text: tail };
       }
@@ -249,6 +263,7 @@ export const KW_GROUPS = [
   { id: 'social', name: '社交平台', icon: '💬', desc: '抖音、微信、小红书、微博、QQ——头像昵称一套搭，改起来最勤的地方', platforms: ['douyin', 'weixin', 'xhs', 'weibo', 'qq', 'kuaishou', 'bilibili'] },
   { id: 'english', name: '英文网名', icon: '🌍', desc: '词源含义一次讲清——Luna、Nova、Aurora 这类小众英文名', platforms: ['english'] },
   { id: 'qiye', name: '企业与商户', icon: '🏢', desc: '公司起名、个体户字号、分区域公司名——工商核名一次过的结构都在这', platforms: ['gongsi', 'getihu', 'qiye-east', 'qiye-south', 'qiye-north', 'qiye-west', 'qiye-zhejiang', 'qiye-guangdong', 'qiye-hebei', 'qiye-sichuan', 'qiye-jiangsu', 'qiye-fujian', 'qiye-henan', 'qiye-hubei', 'qiye-hunan', 'qiye-shaanxi', 'qiye-anhui', 'qiye-liaoning', ...Object.keys(QIYE_CITY_PLATFORMS)] },
+  { id: 'xiaohai', name: '小孩起名', icon: '👶', desc: '男宝、女宝、乳名——诗词典故里来，念着顺口、写着好看', platforms: ['nanbao', 'nvbao', 'ruming'] },
 ];
 export const KW_GROUP_IDS = KW_GROUPS.map(g => g.id);
 

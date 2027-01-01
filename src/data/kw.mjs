@@ -1,6 +1,7 @@
 /* 长尾关键词页数据：日期 × 平台 × 形容词 × 网名/昵称/名字
    所有名字均取自 index.mjs 的 CATS 真实词库，不编造热度数据 */
 import { CATS } from './index.mjs';
+import { PLATFORM_POOLS } from './platformPools.mjs';
 import { seededShuffle } from './daily.mjs';
 import CHAR_MEANINGS from './charMeanings.mjs';
 import ETYM from './etymologies.mjs';
@@ -20,6 +21,10 @@ export const PLATFORMS = {
   /* —— 社交平台 —— */
   weibo: { name: '微博', tip: '微博昵称允许长一些：带话题感的名字容易蹭热点，但长期用还是简洁为主，方便被@和搜索。', catIds: ['funny', 'fresh'], n: 20 },
   qq: { name: 'QQ', tip: 'QQ 昵称自由度最高：可以卖萌、可以中二、可以沙雕，年轻用户换得勤，符合当下心情的比"完美"的更重要。', catIds: ['cute', 'funny'], n: 20 },
+  /* —— P0 第一批新平台（专属词库）—— */
+  hepingshiying: { name: '和平精英', words: PLATFORM_POOLS.hepingshiying, tip: '和平精英名字讲究代号感：军事意象、行动代号式的两到五个字最有味道，注意对局内显示宽度，纯中文最稳。', n: 20 },
+  kuaishou: { name: '快手', words: PLATFORM_POOLS.kuaishou, tip: '快手昵称讲究接地气：口语化、带烟火气的名字最圈粉，接地气不等于随便，好记又有梗才是顶级。', n: 20 },
+  bilibili: { name: 'B站', words: PLATFORM_POOLS.bilibili, tip: 'B站昵称吃梗浓度：弹幕文化、番剧梗、UP主黑话信手拈来才像自己人，但太长的梗会超过显示宽度。', n: 20 },
   /* —— 英语 —— */
   english: { name: '英文', tip: '英文名讲究好读好记：两三个音节最佳，含义积极但不烂大街（Luna/Sky 这类已经撞车严重），小众词根更有辨识度。', catIds: ['en'], n: 20 },
 };
@@ -119,12 +124,13 @@ export function kwBuild(p) {
   const poolIds = platform.catIds || adj.catIds;
   const n = p.n || platform.n || 12;
   /* 更大候选池 + 确定性洗牌：同主题不同页面不再总是前 N 个名字 */
+  /* 平台专属词库优先（P0 新平台），否则按分类池取词 */
   const names = seededShuffle(
-    poolIds.flatMap(cid => cats[cid].words).filter(w => [...w].length <= 7),
+    (platform.words || poolIds.flatMap(cid => cats[cid].words)).filter(w => [...w].length <= 7),
     p.slug + '·names'
   ).slice(0, n);
   /* 内容分层：按平台族分池（游戏族/社交族/通用）各 6 段，确定性选取，防模板同构 */
-  const FAMILY = { wangzhe: 'game', yuanshen: 'game', lol: 'game', mhxy: 'game', weibo: 'social', qq: 'social', douyin: 'social', xhs: 'social', weixin: 'social', english: 'common' };
+  const FAMILY = { wangzhe: 'game', yuanshen: 'game', lol: 'game', mhxy: 'game', hepingshiying: 'game', weibo: 'social', qq: 'social', douyin: 'social', xhs: 'social', weixin: 'social', kuaishou: 'social', bilibili: 'social', english: 'common' };
   const POOLS = {
     game: [
       `在${platform.name}里，${p.type}是[[队友对你的第一印象|开局时对手的第一眼|身份卡片上最醒目的一行]]：[[加载界面上就一行字，两到四个字最耐看|太长会被截断显示，两到四字刚刚好|对局显示宽度有限，短名字永远占优]]——[[太长容易被截断，太短容易撞车|过长显示不全，过短又容易和别人重了]]。`,
@@ -200,8 +206,8 @@ export function kwBuild(p) {
 
 /* hub 分组：社交/游戏/英文三大类，用户先选类、再看每日更新 */
 export const KW_GROUPS = [
-  { id: 'game', name: '游戏平台', icon: '🎮', desc: '王者荣耀、原神、英雄联盟、梦幻西游——游戏 ID 专用，名字要和打法对味', platforms: ['wangzhe', 'yuanshen', 'lol', 'mhxy'] },
-  { id: 'social', name: '社交平台', icon: '💬', desc: '抖音、微信、小红书、微博、QQ——头像昵称一套搭，改起来最勤的地方', platforms: ['douyin', 'weixin', 'xhs', 'weibo', 'qq'] },
+  { id: 'game', name: '游戏平台', icon: '🎮', desc: '王者荣耀、原神、英雄联盟、梦幻西游——游戏 ID 专用，名字要和打法对味', platforms: ['wangzhe', 'yuanshen', 'lol', 'mhxy', 'hepingshiying'] },
+  { id: 'social', name: '社交平台', icon: '💬', desc: '抖音、微信、小红书、微博、QQ——头像昵称一套搭，改起来最勤的地方', platforms: ['douyin', 'weixin', 'xhs', 'weibo', 'qq', 'kuaishou', 'bilibili'] },
   { id: 'english', name: '英文网名', icon: '🌍', desc: '词源含义一次讲清——Luna、Nova、Aurora 这类小众英文名', platforms: ['english'] },
 ];
 export const KW_GROUP_IDS = KW_GROUPS.map(g => g.id);

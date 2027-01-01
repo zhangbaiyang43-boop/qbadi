@@ -19,9 +19,9 @@ const statePath = path.join(root, 'reports', 'kw-auto-state.json');
 
 const BUCKETS = [
   { key: 'plat-adj', platforms: ['douyin', 'weixin', 'xhs'], adjs: ['best', 'handsome', 'cute'], types: ['网名', '昵称'] },
-  { key: 'mobile-game', platforms: ['wangzhe', 'yuanshen'], adjs: ['best', 'handsome', 'cute'], types: ['名字', '网名'] },
+  { key: 'mobile-game', platforms: ['wangzhe', 'yuanshen', 'hepingshiying'], adjs: ['best', 'handsome', 'cute'], types: ['名字', '网名'] },
   { key: 'net-game', platforms: ['lol', 'mhxy'], adjs: ['best', 'handsome', 'cute'], types: ['网名', '名字'] },
-  { key: 'social', platforms: ['weibo', 'qq'], adjs: ['best', 'handsome', 'cute'], types: ['网名', '昵称'] },
+  { key: 'social', platforms: ['weibo', 'qq', 'kuaishou', 'bilibili'], adjs: ['best', 'handsome', 'cute'], types: ['网名', '昵称'] },
   { key: 'english', platforms: ['english'], adjs: ['best', 'handsome', 'cute'], types: ['网名', '英文名'] },
 ];
 
@@ -62,7 +62,7 @@ for (let bi = 0; bi < BUCKETS.length; bi++) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + off);
     const plat = b.platforms[pi], adj = b.adjs[ai], type = b.types[ti];
     const date = fmt(d);
-    const PLAT_PINYIN = { douyin: 'douyin', weixin: 'weixin', xhs: 'xiaohongshu', wangzhe: 'wangzhe', yuanshen: 'yuanshen', lol: 'lol', mhxy: 'menghuan', weibo: 'weibo', qq: 'qq', english: 'yingwen' };
+    const PLAT_PINYIN = { douyin: 'douyin', weixin: 'weixin', xhs: 'xiaohongshu', wangzhe: 'wangzhe', yuanshen: 'yuanshen', lol: 'lol', mhxy: 'menghuan', weibo: 'weibo', qq: 'qq', english: 'yingwen', hepingshiying: 'heping', kuaishou: 'kuaishou', bilibili: 'bilibili' };
     const ADJ_PINYIN = { best: 'zuihaoting', handsome: 'zuishuai', cute: 'zuimeng' };
     const TYPE_PINYIN = { '网名': 'wangming', '昵称': 'nicheng', '名字': 'mingzi', '英文名': 'yingwen' };
     let slug = `kw-${PLAT_PINYIN[plat]}-${iso(d).replaceAll('-', '')}-${ADJ_PINYIN[adj]}-${TYPE_PINYIN[type]}`;

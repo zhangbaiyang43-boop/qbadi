@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { CATS, buildTopics } from '../data/index.mjs';
 import { dailyPick, fmt, beijingNow } from '../data/daily.mjs';
+import { kwHubSorted } from '../data/kw.mjs';
 
 const topics = buildTopics().slice(0, 12);
 const today = fmt(beijingNow());
@@ -45,6 +46,17 @@ const faqs = [
         <div class="ico">{c.icon}</div><div class="nm">{c.name}</div><div class="ct">{c.words.length} 个网名 · {c.sig.join(' · ')}</div>
       </a>
     ))}
+  </div>
+
+  <h2>日期×平台专题 <a class="pill" href="/kw/" style="border-color:var(--accent);color:var(--accent)">全部日期专题 →</a></h2>
+  <div class="cat-grid">
+    {(() => {
+      return kwHubSorted().slice(0, 6).map(({ p, kw }) => (
+        <a class="cat" href={`/kw/${p.slug}/`}>
+          <div class="ico">📅</div><div class="nm">{p.date}</div><div class="ct">{kw.platformName} · {kw.adjName}的{p.type}{kw.days >= 0 && kw.days <= 7 && !p.weekly ? ' · 剩' + kw.days + '天' : ''}</div>
+        </a>
+      ));
+    })()}
   </div>
 
   <h2>热门专题</h2>

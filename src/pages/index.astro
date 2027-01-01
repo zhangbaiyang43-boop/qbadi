@@ -3,9 +3,18 @@ import Base from '../layouts/Base.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { CATS, buildTopics } from '../data/index.mjs';
 import { dailyPick, fmt, beijingNow } from '../data/daily.mjs';
-import { kwHubSorted } from '../data/kw.mjs';
+import { kwHomePicks } from '../data/kw.mjs';
 
 const topics = buildTopics().slice(0, 12);
+const homePicks = kwHomePicks().map(({ p, kw }) => {
+  const label = p.festival || (p.weekly ? kw.weeklyName : p.date);
+  const badge = kw.days === 0 && !p.weekly ? '⏳ 就是今天'
+    : p.weekly ? '⏳ ' + kw.weeklyName + '（' + kw.days + ' 天后）'
+    : (kw.days > 0 && kw.days <= 7) ? '⏳ ' + label + '剩 ' + kw.days + ' 天'
+    : (kw.days > 0) ? label + ' ' + kw.days + ' 天后'
+    : label + '已过，名字长期有效';
+  return { p, kw, label, badge };
+});
 const today = fmt(beijingNow());
 const todayItems = dailyPick(today);
 const title = '取名吧 - 网名大全 | 文艺、古风、可爱、高冷网名每日更新';
@@ -50,13 +59,14 @@ const faqs = [
 
   <h2>日期×平台专题 <a class="pill" href="/kw/" style="border-color:var(--accent);color:var(--accent)">全部日期专题 →</a></h2>
   <div class="cat-grid">
-    {(() => {
-      return kwHubSorted().slice(0, 6).map(({ p, kw }) => (
-        <a class="cat" href={`/kw/${p.slug}/`}>
-          <div class="ico">📅</div><div class="nm">{p.date}</div><div class="ct">{kw.platformName} · {kw.adjName}的{p.type}{kw.days >= 0 && kw.days <= 7 && !p.weekly ? ' · 剩' + kw.days + '天' : ''}</div>
-        </a>
-      ));
-    })()}
+    {homePicks.map(({ p, kw, label, badge }) => (
+      <a class="cat" href={"/kw/" + p.slug + "/"}>
+        <div class="ico">📅</div>
+        <div class="nm">{label}</div>
+        <div class="ct"><span class="sig-badge">{badge}</span></div>
+        <div class="ct">{kw.platformName} · {kw.adjName}的{p.type}</div>
+      </a>
+    ))}
   </div>
 
   <h2>热门专题</h2>

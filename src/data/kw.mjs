@@ -213,6 +213,21 @@ export function kwHubSorted() {
   return [...dated, ...weekly];
 }
 
+/* 首页日期专题混排：2 个临期 + 2 个每周档 + 2 个往期/远期精选，确定性选取 */
+export function kwHomePicks() {
+  const s = kwHubSorted();
+  const dated = s.filter(x => !x.p.weekly);
+  const soon = dated.filter(x => x.kw.days >= 0 && x.kw.days <= 14).slice(0, 2);
+  const weekly = s.filter(x => x.p.weekly).slice(0, 2);
+  const past = dated.filter(x => x.kw.days < 0);
+  const featured = past.length >= 2 ? past.slice(0, 2) : dated.slice(-2).reverse();
+  const out = [];
+  for (const arr of [soon, weekly, featured]) for (const x of arr) {
+    if (out.length < 6 && !out.some(o => o.p.slug === x.p.slug)) out.push(x);
+  }
+  return out;
+}
+
 /* 字典/词源实数（构建期注入，防页面硬编码数字漂移失真） */
 export const DICT_COUNTS = { names: CATS.reduce((s, c) => s + c.words.length, 0), chars: Object.keys(CHAR_MEANINGS).length, etym: Object.keys(ETYM).length };
 

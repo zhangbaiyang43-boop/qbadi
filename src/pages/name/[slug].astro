@@ -6,6 +6,7 @@ import { CATS, allNames, isSingle } from '../../data/index.mjs';
 import { buildCopy } from '../../data/copy.mjs';
 import { seededShuffle, todayBJ } from '../../data/daily.mjs';
 import { PLATFORMS, KW_GROUPS } from '../../data/kw.mjs';
+import ETYM from '../../data/etymologies.mjs';
 import { buildKwNameIndex, kwNameData, kwNameExtras, enCombos } from '../../data/kwNamePages.mjs';
 
 export function getStaticPaths(){
@@ -69,6 +70,8 @@ const prev = isKw ? null : nonSingle[(ni - 1 + nonSingle.length) % nonSingle.len
 const next = isKw ? null : nonSingle[(ni + 1) % nonSingle.length];
 const copy = isKw ? null : buildCopy(name, cat, siblings);
 const enComboList = (!isKw && cat.id === 'en') ? enCombos(name, cat.kw) : [];
+/* 词源含义速览：仅 en 分类页，与 kw 详情页同源词源库（无词条则不渲染，零编造） */
+const etymLine = (!isKw && cat.id === 'en' && ETYM[name]) ? ETYM[name] : '';
 const title = isKw ? kwTitle : `${name}网名_${cat.name}风格_含义解析与搭配 | 取名吧`;
 const lenLabel = isKw ? '' : cat.id === 'en' ? '小众' : name.length === 1 ? '单字' : name.length + ' 字';
 const description = isKw ? kwDesc : `「${name}」是一个${cat.kw}、${lenLabel}网名，适合微信、游戏、小红书等平台昵称使用，附含义解析与搭配推荐，一键复制。`;
@@ -165,6 +168,7 @@ const jsonld = isKw ? [{
   <p class="breadcrumb"><a href="/">首页</a> / <a href={`/cat/${cat.id}/`}>{cat.name}</a> / {name}</p>
   <h1>「{name}」</h1>
   <p class="lead" style="margin-bottom:14px"><a class="sig-badge" href={`/cat/${cat.id}/`}>{cat.icon} {cat.name}</a> · {name.length === 1 ? '单字' : name.length + ' 个字'} · 逐字解析 + 搭配建议</p>
+  {etymLine && <div class="prose" style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:16px"><p style="margin:0"><b style="color:var(--accent)">📖 词源含义速览</b>　{etymLine}</p><p style="margin:6px 0 0;font-size:12px;color:var(--muted)">语源经核实，来自本站词源短句库；名字带含义参考，不构成任何平台注册承诺。</p></div>}
 
   <div class="names" style="grid-template-columns:minmax(0,280px)">
     <div class="name-card">

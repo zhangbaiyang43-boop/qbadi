@@ -53,6 +53,62 @@ console.log('\n—— 页面数 ——');
 console.log(`dist 总页: ${total}`);
 for (const [g, n] of Object.entries(groups)) console.log(`  /${g}/: ${n}`);
 
+/* --diff：记录 dist 各分组 slug 快照（reports/expand-slugs.json），下次对比输出新增/消失 URL 清单；消失页即红警 */
+const collectSlugs = () => {
+  const snap = {};
+  const walk = (rel, out) => {
+    const d = path.join(ROOT, 'dist', rel);
+    if (!fs.existsSync(d)) return;
+    for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+      if (f.isDirectory()) walk(path.join(rel, f.name), out);
+      else if (f.name === 'index.html') out.push('/' + rel.replace(/\\/g, '/') + '/');
+    }
+  };
+  const all = [];
+  walk('', all);
+  for (const u of all) {
+    const g = u.split('/')[1] || '(root)';
+    (snap[g] = snap[g] || []).push(u);
+  }
+  for (const g of Object.keys(snap)) snap[g].sort();
+  return { total: all.length, groups: snap, at: new Date().toISOString() };
+};
+
+const SNAP = path.join(ROOT, 'reports', 'expand-slugs.json');
+if (process.argv.includes('--diff')) {
+  const cur = collectSlugs();
+  if (process.argv.includes('--baseline')) {
+    fs.writeFileSync(SNAP, JSON.stringify(cur, null, 2));
+    console.log(`\n📌 已记录 slug 快照 reports/expand-slugs.json（${cur.total} 页）`);
+  } else if (fs.existsSync(SNAP)) {
+    const prev = JSON.parse(fs.readFileSync(SNAP, 'utf8'));
+    const prevSet = new Set(Object.values(prev.groups).flat());
+    const curSet = new Set(Object.values(cur.groups).flat());
+    const added = [...curSet].filter(u => !prevSet.has(u));
+    const lost = [...prevSet].filter(u => !curSet.has(u));
+    console.log(`\n—— slug 对比（${prev.at.slice(0, 16)}，${prev.total} 页 → ${cur.total} 页）——`);
+    console.log(`新增 ${added.length} 页 / 消失 ${lost.length} 页`);
+    if (added.length) {
+      console.log('【新增】');
+      for (const u of added.slice(0, 50)) console.log('  +' + u);
+      if (added.length > 50) console.log(`  …还有 ${added.length - 50} 条`);
+    }
+    if (lost.length) {
+      console.log('🔴【消失页——红警，检查是否有页面意外丢失】');
+      for (const u of lost.slice(0, 50)) console.log('  -' + u);
+      if (lost.length > 50) console.log(`  …还有 ${lost.length - 50} 条`);
+      process.exitCode = 1;
+    } else {
+      console.log('✅ 无页面丢失');
+    }
+    fs.writeFileSync(SNAP, JSON.stringify(cur, null, 2));
+    console.log('📌 快照已更新为本次');
+  } else {
+    fs.writeFileSync(SNAP, JSON.stringify(cur, null, 2));
+    console.log('\nℹ️ 无旧快照，已记录本次 reports/expand-slugs.json；下次再跑 --diff 即对比');
+  }
+}
+
 const BL = path.join(ROOT, 'reports', 'expand-baseline.json');
 if (process.argv.includes('--baseline')) {
   fs.writeFileSync(BL, JSON.stringify({ total, groups, at: new Date().toISOString() }, null, 2));

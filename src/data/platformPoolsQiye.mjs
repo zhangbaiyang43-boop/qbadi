@@ -54,6 +54,8 @@ const REGIONS = [
   { id: 'west', cities: ['成都', '重庆', '西安', '昆明', '贵阳', '兰州', '南宁', '南昌', '拉萨', '银川'], brands: BRANDS.slice(36, 48) },
 ];
 const REG_INDS = ['科技', '商贸', '咨询', '建材', '文化', '贸易'];
+/* 城市专属行业词集：本地服务业 8 词（与 INDS/REG_INDS 完全不相交），按城市气质错位配给 */
+const CITY_INDS = ['会展', '文旅', '家政', '婚庆', '民宿', '康养', '研学', '宠物'];
 export const QIYE_REGIONS = Object.fromEntries(REGIONS.map(r => [
   r.id,
   r.cities.flatMap(city => r.brands.map(b => city + b + REG_INDS[[...b].reduce((s, c) => s + c.charCodeAt(0), 0) % 6])),
@@ -94,13 +96,15 @@ const CITY_PINS = {
 };
 export const QIYE_CITY_PINS = CITY_PINS;
 export const QIYE_CITY_PLATFORMS = Object.fromEntries(
-  Object.entries(CITY_PINS).flatMap(([rid, cities]) =>
-    Object.entries(cities).map(([pin, city]) => [
+  Object.entries(CITY_PINS).flatMap(([rid, cities], ri) =>
+    Object.entries(cities).map(([pin, city], ci) => [
       'city-' + pin,
       {
         name: city + '公司',
-        /* 60 词/城：12 字号 × 5 行业词（(j*2+k)%6 轮转取 5/6 个行业，跳过 j*2+3 防同质化），全用既有字典字 */
-        words: REGIONS.find(r => r.id === rid).brands.flatMap((b, j) => [0, 1, 2, 4, 5].map(k => city + b + REG_INDS[(j * 2 + k) % 6])),
+        /* 60 词/城：12 字号 × 5 城市专属行业词（CITY_INDS 8 词 (j*3+k)%8 轮转取 5，
+           全局城市序 ri*10+ci 起始错位——同区相邻城市行业气质不同），与区域/省级池零同形 */
+        words: REGIONS.find(r => r.id === rid).brands.flatMap((b, j) =>
+          [0, 1, 2, 4, 6].map(k => city + b + CITY_INDS[(ri * 10 + ci + j * 3 + k) % 8])),
         tip: `${city}公司起名讲究本地扎根感：${city} + 两字字号 + 行业词，本地客户搜索一眼认出，字号跟着所属区域段走，重名率天然更低。`,
         n: 20,
         maxLen: 10,

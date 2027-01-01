@@ -84,9 +84,36 @@ export const QIYE_PROVINCES = Object.fromEntries(PROVINCES.map(r => [
 
 export const QIYE_POOLS = { gongsi: QIYE_GONGSI, getihu: QIYE_GETIHU, ...QIYE_REGIONS, ...QIYE_PROVINCES };
 
-/* 地域聚合视图数据：省（平台页链接）→ 城市（归属区域平台页）两列导航 */
+/* 城市独立平台：40 城 × 归属区域字号段 × 行业词，确定性生成。
+   平台键 city-{拼音}；省环字号（BRANDS[48..)）专属城市段，城市间字号经省环错开。 */
+const CITY_PINS = {
+  east: { shanghai: '上海', hangzhou: '杭州', suzhou: '苏州', nanjing: '南京', ningbo: '宁波', wuxi: '无锡', wenzhou: '温州', changzhou: '常州', hefei: '合肥', qingdao: '青岛' },
+  south: { shenzhen: '深圳', guangzhou: '广州', dongguan: '东莞', foshan: '佛山', xiamen: '厦门', fuzhou: '福州', zhuhai: '珠海', zhongshan: '中山', huizhou: '惠州', quanzhou: '泉州' },
+  north: { beijing: '北京', tianjin: '天津', shijiazhuang: '石家庄', taiyuan: '太原', shenyang: '沈阳', changchun: '长春', zhengzhou: '郑州', jinan: '济南', tangshan: '唐山', yantai: '烟台' },
+  west: { chengdu: '成都', chongqing: '重庆', xian: '西安', kunming: '昆明', guiyang: '贵阳', lanzhou: '兰州', nanning: '南宁', nanchang: '南昌', lasa: '拉萨', yinchuan: '银川' },
+};
+export const QIYE_CITY_PINS = CITY_PINS;
+export const QIYE_CITY_PLATFORMS = Object.fromEntries(
+  Object.entries(CITY_PINS).flatMap(([rid, cities]) =>
+    Object.entries(cities).map(([pin, city]) => [
+      'city-' + pin,
+      {
+        name: city + '公司',
+        words: cities && REGIONS.find(r => r.id === rid).brands.flatMap(b => [city + b + REG_INDS[0], city + b + REG_INDS[1], city + b + REG_INDS[4]]),
+        tip: `${city}公司起名讲究本地扎根感：${city} + 两字字号 + 行业词，本地客户搜索一眼认出，字号跟着所属区域段走，重名率天然更低。`,
+        n: 20,
+        maxLen: 10,
+      },
+    ])
+  )
+);
+
+/* 地域聚合视图数据：省（平台页链接）→ 城市（城市页链接）两列导航 */
 export const QIYE_GEO = {
   provinces: PROVINCES.map(r => ({ id: r.id, name: r.name })),
-  cities: Object.fromEntries(REGIONS.map(r => [r.id, r.cities])),
+  cities: Object.fromEntries(REGIONS.map(r => [
+    r.id,
+    r.cities.map(city => ({ name: city, pin: Object.entries(CITY_PINS[r.id]).find(([, n]) => n === city)[0] })),
+  ])),
   regionNames: { east: '华东公司', south: '华南公司', north: '华北公司', west: '西南公司' },
 };

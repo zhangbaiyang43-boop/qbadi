@@ -80,7 +80,7 @@ const hotCards = (group.id === 'english' ? HOT_WORDS : []).filter(w => ETYM[w]).
             <div style="margin-top:10px">
               <span style="color:var(--muted-foreground,#888)"><a href={col.href}>{col.name}</a>：</span>
               {col.cities.map((c, i) => (
-                <span>{i > 0 ? ' · ' : ''}<a href={col.href}>{c}</a></span>
+                <span>{i > 0 ? ' · ' : ''}<a href={'/kw/p/city-' + c.pin + '/'}>{c.name}</a></span>
               ))}
             </div>
           ))}

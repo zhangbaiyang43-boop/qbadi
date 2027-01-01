@@ -3,7 +3,7 @@
 import { CATS } from './index.mjs';
 import { PLATFORM_POOLS } from './platformPools.mjs';
 import { PLATFORM_POOLS_P1 } from './platformPoolsP1.mjs';
-import { QIYE_POOLS } from './platformPoolsQiye.mjs';
+import { QIYE_POOLS, QIYE_CITY_PLATFORMS, QIYE_CITY_PINS } from './platformPoolsQiye.mjs';
 import { seededShuffle } from './daily.mjs';
 import CHAR_MEANINGS from './charMeanings.mjs';
 import ETYM from './etymologies.mjs';
@@ -50,6 +50,8 @@ export const PLATFORMS = {
   'qiye-shaanxi': { name: '陕西公司', words: QIYE_POOLS.shaanxi, tip: '陕西公司起名宜厚重：陕西 + 两字字号 + 行业词，十三朝故地的字号讲究压得住场，端方大气最对路。', n: 20, maxLen: 10 },
   'qiye-anhui': { name: '安徽公司', words: QIYE_POOLS.anhui, tip: '安徽公司名字科创新风与徽商底色并重：安徽 + 两字字号 + 行业词，科创企业与传统产业都适用。', n: 20, maxLen: 10 },
   'qiye-liaoning': { name: '辽宁公司', words: QIYE_POOLS.liaoning, tip: '辽宁公司名字自带老工业的底气：辽宁 + 两字字号 + 行业词，装备制造与商贸客户都认实在的名字。', n: 20, maxLen: 10 },
+  /* —— 城市公司（40 城独立平台，确定性生成）—— */
+  ...QIYE_CITY_PLATFORMS,
   /* —— 英语 —— */
   english: { name: '英文', tip: '英文名讲究好读好记：两三个音节最佳，含义积极但不烂大街（Luna/Sky 这类已经撞车严重），小众词根更有辨识度。', catIds: ['en'], n: 20 },
 };
@@ -157,7 +159,7 @@ export function kwBuild(p) {
     p.slug + '·names'
   ).slice(0, n);
   /* 内容分层：按平台族分池（游戏族/社交族/通用）各 6 段，确定性选取，防模板同构 */
-  const FAMILY = { wangzhe: 'game', yuanshen: 'game', lol: 'game', mhxy: 'game', hepingshiying: 'game', sanjiao: 'game', danzai: 'game', xingqiong: 'game', diwu: 'game', weibo: 'social', qq: 'social', douyin: 'social', xhs: 'social', weixin: 'social', kuaishou: 'social', bilibili: 'social', english: 'common', gongsi: 'qiye', getihu: 'qiye', 'qiye-east': 'qiye', 'qiye-south': 'qiye', 'qiye-north': 'qiye', 'qiye-west': 'qiye', 'qiye-zhejiang': 'qiye', 'qiye-guangdong': 'qiye', 'qiye-hebei': 'qiye', 'qiye-sichuan': 'qiye', 'qiye-jiangsu': 'qiye', 'qiye-fujian': 'qiye', 'qiye-henan': 'qiye', 'qiye-hubei': 'qiye', 'qiye-hunan': 'qiye', 'qiye-shaanxi': 'qiye', 'qiye-anhui': 'qiye', 'qiye-liaoning': 'qiye' };
+  const FAMILY = { wangzhe: 'game', yuanshen: 'game', lol: 'game', mhxy: 'game', hepingshiying: 'game', sanjiao: 'game', danzai: 'game', xingqiong: 'game', diwu: 'game', weibo: 'social', qq: 'social', douyin: 'social', xhs: 'social', weixin: 'social', kuaishou: 'social', bilibili: 'social', english: 'common', gongsi: 'qiye', getihu: 'qiye', 'qiye-east': 'qiye', 'qiye-south': 'qiye', 'qiye-north': 'qiye', 'qiye-west': 'qiye', 'qiye-zhejiang': 'qiye', 'qiye-guangdong': 'qiye', 'qiye-hebei': 'qiye', 'qiye-sichuan': 'qiye', 'qiye-jiangsu': 'qiye', 'qiye-fujian': 'qiye', 'qiye-henan': 'qiye', 'qiye-hubei': 'qiye', 'qiye-hunan': 'qiye', 'qiye-shaanxi': 'qiye', 'qiye-anhui': 'qiye', 'qiye-liaoning': 'qiye', ...Object.fromEntries(Object.keys(QIYE_CITY_PLATFORMS).map(k => [k, 'qiye'])) };
   const POOLS = {
     game: [
       `在${platform.name}里，${p.type}是[[队友对你的第一印象|开局时对手的第一眼|身份卡片上最醒目的一行]]：[[加载界面上就一行字，两到四个字最耐看|太长会被截断显示，两到四字刚刚好|对局显示宽度有限，短名字永远占优]]——[[太长容易被截断，太短容易撞车|过长显示不全，过短又容易和别人重了]]。`,
@@ -246,7 +248,7 @@ export const KW_GROUPS = [
   { id: 'game', name: '游戏平台', icon: '🎮', desc: '王者荣耀、原神、英雄联盟、梦幻西游——游戏 ID 专用，名字要和打法对味', platforms: ['wangzhe', 'yuanshen', 'lol', 'mhxy', 'hepingshiying', 'sanjiao', 'danzai', 'xingqiong', 'diwu'] },
   { id: 'social', name: '社交平台', icon: '💬', desc: '抖音、微信、小红书、微博、QQ——头像昵称一套搭，改起来最勤的地方', platforms: ['douyin', 'weixin', 'xhs', 'weibo', 'qq', 'kuaishou', 'bilibili'] },
   { id: 'english', name: '英文网名', icon: '🌍', desc: '词源含义一次讲清——Luna、Nova、Aurora 这类小众英文名', platforms: ['english'] },
-  { id: 'qiye', name: '企业与商户', icon: '🏢', desc: '公司起名、个体户字号、分区域公司名——工商核名一次过的结构都在这', platforms: ['gongsi', 'getihu', 'qiye-east', 'qiye-south', 'qiye-north', 'qiye-west', 'qiye-zhejiang', 'qiye-guangdong', 'qiye-hebei', 'qiye-sichuan', 'qiye-jiangsu', 'qiye-fujian', 'qiye-henan', 'qiye-hubei', 'qiye-hunan', 'qiye-shaanxi', 'qiye-anhui', 'qiye-liaoning'] },
+  { id: 'qiye', name: '企业与商户', icon: '🏢', desc: '公司起名、个体户字号、分区域公司名——工商核名一次过的结构都在这', platforms: ['gongsi', 'getihu', 'qiye-east', 'qiye-south', 'qiye-north', 'qiye-west', 'qiye-zhejiang', 'qiye-guangdong', 'qiye-hebei', 'qiye-sichuan', 'qiye-jiangsu', 'qiye-fujian', 'qiye-henan', 'qiye-hubei', 'qiye-hunan', 'qiye-shaanxi', 'qiye-anhui', 'qiye-liaoning', ...Object.keys(QIYE_CITY_PLATFORMS)] },
 ];
 export const KW_GROUP_IDS = KW_GROUPS.map(g => g.id);
 

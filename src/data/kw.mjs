@@ -198,6 +198,9 @@ export function kwBuild(p) {
   return { ...p, days, nCount: p.n || platform.n || 0, extra, meanings: MEANINGS, weeklyName: p.weekly ? WDAY[p.weekly] : '', weeklyVibe, platformName: platform.name, platformTip: platform.tip, adjName: adj.name, adjLine: adj.line, names };
 }
 
+/* hub 分页每页专题数（首页与分页页共用） */
+export const KW_PER_PAGE = 60;
+
 /* hub 专题排序：临近日期优先（已过沉底），每周固定档紧随其后——分页共用，确定性 */
 export function kwHubSorted() {
   const items = KW_PAGES.map(p => ({ p, kw: kwBuild(p) }));

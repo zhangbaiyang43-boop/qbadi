@@ -1,19 +1,19 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { kwHubSorted } from '../../../data/kw.mjs';
-const PER = 60;
+import { kwHubSorted, KW_PER_PAGE } from '../../../data/kw.mjs';
+const PER = KW_PER_PAGE;
 const sorted = kwHubSorted();
 const totalPages = Math.max(1, Math.ceil(sorted.length / PER));
 export function getStaticPaths() {
-  const PER = 60;
+  const PER = KW_PER_PAGE;
   const sorted = kwHubSorted();
   const totalPages = Math.max(1, Math.ceil(sorted.length / PER));
   return Array.from({ length: totalPages - 1 }, (_, i) => ({ params: { page: String(i + 2) } }));
 }
 const pageNo = parseInt(Astro.params.page, 10);
 const items = sorted.slice((pageNo - 1) * PER, pageNo * PER);
-const title = `日期×平台网名专题 第${pageNo}页_节日昵称大全 | 取名吧`;
-const description = '按日期和平台策划的网名昵称专题：元旦、春节、情人节等节点的抖音、微信、小红书改名推荐，最好听、最帅、最萌三个标准，每个名字带含义解析。';
+const title = `日期×平台网名专题 第${pageNo}页_往期专题归档 | 取名吧`;
+const description = `日期×平台网名专题第${pageNo}页（往期专题归档，全站共 ${Math.max(1, Math.ceil(sorted.length / KW_PER_PAGE))} 页）：各日期节点的抖音、微信、小红书等平台改名推荐，名字均出自真实词库并附含义解析。`;
 const pager = (n) => n === 1 ? '/kw/' : `/kw/page/${n}/`;
 ---
 <Base title={title} description={description}>

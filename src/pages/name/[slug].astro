@@ -6,7 +6,7 @@ import { CATS, allNames, isSingle } from '../../data/index.mjs';
 import { buildCopy } from '../../data/copy.mjs';
 import { seededShuffle, todayBJ } from '../../data/daily.mjs';
 import { PLATFORMS, KW_GROUPS } from '../../data/kw.mjs';
-import { buildKwNameIndex, kwNameData, kwNameExtras } from '../../data/kwNamePages.mjs';
+import { buildKwNameIndex, kwNameData, kwNameExtras, enCombos } from '../../data/kwNamePages.mjs';
 
 export function getStaticPaths(){
   /* 单字分类不再逐字生成详情页，合并为 /cat/single/ 聚合页 */
@@ -68,6 +68,7 @@ const ni = nonSingle.findIndex(x => x.name === name);
 const prev = isKw ? null : nonSingle[(ni - 1 + nonSingle.length) % nonSingle.length];
 const next = isKw ? null : nonSingle[(ni + 1) % nonSingle.length];
 const copy = isKw ? null : buildCopy(name, cat, siblings);
+const enComboList = (!isKw && cat.id === 'en') ? enCombos(name, cat.kw) : [];
 const title = isKw ? kwTitle : `${name}网名_${cat.name}风格_含义解析与搭配 | 取名吧`;
 const lenLabel = isKw ? '' : cat.id === 'en' ? '小众' : name.length === 1 ? '单字' : name.length + ' 字';
 const description = isKw ? kwDesc : `「${name}」是一个${cat.kw}、${lenLabel}网名，适合微信、游戏、小红书等平台昵称使用，附含义解析与搭配推荐，一键复制。`;
@@ -213,8 +214,19 @@ const jsonld = isKw ? [{
     ))}
   </div>
 
-  <h2>喜欢「{name}」？这些也很像</h2>
-  <div class="names">
+  {enComboList.length > 0 && <Fragment>
+  <h2>Style it your way · 英文玩法 4 条</h2>
+  <div class="combo-list">
+    {enComboList.map(c => (
+      <div class="combo-row">
+        <span class="lbl">玩法</span>
+        <span class="val">{c}</span>
+      </div>
+    ))}
+  </div>
+  </Fragment>}
+
+  <h2>喜欢「{name}」？这些也很像</h2>  <div class="names">
     {copy.alts.map(w => (
       <a class="name-card" href={`/name/${w}/`}>
         <div class="nm">{w}</div>

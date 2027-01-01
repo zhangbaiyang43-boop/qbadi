@@ -61,6 +61,12 @@ const EN_COMBOS = [
 ];
 function titleCase(w){ return w.replace(/\b[a-z]/g, c => c.toUpperCase()); }
 
+/** EN 玩法（导出供老站 en 分类页复用） */
+export function enCombos(word, p) {
+  const isEn = /^[a-zA-Z\s]+$/.test(word);
+  return isEn ? seededShuffle(EN_COMBOS, word + '·玩法·en').slice(0, 4).map(f => f(word, p)) : [];
+}
+
 /**
  * 词页加厚数据：同平台相关词 8（只链已有页面）+ 追更日历 months（词的命中日期绿点直链）。
  * 确定性：相关词 seededShuffle(word·相关)；玩法 seededShuffle(word·玩法)；日历锚月 = 最新命中月，前 1 后 3。

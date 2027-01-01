@@ -42,6 +42,37 @@ try {
   fail('title 超长（>30 全角）\\n' + e.stdout?.toString());
 }
 
+/* 6) ld+json 结构化数据门禁：en 词页须含可解析 DefinedTerm 且 description 与词源库一致；中文页不得含 DefinedTerm */
+try {
+  const ETYM = (await import(path.join(ROOT, 'src/data/etymologies.mjs'))).default;
+  const { CATS } = await import(path.join(ROOT, 'src/data/index.mjs'));
+  const enWords = CATS.find(c => c.id === 'en').words.filter(w => ETYM[w]);
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(d =>
+    d.isDirectory() ? walk(path.join(dir, d.name)) : d.name === 'index.html' ? [path.join(dir, d.name)] : []);
+  const namePages = walk(path.join(ROOT, 'dist/name'));
+  let enOk = 0, enMissing = [], enBad = [], cnLeak = [];
+  const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  for (const p of namePages) {
+    const word = path.basename(path.dirname(p));
+    const html = fs.readFileSync(p, 'utf-8');
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].map(m => m[1]);
+    let dt = null;
+    for (const b of blocks) {
+      let d;
+      try { d = JSON.parse(b); } catch { enBad.push(word + '（JSON 解析失败）'); continue; }
+      if (d['@type'] === 'DefinedTerm') dt = d;
+    }
+    if (ETYM[word] && enWords.includes(word)) {
+      if (!dt) enMissing.push(word);
+      else if (dt.name !== word || unesc(dt.description || '') !== unesc(ETYM[word]) || !dt.termCode) enBad.push(word + '（字段不一致）');
+      else enOk++;
+    } else if (dt) cnLeak.push(word);
+  }
+  if (enMissing.length || enBad.length || cnLeak.length) {
+    fail(`ld+json 门禁：en 缺 DefinedTerm ${enMissing.length} 页 ${enMissing.slice(0, 5)} | 字段不一致 ${enBad.length} ${enBad.slice(0, 5)} | 中文页泄漏 ${cnLeak.length} ${cnLeak.slice(0, 5)}`);
+  } else ok(`ld+json 门禁：DefinedTerm ${enOk}/${enWords.length} 全量一致，中文页零泄漏`);
+} catch (e) { fail('ld+json 门禁运行失败\n' + e.message); }
+
 /* 4) 页面数统计 + 与基线对比 */
 const countPages = (prefix) => {
   const dir = path.join(ROOT, 'dist', prefix);

@@ -99,7 +99,8 @@ export const QIYE_CITY_PLATFORMS = Object.fromEntries(
       'city-' + pin,
       {
         name: city + '公司',
-        words: cities && REGIONS.find(r => r.id === rid).brands.flatMap(b => [city + b + REG_INDS[0], city + b + REG_INDS[1], city + b + REG_INDS[4]]),
+        /* 60 词/城：12 字号 × 5 行业词（(j*2+k)%6 轮转取 5/6 个行业，跳过 j*2+3 防同质化），全用既有字典字 */
+        words: REGIONS.find(r => r.id === rid).brands.flatMap((b, j) => [0, 1, 2, 4, 5].map(k => city + b + REG_INDS[(j * 2 + k) % 6])),
         tip: `${city}公司起名讲究本地扎根感：${city} + 两字字号 + 行业词，本地客户搜索一眼认出，字号跟着所属区域段走，重名率天然更低。`,
         n: 20,
         maxLen: 10,

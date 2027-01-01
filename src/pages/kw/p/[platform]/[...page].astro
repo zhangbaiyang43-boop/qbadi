@@ -1,6 +1,6 @@
 ---
 import Base from '../../../../layouts/Base.astro';
-import { PLATFORMS, kwPlatformSorted, KW_PER_PAGE } from '../../../../data/kw.mjs';
+import { PLATFORMS, ADJS, kwPlatformSorted, KW_PER_PAGE } from '../../../../data/kw.mjs';
 export function getStaticPaths() {
   const paths = [];
   for (const pid of Object.keys(PLATFORMS)) {
@@ -13,25 +13,35 @@ export function getStaticPaths() {
 }
 const { platform: pid, pageNo } = Astro.props;
 const plat = PLATFORMS[pid];
-const sorted = kwPlatformSorted(pid);
-const totalPages = Math.max(1, Math.ceil(sorted.length / KW_PER_PAGE));
-const items = sorted.slice((pageNo - 1) * KW_PER_PAGE, pageNo * KW_PER_PAGE);
+const sortedAll = kwPlatformSorted(pid);
+const totalPages = Math.max(1, Math.ceil(sortedAll.length / KW_PER_PAGE));
+const items = sortedAll.slice((pageNo - 1) * KW_PER_PAGE, pageNo * KW_PER_PAGE);
+/* 形容词为主视图：按形容词分区（每区内日期临近优先），日期只做徽章 */
+const ADJ_ORDER = ['best', 'handsome', 'cute'];
+const adjSections = ADJ_ORDER
+  .map(a => ({ adj: ADJS[a], key: a, items: items.filter(x => x.p.adj === a) }))
+  .filter(s => s.items.length > 0);
+const adjCount = (a) => sortedAll.filter(x => x.p.adj === a).length;
 const pager = (n) => n === 1 ? `/kw/p/${pid}/` : `/kw/p/${pid}/${n}/`;
 const title = pageNo === 1 ? `${plat.name}网名专题_每日更新_日期×平台 | 取名吧` : `${plat.name}网名专题 第${pageNo}页_往期归档 | 取名吧`;
-const description = `${plat.tip.slice(0, 40)}。${plat.name}日期专题共 ${sorted.length} 个，2027 年每天更新，按临近日期排序，每个名字带含义解析，一键复制。`;
+const description = `${plat.tip.slice(0, 40)}。${plat.name}的${ADJ_ORDER.map(a => ADJS[a].name).join('、')}网名专题共 ${sortedAll.length} 个，按临近日期更新，每个名字带含义解析，一键复制。`;
 ---
 <Base title={title} description={description}>
   <p class="breadcrumb"><a href="/">首页</a> / <a href="/kw/">日期专题</a> / <a href={'/kw/g/' + pid + '/'}>{plat.name}</a>{pageNo > 1 ? `（第 ${pageNo} 页）` : ''}</p>
   <h1>{plat.name}网名专题{pageNo > 1 ? `（第 ${pageNo} 页）` : ''}</h1>
   <p class="lead">{plat.tip}</p>
-  <div class="names" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
-    {items.map(({ p, kw }) => (
-      <a class="name-card" href={'/kw/' + p.slug + '/'}>
-        <div class="nm">{p.date}{p.festival ? ' · ' + p.festival : ''}{p.weekly ? ' · ' + kw.weeklyName : ''}</div>
-        <div class="ct">{p.date}{kw.adjName}的{p.type}{kw.days === 0 ? ' · 今天' : kw.days > 0 && !p.weekly ? ' · ' + kw.days + '天后' : ''}</div>
-      </a>
-    ))}
-  </div>
+  {adjSections.map(s => (
+    <>
+      <h2>{plat.name}{s.adj.name}的{s.items[0].p.type}<span style="font-size:14px;font-weight:400;color:var(--muted-foreground,#888)">（{adjCount(s.key)} 个日期专题）</span></h2>
+      <div class="pill-row">
+        {s.items.map(({ p, kw }) => (
+          <a class="pill" href={'/kw/' + p.slug + '/'} style={kw.days === 0 ? 'border-color:var(--accent);color:var(--accent)' : ''}>
+            {p.date}{p.festival ? ' ' + p.festival : ''}{kw.days === 0 ? ' · 今天' : kw.days > 0 && !p.weekly ? ' · ' + kw.days + '天后' : ''}
+          </a>
+        ))}
+      </div>
+    </>
+  ))}
   <div class="pill-row" style="margin:20px 0">
     {pageNo > 1 && <a class="pill" href={pager(pageNo - 1)}>← 上一页</a>}
     {Array.from({ length: totalPages }, (_, i) => i + 1).map(n => (

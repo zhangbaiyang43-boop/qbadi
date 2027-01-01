@@ -75,8 +75,7 @@ const etymLine = (!isKw && cat.id === 'en' && ETYM[name]) ? ETYM[name] : '';
 const title = isKw ? kwTitle : `${name}网名_${cat.name}风格_含义解析与搭配 | 取名吧`;
 const lenLabel = isKw ? '' : cat.id === 'en' ? '小众' : name.length === 1 ? '单字' : name.length + ' 字';
 const description = isKw ? kwDesc : `「${name}」是一个${cat.kw}、${lenLabel}网名，适合微信、游戏、小红书等平台昵称使用，附含义解析与搭配推荐，一键复制。`;
-const jsonld = isKw ? [{
-  '@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
+const jsonld = isKw ? [{  '@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
     {'@type':'ListItem',position:1,name:'首页',item:'https://qbadi.com/'},
     {'@type':'ListItem',position:2,name:'日期专题',item:'https://qbadi.com/kw/'},
     {'@type':'ListItem',position:3,name:`${name}网名`},
@@ -88,6 +87,16 @@ const jsonld = isKw ? [{
     {'@type':'ListItem',position:3,name:`${name}网名`},
   ],
 }];
+/* DefinedTerm 结构化数据：en 词页词源速览（词与词源原文同源注入） */
+if (etymLine) jsonld.push({
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTerm',
+  name: name,
+  description: etymLine,
+  inDefinedTermSet: { '@type': 'DefinedTermSet', name: '取名吧英文词源库', url: 'https://qbadi.com/cat/en/' },
+  termCode: name,
+  url: `https://qbadi.com/name/${name}/`,
+});
 ---
 <Base title={title} description={description} keywords={`${name},${name}网名,${name}含义${isKw ? ',日期专题' : ',' + cat.kw}`} jsonld={jsonld}>
   {isKw ? (

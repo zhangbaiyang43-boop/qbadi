@@ -37,8 +37,9 @@ export function buildHotIndex(hotWords) {
 }
 
 /**
- * 组页「热门词推荐」：各平台词库先反查全池命中（复刻 shownNames 铁律，只对有详情页的词抽样），
- * 再 seededShuffle(pid·推荐) 固定抽样 sampleCount 个直链最新详情页——同种子永远同结果。
+ * 组页「热门词推荐」：各平台词库先反查全池命中（复刻 shownNames 铁律），
+ * 已命中词 seededShuffle(pid·推荐) 固定抽样直链最新详情页；
+ * 不足 sampleCount 时从余词 seededShuffle(pid·补链) 补齐，兜底链平台页——直链数不依赖 cron 进度。
  * @param {string[]} platformIds 平台清单
  * @param {number} sampleCount 每平台抽样词数
  * @param {number} maxPlatforms 平台数上限（超限 seededShuffle('rec-platforms') 抽样，0=不限）
@@ -66,11 +67,19 @@ export function buildWordRecs(platformIds, sampleCount = 8, maxPlatforms = 0) {
     const pool = poolMap.get(pid);
     const hits = hitsByPid.get(pid);
     const hittable = pool.filter(w => hits[w]);
-    const picked = seededShuffle(hittable, pid + '·推荐').slice(0, sampleCount);
-    return {
-      pid,
-      name: PLATFORMS[pid].name,
-      words: picked.map(w => ({ w, href: '/kw/' + hits[w].slug + '/', date: hits[w].date })),
-    };
+    const picked = seededShuffle(hittable, pid + '·推荐').slice(0, sampleCount).map(w => ({
+      w,
+      href: '/kw/' + hits[w].slug + '/',
+      date: hits[w].date,
+      fallback: false,
+    }));
+    /* 不足补齐：从未命中余词固定抽样，兜底链平台页（/kw/p/{pid}/） */
+    if (picked.length < sampleCount) {
+      const rest = pool.filter(w => !hits[w] && !picked.some(x => x.w === w));
+      const fill = seededShuffle(rest, pid + '·补链').slice(0, sampleCount - picked.length)
+        .map(w => ({ w, href: '/kw/p/' + pid + '/', date: null, fallback: true }));
+      picked.push(...fill);
+    }
+    return { pid, name: PLATFORMS[pid].name, words: picked };
   }).filter(r => r.words.length > 0);
 }

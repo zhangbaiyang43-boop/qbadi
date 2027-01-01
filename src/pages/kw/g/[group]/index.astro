@@ -102,7 +102,7 @@ const hotCards = (group.id === 'english' ? HOT_WORDS : []).filter(w => ETYM[w]).
         <div style="margin-top:10px">
           <span style="color:var(--muted-foreground,#888)">{r.name}：</span>
           {r.words.map((pl, i) => (
-            <span>{i > 0 ? ' · ' : ''}<a href={pl.href} title={pl.date + ' 的更新'}>{pl.w}</a></span>
+            <span>{i > 0 ? ' · ' : ''}<a href={pl.href} title={pl.fallback ? pl.w + ' · 平台每日更新' : pl.date + ' 的更新'}>{pl.w}</a></span>
           ))}
         </div>
       ))}

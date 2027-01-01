@@ -190,10 +190,12 @@ if (process.argv.includes('--hotword')) {
       recTotal++;
       const target = path.join(ROOT, 'dist', x.href.replace(/^\//, ''), 'index.html');
       if (!fs.existsSync(target)) { recBadLink.push(x.w + '→' + x.href); continue; }
-      const m = x.href.match(/\/kw\/([^/]+)\/$/);
-      const list = m ? shownNames(m[1]) : null;
-      if (!list || !list.includes(x.w)) recBadWord.push(x.w + '→' + x.href + '（反查链不一致）');
-      else if (!html.includes('href="' + x.href + '"')) recMissing.push(g.id + ':' + x.w);
+      if (x.href.startsWith('/kw/kw-')) {
+        const m = x.href.match(/\/kw\/([^/]+)\/$/);
+        const list = m ? shownNames(m[1]) : null;
+        if (!list || !list.includes(x.w)) recBadWord.push(x.w + '→' + x.href + '（反查链不一致）');
+        else if (!html.includes('href="' + x.href + '"')) recMissing.push(g.id + ':' + x.w);
+      }
     }
     /* 组页里所有 /kw/kw-* 直链必须 ⊆ 复算集合——多出来的（注入幽灵/换锚失效）即红警 */
     const computed = new Set(recs.flatMap(r => r.words.map(x => x.href)));

@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { KW_PAGES, kwBuild, PLATFORMS, ADJS } from '../../data/kw.mjs';
+import { KW_PAGES, kwBuild, PLATFORMS, ADJS, DICT_COUNTS } from '../../data/kw.mjs';
 import { seededShuffle } from '../../data/daily.mjs';
 
 export function getStaticPaths() {
@@ -54,7 +54,7 @@ const chg = seededShuffle(names, p.slug + '·排序').slice(0, 12);
       ? <p><b>「{nm}」</b>：{m.text}</p>
       : <p><b>「{nm}」</b>：取「{m.ch}」——{m.text}</p>)}
   </div>
-  <p class="meanings-note">释义来自本站单字意象字典（711 字，人工编纂，每字 8-12 字意象短句，覆盖全站词库全部用字）；英文名释义来自词源短句库（80 词，语源经核实）。名字带含义参考，不构成任何平台注册承诺。</p>
+  <p class="meanings-note">释义来自本站单字意象字典（{DICT_COUNTS.chars} 字，人工编纂，每字 8-12 字意象短句，覆盖全站词库全部用字）；英文名释义来自词源短句库（{DICT_COUNTS.etym} 词，语源经核实）。名字带含义参考，不构成任何平台注册承诺。</p>
 </>)}
 
   <h2>常见问题</h2>

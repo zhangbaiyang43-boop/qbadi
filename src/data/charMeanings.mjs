@@ -1,4 +1,5 @@
 import { PLATFORM_CHAR_MEANINGS } from './platformCharMeanings.mjs';
+import { PLATFORM_CHAR_MEANINGS_P1 } from './platformCharMeaningsP1.mjs';
 
 /* 全量单字意象字典（覆盖词库全部用字）
    每条 8-12 字，句式刻意差异化，避免整站解析段落同构 */
@@ -182,4 +183,5 @@ export default {
 '黑':'黑色一调，酷得安静','默':'沉默三秒，分量加倍','黛':'一抹黛色，远山如画','鼠':'鼠鼠一只，胆小又机灵',
 '龙':'龙吟一声，气场全开',
   ...PLATFORM_CHAR_MEANINGS,
+  ...PLATFORM_CHAR_MEANINGS_P1,
 };

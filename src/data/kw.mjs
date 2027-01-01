@@ -2,6 +2,7 @@
    所有名字均取自 index.mjs 的 CATS 真实词库，不编造热度数据 */
 import { CATS } from './index.mjs';
 import { PLATFORM_POOLS } from './platformPools.mjs';
+import { PLATFORM_POOLS_P1 } from './platformPoolsP1.mjs';
 import { seededShuffle } from './daily.mjs';
 import CHAR_MEANINGS from './charMeanings.mjs';
 import ETYM from './etymologies.mjs';
@@ -23,6 +24,10 @@ export const PLATFORMS = {
   qq: { name: 'QQ', tip: 'QQ 昵称自由度最高：可以卖萌、可以中二、可以沙雕，年轻用户换得勤，符合当下心情的比"完美"的更重要。', catIds: ['cute', 'funny'], n: 20 },
   /* —— P0 第一批新平台（专属词库）—— */
   hepingshiying: { name: '和平精英', words: PLATFORM_POOLS.hepingshiying, tip: '和平精英名字讲究代号感：军事意象、行动代号式的两到五个字最有味道，注意对局内显示宽度，纯中文最稳。', n: 20 },
+  sanjiao: { name: '三角洲行动', words: PLATFORM_POOLS_P1.sanjiao, tip: '三角洲行动名字吃战术感：行动代号、小队番号式的两到五个字最对味，硬核风格里藏一点诗意反而最出挑。', n: 20 },
+  danzai: { name: '蛋仔派对', words: PLATFORM_POOLS_P1.danzai, tip: '蛋仔派对名字主打软萌：食物、叠字、小动物系的名字最搭游戏气质，圆滚滚的名字队友看了都想捏。', n: 20 },
+  xingqiong: { name: '崩坏星穹铁道', words: PLATFORM_POOLS_P1.xingqiong, tip: '星穹铁道名字吃星海氛围：列车、星轨、命途意象最搭世界观，两到四个字，带一点开拓者的浪漫。', n: 20 },
+  diwu: { name: '第五人格', words: PLATFORM_POOLS_P1.diwu, tip: '第五人格名字讲究哥特氛围感：庄园、旧钟、雾都意象自带神秘感，暗黑但不中二，两个字到五个字最佳。', n: 20 },
   kuaishou: { name: '快手', words: PLATFORM_POOLS.kuaishou, tip: '快手昵称讲究接地气：口语化、带烟火气的名字最圈粉，接地气不等于随便，好记又有梗才是顶级。', n: 20 },
   bilibili: { name: 'B站', words: PLATFORM_POOLS.bilibili, tip: 'B站昵称吃梗浓度：弹幕文化、番剧梗、UP主黑话信手拈来才像自己人，但太长的梗会超过显示宽度。', n: 20 },
   /* —— 英语 —— */
@@ -130,7 +135,7 @@ export function kwBuild(p) {
     p.slug + '·names'
   ).slice(0, n);
   /* 内容分层：按平台族分池（游戏族/社交族/通用）各 6 段，确定性选取，防模板同构 */
-  const FAMILY = { wangzhe: 'game', yuanshen: 'game', lol: 'game', mhxy: 'game', hepingshiying: 'game', weibo: 'social', qq: 'social', douyin: 'social', xhs: 'social', weixin: 'social', kuaishou: 'social', bilibili: 'social', english: 'common' };
+  const FAMILY = { wangzhe: 'game', yuanshen: 'game', lol: 'game', mhxy: 'game', hepingshiying: 'game', sanjiao: 'game', danzai: 'game', xingqiong: 'game', diwu: 'game', weibo: 'social', qq: 'social', douyin: 'social', xhs: 'social', weixin: 'social', kuaishou: 'social', bilibili: 'social', english: 'common' };
   const POOLS = {
     game: [
       `在${platform.name}里，${p.type}是[[队友对你的第一印象|开局时对手的第一眼|身份卡片上最醒目的一行]]：[[加载界面上就一行字，两到四个字最耐看|太长会被截断显示，两到四字刚刚好|对局显示宽度有限，短名字永远占优]]——[[太长容易被截断，太短容易撞车|过长显示不全，过短又容易和别人重了]]。`,
@@ -206,7 +211,7 @@ export function kwBuild(p) {
 
 /* hub 分组：社交/游戏/英文三大类，用户先选类、再看每日更新 */
 export const KW_GROUPS = [
-  { id: 'game', name: '游戏平台', icon: '🎮', desc: '王者荣耀、原神、英雄联盟、梦幻西游——游戏 ID 专用，名字要和打法对味', platforms: ['wangzhe', 'yuanshen', 'lol', 'mhxy', 'hepingshiying'] },
+  { id: 'game', name: '游戏平台', icon: '🎮', desc: '王者荣耀、原神、英雄联盟、梦幻西游——游戏 ID 专用，名字要和打法对味', platforms: ['wangzhe', 'yuanshen', 'lol', 'mhxy', 'hepingshiying', 'sanjiao', 'danzai', 'xingqiong', 'diwu'] },
   { id: 'social', name: '社交平台', icon: '💬', desc: '抖音、微信、小红书、微博、QQ——头像昵称一套搭，改起来最勤的地方', platforms: ['douyin', 'weixin', 'xhs', 'weibo', 'qq', 'kuaishou', 'bilibili'] },
   { id: 'english', name: '英文网名', icon: '🌍', desc: '词源含义一次讲清——Luna、Nova、Aurora 这类小众英文名', platforms: ['english'] },
 ];

@@ -1,6 +1,7 @@
 ---
 import Base from '../../../../layouts/Base.astro';
 import { KW_GROUPS, kwGroupSorted, PLATFORMS, KW_PAGES, kwBuild } from '../../../../data/kw.mjs';
+import { seededShuffle } from '../../../../data/daily.mjs';
 import ETYM from '../../../../data/etymologies.mjs';
 export function getStaticPaths() {
   return KW_GROUPS.map(g => ({ params: { group: g.id }, props: { group: g } }));
@@ -14,21 +15,33 @@ const description = `${group.desc}。${group.name}日期专题共 ${sorted.lengt
    并反查含该热词的最新详情页做直链（无命中回退平台页） */
 const HOT_WORDS = group.id === 'english' ? ['Serendipity', 'Komorebi', 'Ethereal', 'Limerence', 'Petrichor', 'Serein', 'Halcyon', 'Flechazo', 'Stardust', 'Moonquake', 'Ustinian', 'Nuyoah', 'Eliauk', 'Tsuki', 'Aozora', 'Wisteria'] : [];
 const hotSet = new Set(HOT_WORDS);
-const newestHit = {}; // word -> { slug, date }
+const newestHit = {}; // word -> { slug, iso, date, days }（兜底：最新命中）
+const urgentHit = {}; // word -> 临期命中（days<=2，优先取最临）
 for (const p of KW_PAGES) {
   const kw = kwBuild(p);
-  for (const w of kw.names) {
+  /* 与 [slug].astro 渲染同源：详情页展示前先按 slug 重排取前 12 */
+  const shown = seededShuffle(kw.names, p.slug + '·排序').slice(0, 12);
+  for (const w of shown) {
     if (!hotSet.has(w)) continue;
     const cur = newestHit[w];
-    if (!cur || p.iso > cur.iso) newestHit[w] = { slug: p.slug, iso: p.iso, date: p.date };
+    if (!cur || p.iso > cur.iso) newestHit[w] = { slug: p.slug, iso: p.iso, date: p.date, days: kw.days };
+    if (kw.days >= 0 && kw.days <= 2) {
+      const u = urgentHit[w];
+      if (!u || kw.days < u.days || (kw.days === u.days && p.iso > u.iso)) urgentHit[w] = { slug: p.slug, iso: p.iso, date: p.date, days: kw.days };
+    }
   }
 }
-const hotCards = HOT_WORDS.filter(w => ETYM[w]).map(w => ({
-  w,
-  etym: ETYM[w].replace(/——.*$/, '').slice(0, 46),
-  href: newestHit[w] ? '/kw/' + newestHit[w].slug + '/' : '/kw/p/english/',
-  hitDate: newestHit[w] ? newestHit[w].date : null,
-}));
+const hotCards = HOT_WORDS.filter(w => ETYM[w]).map(w => {
+  const hit = urgentHit[w] || newestHit[w];
+  const urgent = hit === urgentHit[w];
+  return {
+    w,
+    etym: ETYM[w].replace(/——.*$/, '').slice(0, 46),
+    href: hit ? '/kw/' + hit.slug + '/' : '/kw/p/english/',
+    hitDate: hit ? hit.date : null,
+    urgent,
+  };
+});
 ---
 <Base title={title} description={description}>
   <p class="breadcrumb"><a href="/">首页</a> / <a href="/kw/">日期专题</a> / {group.name}</p>
@@ -60,7 +73,7 @@ const hotCards = HOT_WORDS.filter(w => ETYM[w]).map(w => ({
           <a class="cat" href={h.href} title={h.etym}>
             <div class="nm" style="font-family:Georgia,serif">{h.w}</div>
             <div class="ct">{h.etym}</div>
-            <div class="ct" style="color:var(--accent);margin-top:6px">{h.hitDate ? h.hitDate + ' 的更新 →' : '查每日更新 →'}</div>
+            <div class="ct" style="color:var(--accent);margin-top:6px">{h.urgent ? '就在这两天 →' : (h.hitDate ? h.hitDate + ' 的更新 →' : '查每日更新 →')}</div>
           </a>
         ))}
       </div>

@@ -85,6 +85,8 @@ if (gapAlert) console.log(`🚨 当日缺口异常：补漏 ${gapAdded} 篇 > 20
 
 
 let added = gapAdded;
+/* 同日同平台同 adj+type 组合去重（历史 -2 重复 slug 的根因；title 消重后必须防再生成） */
+const comboSeen = new Set(auto.filter(x => x.iso).map(x => `${x.iso}|${x.platform}|${x.adj}|${x.type}`));
 for (let bi = 0; bi < BUCKETS.length; bi++) {
   const b = BUCKETS[bi];
   const cur = state.cursor[b.key] || 0;
@@ -109,6 +111,9 @@ for (let bi = 0; bi < BUCKETS.length; bi++) {
     while (existSlugs.has(slug)) slug = `kw-${PLAT_PINYIN[plat]}-${iso(d).replaceAll('-', '')}-${ADJ_PINYIN[adj]}-${TYPE_PINYIN[type]}-${sn++}`;
     i++;
     if (existSlugs.has(slug)) continue;
+    const comboKey = `${iso(d)}|${plat}|${adj}|${type}`;
+    if (comboSeen.has(comboKey)) continue;
+    comboSeen.add(comboKey);
     auto.push({ slug, iso: iso(d), date, festival: '', platform: plat, adj, type });
     existSlugs.add(slug);
     made++;

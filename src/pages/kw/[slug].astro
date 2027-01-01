@@ -15,9 +15,13 @@ const { date, festival, platformName, adjName, type, names } = kw;
 const cityPin = p.platform.startsWith('city-') ? p.platform.slice(5) : null;
 const cityProfile = cityPin ? CITY_PROFILE[cityPin] : null;
 const cityName = cityPin ? CITY_PIN_TO_NAME[cityPin] : '';
+/* 同日同平台同 adj+type 的重复组合页（历史 -2 slug）：第 2+ 页 title 追加差异化后缀，杜绝搜索同质化 */
+const sameCombo = KW_PAGES.filter(x => x.iso && x.iso === p.iso && x.platform === p.platform && x.adj === p.adj && x.type === p.type).sort((a, b) => a.slug < b.slug ? -1 : 1);
+const dupIdx = sameCombo.findIndex(x => x.slug === p.slug);
+const dupSuffix = dupIdx > 0 ? (['', '', '·精选', '·新编', '·加更'][dupIdx] || `·番外${dupIdx}`) : '';
 const title = cityProfile
-  ? `${date}${festival || ''}${cityName}${cityProfile.join('/')}公司名字${names.length}个（${adjName}${type === '公司名称' ? '·名称' : ''}）`
-  : `${date}${festival || ''}${platformName}${adjName}的${type}${kw.nCount ? names.length + '个' : ''}${kw.days > 0 && kw.days <= 7 ? `【剩${kw.days}天】` : ''} | 取名吧`;
+  ? `${date}${festival || ''}${cityName}${cityProfile.join('/')}公司名字${names.length}个（${adjName}${type === '公司名称' ? '·名称' : ''}）${dupSuffix}`
+  : `${date}${festival || ''}${platformName}${adjName}的${type}${dupSuffix}${kw.nCount ? names.length + '个' : ''}${kw.days > 0 && kw.days <= 7 ? `【剩${kw.days}天】` : ''} | 取名吧`;
 const description = cityProfile
   ? `${date}${festival ? '（' + festival + '）' : ''}${cityName}${cityProfile.join('/')}公司名字大全，每日更新${names.length}个带含义解析，${adjName}标准精选一键复制。`
   : `${date}${festival ? '（' + festival + '）' : ''}${platformName}${adjName}的${type}推荐${names.length} 个，每个都带含义解析和一键复制，按${adjName}标准从真实词库精选，换新昵称不用翻半天。`;

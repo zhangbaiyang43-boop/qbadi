@@ -26,10 +26,14 @@ const seen = new Map();
 for (const p of pages) if (p.url.includes('/kw/kw-')) (seen.get(p.title) || seen.set(p.title, []).get(p.title)).push(p.url);
 const dups = [...seen.entries()].filter(([, l]) => l.length > 1);
 console.log(`dist 页面: ${pages.length} | title 展示宽度中位: ${pages.map(p => p.w).sort((a, b) => a - b)[Math.floor(pages.length / 2)].toFixed(1)} | 超 30 全角: ${over.length} | kw 详情 title 重复: ${dups.reduce((s, [, l]) => s + l.length - 1, 0)}`);
-for (const [t, l] of dups.slice(0, 5)) console.log('  ⚠ 重复: ' + l.length + ' 页 | ' + t.slice(0, 44));
+if (dups.length) {
+  console.error(`🚨 kw 详情 title 重复 ${dups.reduce((s, [, l]) => s + l.length - 1, 0)} 例（${dups.length} 组）：搜索同质化，禁止发布`);
+  for (const [t, l] of dups.slice(0, 10)) console.error('  🚨 重复: ' + l.length + ' 页 | ' + t.slice(0, 44));
+  process.exit(1);
+}
 
 /* 按模板分组：去掉日期数字与具体词后的模式归并（取前两段全角词做组键） */
-/* 注：kw 详情 title 重复当前为警告项（87 例多为 gen 历史同文），fatal 化待同文消重任务 */
+/* 注：kw 详情 title 重复已 fatal 化（exit 1）；防再生成由 gen-kw-daily comboSeen 组合去重兜底 */
 const groups = {};
 for (const p of over) {
   const key = p.title.replace(/\d{4}年\d{1,2}月\d{1,2}日/, '{日期}').replace(/\d+/, '{N}');

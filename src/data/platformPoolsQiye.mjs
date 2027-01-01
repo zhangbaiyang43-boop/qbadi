@@ -7,6 +7,8 @@ const BRANDS = [
   '和光', '伟业', '长兴', '永泰', '兴隆', '天成', '同舟', '启航',
   '博远', '宏图', '锐进', '立信', '汇金', '明朗', '青禾', '捷诚',
   '通达', '安然', '跃升', '朗行',
+  '锦程', '恒信', '广厦', '瑞丰', '泰和', '康源', '铭泰', '云帆',
+  '骏业', '拓新', '万合', '顺捷',
 ];
 const INDS = ['科技', '建材', '商贸', '咨询', '文化', '物流', '餐饮', '贸易'];
 
@@ -33,15 +35,15 @@ export const QIYE_GETIHU = GE_PREFIX.flatMap((p, i) =>
 
 /* 分区域公司：城市 × 字号 × 行业词（确定性生成，区域间城市不重叠） */
 const REGIONS = [
-  { id: 'east', cities: ['上海', '杭州', '苏州', '南京', '宁波', '无锡', '温州', '常州'] },
-  { id: 'south', cities: ['深圳', '广州', '东莞', '佛山', '厦门', '福州', '珠海', '中山'] },
-  { id: 'north', cities: ['北京', '天津', '石家庄', '太原', '沈阳', '长春', '郑州', '济南'] },
-  { id: 'west', cities: ['成都', '重庆', '西安', '昆明', '贵阳', '兰州', '南宁', '南昌'] },
+  { id: 'east', cities: ['上海', '杭州', '苏州', '南京', '宁波', '无锡', '温州', '常州', '合肥', '青岛'], brands: BRANDS.slice(0, 12) },
+  { id: 'south', cities: ['深圳', '广州', '东莞', '佛山', '厦门', '福州', '珠海', '中山', '惠州', '泉州'], brands: BRANDS.slice(12, 24) },
+  { id: 'north', cities: ['北京', '天津', '石家庄', '太原', '沈阳', '长春', '郑州', '济南', '唐山', '烟台'], brands: BRANDS.slice(24, 36) },
+  { id: 'west', cities: ['成都', '重庆', '西安', '昆明', '贵阳', '兰州', '南宁', '南昌', '拉萨', '银川'], brands: BRANDS.slice(36, 48) },
 ];
 const REG_INDS = ['科技', '商贸', '咨询', '建材', '文化', '贸易'];
 export const QIYE_REGIONS = Object.fromEntries(REGIONS.map(r => [
   r.id,
-  r.cities.flatMap(city => BRANDS.slice(0, 12).map(b => city + b + REG_INDS[[...b].reduce((s, c) => s + c.charCodeAt(0), 0) % 6])),
+  r.cities.flatMap(city => r.brands.map(b => city + b + REG_INDS[[...b].reduce((s, c) => s + c.charCodeAt(0), 0) % 6])),
 ]));
 
 export const QIYE_POOLS = { gongsi: QIYE_GONGSI, getihu: QIYE_GETIHU, ...QIYE_REGIONS };

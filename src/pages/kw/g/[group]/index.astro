@@ -1,6 +1,6 @@
 ---
 import Base from '../../../../layouts/Base.astro';
-import { KW_GROUPS, kwGroupSorted, PLATFORMS } from '../../../../data/kw.mjs';
+import { KW_GROUPS, kwGroupSorted, PLATFORMS, KW_PAGES, kwBuild } from '../../../../data/kw.mjs';
 import ETYM from '../../../../data/etymologies.mjs';
 export function getStaticPaths() {
   return KW_GROUPS.map(g => ({ params: { group: g.id }, props: { group: g } }));
@@ -10,9 +10,25 @@ const sorted = kwGroupSorted(group.id);
 const title = `${group.name}网名专题_每日更新 | 取名吧`;
 const description = `${group.desc}。${group.name}日期专题共 ${sorted.length} 个，按临近日期排序每天更新，每个名字带含义解析，一键复制。`;
 
-/* 英文组专属：热词专区（盘点热度前置固定），词源卡数据构建期取自 etymologies */
+/* 英文组专属：热词专区（盘点热度前置固定），词源卡数据构建期取自 etymologies；
+   并反查含该热词的最新详情页做直链（无命中回退平台页） */
 const HOT_WORDS = group.id === 'english' ? ['Serendipity', 'Komorebi', 'Ethereal', 'Limerence', 'Petrichor', 'Serein', 'Halcyon', 'Flechazo', 'Stardust', 'Moonquake', 'Ustinian', 'Nuyoah', 'Eliauk', 'Tsuki', 'Aozora', 'Wisteria'] : [];
-const hotCards = HOT_WORDS.filter(w => ETYM[w]).map(w => ({ w, etym: ETYM[w].replace(/——.*$/, '').slice(0, 46) }));
+const hotSet = new Set(HOT_WORDS);
+const newestHit = {}; // word -> { slug, date }
+for (const p of KW_PAGES) {
+  const kw = kwBuild(p);
+  for (const w of kw.names) {
+    if (!hotSet.has(w)) continue;
+    const cur = newestHit[w];
+    if (!cur || p.iso > cur.iso) newestHit[w] = { slug: p.slug, iso: p.iso, date: p.date };
+  }
+}
+const hotCards = HOT_WORDS.filter(w => ETYM[w]).map(w => ({
+  w,
+  etym: ETYM[w].replace(/——.*$/, '').slice(0, 46),
+  href: newestHit[w] ? '/kw/' + newestHit[w].slug + '/' : '/kw/p/english/',
+  hitDate: newestHit[w] ? newestHit[w].date : null,
+}));
 ---
 <Base title={title} description={description}>
   <p class="breadcrumb"><a href="/">首页</a> / <a href="/kw/">日期专题</a> / {group.name}</p>
@@ -41,10 +57,10 @@ const hotCards = HOT_WORDS.filter(w => ETYM[w]).map(w => ({ w, etym: ETYM[w].rep
       <p class="lead" style="margin-top:6px">盘点热度最高的英文名，词源一次讲清——点词看每日更新专题。</p>
       <div class="cat-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
         {hotCards.map(h => (
-          <a class="cat" href={'/kw/p/english/'} title={h.etym}>
+          <a class="cat" href={h.href} title={h.etym}>
             <div class="nm" style="font-family:Georgia,serif">{h.w}</div>
             <div class="ct">{h.etym}</div>
-            <div class="ct" style="color:var(--accent);margin-top:6px">查每日更新 →</div>
+            <div class="ct" style="color:var(--accent);margin-top:6px">{h.hitDate ? h.hitDate + ' 的更新 →' : '查每日更新 →'}</div>
           </a>
         ))}
       </div>

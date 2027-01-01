@@ -50,7 +50,33 @@ const now = new Date(Date.now() + 8 * 3600 * 1000);
 const fmt = d => `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-let added = 0;
+const ADJ_PINYIN0 = { best: 'zuihaoting', handsome: 'zuishuai', cute: 'zuimeng', dasha: 'zuidaqi' };
+const TYPE_PINYIN0 = { '网名': 'wangming', '昵称': 'nicheng', '名字': 'mingzi', '英文名': 'yingwen', '公司名字': 'gongsi', '公司名称': 'gongsicheng', '个体户名字': 'getihu', '店名': 'dianming', '小名': 'xiaoming', '小说名': 'xiaoshuoming', '书名': 'shuming' };
+/* Phase 0: 今日缺口优先补齐——每个平台当天至少 1 篇（off=0「就是今天」），cron 每日先跑本段再排未来页 */
+const PINYIN = { douyin: 'douyin', weixin: 'weixin', xhs: 'xiaohongshu', wangzhe: 'wangzhe', yuanshen: 'yuanshen', lol: 'lol', mhxy: 'menghuan', weibo: 'weibo', qq: 'qq', english: 'yingwen', hepingshiying: 'heping', kuaishou: 'kuaishou', bilibili: 'bilibili', sanjiao: 'sanjiao', danzai: 'danzai', xingqiong: 'xingqiong', diwu: 'diwu', gongsi: 'gongsi', getihu: 'getihu', nanbao: 'nanbao', nvbao: 'nvbao', ruming: 'ruming', xuanhuan: 'xuanhuan', dushi: 'dushi', gufeng: 'gufeng', 'qiye-east': 'huadong', 'qiye-south': 'huanan', 'qiye-north': 'huabei', 'qiye-west': 'xinan', 'qiye-zhejiang': 'zhejiang', 'qiye-guangdong': 'guangdong', 'qiye-hebei': 'hebei', 'qiye-sichuan': 'sichuan', 'qiye-jiangsu': 'jiangsu', 'qiye-fujian': 'fujian', 'qiye-henan': 'henan', 'qiye-hubei': 'hubei', 'qiye-hunan': 'hunan', 'qiye-shaanxi': 'shaanxi', 'qiye-anhui': 'anhui', 'qiye-liaoning': 'liaoning', ...Object.fromEntries(Object.keys(QIYE_CITY_PLATFORMS).map(k => [k, k.replace('city-', '')])) };
+const TODAY_ISO = iso(now);
+const TODAY_COMPACT = TODAY_ISO.replaceAll('-', '');
+const todayPlats = new Set();
+for (const a of auto) { const m = new RegExp(`^kw-([a-z-]+?)-${TODAY_COMPACT}-`).exec(a.slug); if (m) todayPlats.add(m[1]); }
+for (const m of kwMjs.matchAll(/slug:\s*'([^']+)'/g)) { const mm = new RegExp(`^kw-([a-z-]+?)-${TODAY_COMPACT}-`).exec(m[1]); if (mm) todayPlats.add(mm[1]); }
+let gapAdded = 0;
+for (const b of BUCKETS) {
+  for (const plat of b.platforms) {
+    const pin = PINYIN[plat];
+    if (!pin || todayPlats.has(pin)) continue;
+    const adj = b.adjs[0], type = b.types[0];
+    let slug = `kw-${pin}-${TODAY_COMPACT}-${ADJ_PINYIN0[adj]}-${TYPE_PINYIN0[type]}`;
+    let sn = 2;
+    while (existSlugs.has(slug)) slug = `kw-${pin}-${TODAY_COMPACT}-${ADJ_PINYIN0[adj]}-${TYPE_PINYIN0[type]}-${sn++}`;
+    existSlugs.add(slug);
+    auto.push({ slug, iso: TODAY_ISO, date: fmt(now), festival: '', platform: plat, adj, type });
+    gapAdded++;
+  }
+}
+console.log(gapAdded ? `✓ 今日缺口补齐 ${gapAdded} 篇（${TODAY_ISO}）` : `✓ 今日各平台均已更新，无需补漏`);
+
+
+let added = gapAdded;
 for (let bi = 0; bi < BUCKETS.length; bi++) {
   const b = BUCKETS[bi];
   const cur = state.cursor[b.key] || 0;

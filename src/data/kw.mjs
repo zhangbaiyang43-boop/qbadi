@@ -129,9 +129,10 @@ export function kwBuild(p) {
   const poolIds = platform.catIds || adj.catIds;
   const n = p.n || platform.n || 12;
   /* 更大候选池 + 确定性洗牌：同主题不同页面不再总是前 N 个名字 */
-  /* 平台专属词库优先（P0 新平台），否则按分类池取词 */
+  /* 平台专属词库优先（P0 新平台），否则按分类池取词；英文词放宽到 12 字母 */
+  const maxLen = p.platform === 'english' ? 12 : 7;
   const names = seededShuffle(
-    (platform.words || poolIds.flatMap(cid => cats[cid].words)).filter(w => [...w].length <= 7),
+  (platform.words || poolIds.flatMap(cid => cats[cid].words)).filter(w => [...w].length <= maxLen),
     p.slug + '·names'
   ).slice(0, n);
   /* 内容分层：按平台族分池（游戏族/社交族/通用）各 6 段，确定性选取，防模板同构 */

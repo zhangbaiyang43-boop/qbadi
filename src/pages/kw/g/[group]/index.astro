@@ -3,6 +3,7 @@ import Base from '../../../../layouts/Base.astro';
 import { KW_GROUPS, kwGroupSorted, PLATFORMS, KW_PAGES, kwBuild } from '../../../../data/kw.mjs';
 import { seededShuffle } from '../../../../data/daily.mjs';
 import ETYM from '../../../../data/etymologies.mjs';
+import { HOT_WORDS } from '../../../../data/hotWords.mjs';
 export function getStaticPaths() {
   return KW_GROUPS.map(g => ({ params: { group: g.id }, props: { group: g } }));
 }
@@ -11,9 +12,8 @@ const sorted = kwGroupSorted(group.id);
 const title = `${group.name}网名专题_每日更新 | 取名吧`;
 const description = `${group.desc}。${group.name}日期专题共 ${sorted.length} 个，按临近日期排序每天更新，每个名字带含义解析，一键复制。`;
 
-/* 英文组专属：热词专区（盘点热度前置固定），词源卡数据构建期取自 etymologies；
-   并反查含该热词的最新详情页做直链（无命中回退平台页） */
-const HOT_WORDS = group.id === 'english' ? ['Serendipity', 'Komorebi', 'Ethereal', 'Limerence', 'Petrichor', 'Serein', 'Halcyon', 'Flechazo', 'Stardust', 'Moonquake', 'Ustinian', 'Nuyoah', 'Eliauk', 'Tsuki', 'Aozora', 'Wisteria'] : [];
+/* 英文组专属：热词专区（单一来源 hotWords.mjs），词源卡构建期取自 etymologies；
+   并反查含该热词的最新详情页做直链（临期 days<=2 优先「就在这两天」，无命中回退平台页） */
 const hotSet = new Set(HOT_WORDS);
 const newestHit = {}; // word -> { slug, iso, date, days }（兜底：最新命中）
 const urgentHit = {}; // word -> 临期命中（days<=2，优先取最临）
@@ -31,7 +31,7 @@ for (const p of KW_PAGES) {
     }
   }
 }
-const hotCards = HOT_WORDS.filter(w => ETYM[w]).map(w => {
+const hotCards = (group.id === 'english' ? HOT_WORDS : []).filter(w => ETYM[w]).map(w => {
   const hit = urgentHit[w] || newestHit[w];
   const urgent = hit === urgentHit[w];
   return {

@@ -129,7 +129,7 @@ if (process.argv.includes('--hotword')) {
   const { KW_PAGES, kwBuild } = await import('../src/data/kw.mjs');
   const { seededShuffle } = await import('../src/data/daily.mjs');
   const { default: ETYM } = await import('../src/data/etymologies.mjs');
-  const HOT_WORDS = ['Serendipity', 'Komorebi', 'Ethereal', 'Limerence', 'Petrichor', 'Serein', 'Halcyon', 'Flechazo', 'Stardust', 'Moonquake', 'Ustinian', 'Nuyoah', 'Eliauk', 'Tsuki', 'Aozora', 'Wisteria'];
+  const { HOT_WORDS } = await import('../src/data/hotWords.mjs');
   const hotSet = new Set(HOT_WORDS);
   const groupAstro = path.join(ROOT, 'dist/kw/g/english/index.html');
   if (!fs.existsSync(groupAstro)) {
@@ -162,12 +162,33 @@ if (process.argv.includes('--hotword')) {
         const list = shown(m[1]);
         if (list && !list.includes(c.word)) badWord.push(c.word + '→' + c.href + '（反查链不一致）');
       }
+      // 日报 JSON：各热词「就在这两天」状态（反查链同源判定）
+      const urgentHit = {}, newestHit = {};
+      for (const p of KW_PAGES) {
+        const kw = kwBuild(p);
+        const shown = seededShuffle(kw.names, p.slug + '·排序').slice(0, 12);
+        for (const w of shown) {
+          if (!hotSet.has(w)) continue;
+          const cur = newestHit[w];
+          if (!cur || p.iso > cur.iso) newestHit[w] = { slug: p.slug, iso: p.iso, date: p.date };
+          if (kw.days >= 0 && kw.days <= 2) {
+            const u = urgentHit[w];
+            if (!u || kw.days < u.days || (kw.days === u.days && p.iso > u.iso)) urgentHit[w] = { slug: p.slug, days: kw.days };
+          }
+        }
+      }
+      const hotStatus = cards.map(c => {
+        const w = c.word;
+        const m = c.href.match(/\/kw\/([^/]+)\/$/);
+        const u = urgentHit[w];
+        return { word: w, urgent: !!(u && m && u.slug === m[1]), hitDate: newestHit[w] ? newestHit[w].date : null, href: c.href };
+      });
       const hotMissEtym = HOT_WORDS.filter(w => !ETYM[w]);
       if (badLink.length) fail('--hotword 死链: ' + badLink.join(', '));
       if (badWord.length) fail('--hotword 词-页不一致: ' + badWord.join(', '));
       if (hotMissEtym.length) fail('--hotword 热词缺词源: ' + hotMissEtym.join(', '));
       if (process.exitCode !== 1) console.log(`✅ 热词一致性校验通过：${cards.length} 卡，直链全部有效且目标页含词`);
-      if (process.argv.includes('--json')) console.log('__JSON__' + JSON.stringify({ hotword: { cards: cards.length, badLink: badLink.length, badWord: badWord.length, missingEtym: hotMissEtym.length, ok: process.exitCode !== 1 } }));
+      if (process.argv.includes('--json')) console.log('__JSON__' + JSON.stringify({ hotword: { cards: cards.length, urgent: hotStatus.filter(s => s.urgent).length, badLink: badLink.length, badWord: badWord.length, missingEtym: hotMissEtym.length, ok: process.exitCode !== 1, words: hotStatus } }));
     }
   }
 }

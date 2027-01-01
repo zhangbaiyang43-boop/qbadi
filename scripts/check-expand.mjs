@@ -126,8 +126,8 @@ if (!adOk) process.exitCode = 1;
    复刻 [slug].astro 渲染语义：kwBuild → seededShuffle(slug·排序) → 前 12；
    再核对 dist 组页里每张热词卡的直链目标页真的包含该词。 */
 if (process.argv.includes('--hotword')) {
-  const { KW_PAGES, kwBuild } = await import('../src/data/kw.mjs');
-  const { seededShuffle } = await import('../src/data/daily.mjs');
+  const { KW_PAGES } = await import('../src/data/kw.mjs');
+  const { shownNames, buildHotIndex } = await import('../src/data/kwHot.mjs');
   const { default: ETYM } = await import('../src/data/etymologies.mjs');
   const { HOT_WORDS } = await import('../src/data/hotWords.mjs');
   const hotSet = new Set(HOT_WORDS);
@@ -150,33 +150,15 @@ if (process.argv.includes('--hotword')) {
         const t = fs.readFileSync(target, 'utf8');
         if (!t.includes(c.word)) badWord.push(c.word + '→' + c.href);
       }
-      // 反查链自检：直链目标 slug 必须确实展示该词（复刻重排+前12）
-      const shown = (slug) => {
-        const p = KW_PAGES.find(x => x.slug === slug);
-        if (!p) return null;
-        return seededShuffle(kwBuild(p).names, slug + '·排序').slice(0, 12);
-      };
+      // 反查链自检：直链目标 slug 必须确实展示该词（共享 shownNames，与 [slug].astro 同源）
       for (const c of cards) {
         const m = c.href.match(/\/kw\/([^/]+)\/$/);
         if (!m) continue;
-        const list = shown(m[1]);
+        const list = shownNames(m[1]);
         if (list && !list.includes(c.word)) badWord.push(c.word + '→' + c.href + '（反查链不一致）');
       }
-      // 日报 JSON：各热词「就在这两天」状态（反查链同源判定）
-      const urgentHit = {}, newestHit = {};
-      for (const p of KW_PAGES) {
-        const kw = kwBuild(p);
-        const shown = seededShuffle(kw.names, p.slug + '·排序').slice(0, 12);
-        for (const w of shown) {
-          if (!hotSet.has(w)) continue;
-          const cur = newestHit[w];
-          if (!cur || p.iso > cur.iso) newestHit[w] = { slug: p.slug, iso: p.iso, date: p.date };
-          if (kw.days >= 0 && kw.days <= 2) {
-            const u = urgentHit[w];
-            if (!u || kw.days < u.days || (kw.days === u.days && p.iso > u.iso)) urgentHit[w] = { slug: p.slug, days: kw.days };
-          }
-        }
-      }
+      // 日报 JSON：各热词「就在这两天」状态（共享 buildHotIndex，与组页渲染同一实现）
+      const { newestHit, urgentHit } = buildHotIndex(hotSet);
       const hotStatus = cards.map(c => {
         const w = c.word;
         const m = c.href.match(/\/kw\/([^/]+)\/$/);

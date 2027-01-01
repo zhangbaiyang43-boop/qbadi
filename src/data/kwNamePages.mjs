@@ -41,6 +41,11 @@ const KW_COMBOS = [
   (w, p) => `把「${w}」当${p}的签名用：复制后直接贴进资料卡，比长句签名更醒目，换头像时一起换成功率更高。`,
   (w, p) => `「${w}」+ 表情组合：先复制名字，再挑一个贴合字义的 emoji 放在后面，${p}上辨识度立刻高一档。`,
   (w, p) => `用「${w}」做${p}文集/收藏夹标题：内容主题跟着名字走，关注你的人一眼就知道这个账号在更新什么。`,
+  (w, p) => `ID 气场改写：在「${w}」前后各加一个冷僻符号（如 · 、〆、°），字号不变气场翻倍，适合${p}竞技类账号。`,
+  (w, p) => `情侣名拆字：如果「${w}」是两个字，拆成一人一字再各补一个字，就是一对低调的同款情侣名。`,
+  (w, p) => `谐音梗延展：用「${w}」的读音接一句口头禅当${p}签名，名字本体保持干净，梗放在签名里不抢戏。`,
+  (w, p) => `繁体异体变体：把「${w}」里笔画少的字换成繁体或异体写法，外观更古典，注意${p}个别场景显示不全再换回。`,
+  (w, p) => `英文名配对：给「${w}」配一个首字母或含义呼应的英文小名，中英双卡在${p}资料页交替使用。`,
 ];
 
 /**
@@ -53,7 +58,7 @@ export function kwNameExtras(word, pid) {
   const slugs = buildNameSlugSet();
   const pool = ((PLATFORMS[pid] && PLATFORMS[pid].words) || []).filter(w => w !== word && slugs.has(w) && (idx.get(w) || []).length > 0);
   const related = seededShuffle([...new Set(pool)], word + '·相关').slice(0, 8).map(w => ({ w, hits: idx.get(w).length }));
-  const combos = seededShuffle(KW_COMBOS, word + '·玩法').slice(0, 3).map(f => f(word, (PLATFORMS[pid] && PLATFORMS[pid].name) || pid));
+  const combos = seededShuffle(KW_COMBOS, word + '·玩法').slice(0, 4).map(f => f(word, (PLATFORMS[pid] && PLATFORMS[pid].name) || pid));
   /* 日历：锚月 = 最新命中的月份；范围前 1 后 3 */
   const byIso = {};
   for (const l of links) (byIso[l.iso] = byIso[l.iso] || []).push(l);

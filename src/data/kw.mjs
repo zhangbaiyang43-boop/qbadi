@@ -3,6 +3,7 @@
 import { CATS } from './index.mjs';
 import { PLATFORM_POOLS } from './platformPools.mjs';
 import { PLATFORM_POOLS_P1 } from './platformPoolsP1.mjs';
+import { QIYE_POOLS } from './platformPoolsQiye.mjs';
 import { seededShuffle } from './daily.mjs';
 import CHAR_MEANINGS from './charMeanings.mjs';
 import ETYM from './etymologies.mjs';
@@ -30,6 +31,13 @@ export const PLATFORMS = {
   diwu: { name: '第五人格', words: PLATFORM_POOLS_P1.diwu, tip: '第五人格名字讲究哥特氛围感：庄园、旧钟、雾都意象自带神秘感，暗黑但不中二，两个字到五个字最佳。', n: 20 },
   kuaishou: { name: '快手', words: PLATFORM_POOLS.kuaishou, tip: '快手昵称讲究接地气：口语化、带烟火气的名字最圈粉，接地气不等于随便，好记又有梗才是顶级。', n: 20 },
   bilibili: { name: 'B站', words: PLATFORM_POOLS.bilibili, tip: 'B站昵称吃梗浓度：弹幕文化、番剧梗、UP主黑话信手拈来才像自己人，但太长的梗会超过显示宽度。', n: 20 },
+  /* —— 企业组（公司/个体户/分区域公司）—— */
+  gongsi: { name: '公司', words: QIYE_POOLS.gongsi, tip: '公司起名讲究字号大气、行业词清楚：两字字号 + 行业词是核名通过率最高的结构，生僻字和俗称反而容易被打回，先备三个候选再交材料。', n: 20, maxLen: 10 },
+  getihu: { name: '个体户', words: QIYE_POOLS.getihu, tip: '个体户招牌不必端着：带点人味和烟火气的字号最圈熟客——"老王百货""阿芳小吃"这类结构，登记灵活、好记又亲切，改行换名成本也低。', n: 20, maxLen: 10 },
+  'qiye-east': { name: '华东公司', words: QIYE_POOLS.east, tip: '华东公司起名带城市前缀更接地气：上海、杭州、苏州等地名 + 两字字号 + 行业词，本地客户一看就知道你扎根在哪，核名重名率也更低。', n: 20, maxLen: 10 },
+  'qiye-south': { name: '华南公司', words: QIYE_POOLS.south, tip: '华南公司名字讲究开门见山：深圳、广州、东莞等城市词打头，字号取朝气足的两字组合，行业词落在实处，外贸和制造客户最认这种结构。', n: 20, maxLen: 10 },
+  'qiye-north': { name: '华北公司', words: QIYE_POOLS.north, tip: '华北公司起名偏稳重大气：北京、天津、郑州等城市词 + 沉得住气的字号，京畿之地生意讲究个"正"字，名字端方能加分。', n: 20, maxLen: 10 },
+  'qiye-west': { name: '西南公司', words: QIYE_POOLS.west, tip: '西南公司名字自带烟火与山水气：成都、重庆、昆明等城市词打底，字号不必过于严肃，带一点热络劲更贴本地市场。', n: 20, maxLen: 10 },
   /* —— 英语 —— */
   english: { name: '英文', tip: '英文名讲究好读好记：两三个音节最佳，含义积极但不烂大街（Luna/Sky 这类已经撞车严重），小众词根更有辨识度。', catIds: ['en'], n: 20 },
 };
@@ -130,13 +138,13 @@ export function kwBuild(p) {
   const n = p.n || platform.n || 12;
   /* 更大候选池 + 确定性洗牌：同主题不同页面不再总是前 N 个名字 */
   /* 平台专属词库优先（P0 新平台），否则按分类池取词；英文词放宽到 12 字母 */
-  const maxLen = p.platform === 'english' ? 12 : 7;
+  const maxLen = p.platform === 'english' ? 12 : (platform.maxLen || 7);
   const names = seededShuffle(
   (platform.words || poolIds.flatMap(cid => cats[cid].words)).filter(w => [...w].length <= maxLen),
     p.slug + '·names'
   ).slice(0, n);
   /* 内容分层：按平台族分池（游戏族/社交族/通用）各 6 段，确定性选取，防模板同构 */
-  const FAMILY = { wangzhe: 'game', yuanshen: 'game', lol: 'game', mhxy: 'game', hepingshiying: 'game', sanjiao: 'game', danzai: 'game', xingqiong: 'game', diwu: 'game', weibo: 'social', qq: 'social', douyin: 'social', xhs: 'social', weixin: 'social', kuaishou: 'social', bilibili: 'social', english: 'common' };
+  const FAMILY = { wangzhe: 'game', yuanshen: 'game', lol: 'game', mhxy: 'game', hepingshiying: 'game', sanjiao: 'game', danzai: 'game', xingqiong: 'game', diwu: 'game', weibo: 'social', qq: 'social', douyin: 'social', xhs: 'social', weixin: 'social', kuaishou: 'social', bilibili: 'social', english: 'common', gongsi: 'qiye', getihu: 'qiye', 'qiye-east': 'qiye', 'qiye-south': 'qiye', 'qiye-north': 'qiye', 'qiye-west': 'qiye' };
   const POOLS = {
     game: [
       `在${platform.name}里，${p.type}是[[队友对你的第一印象|开局时对手的第一眼|身份卡片上最醒目的一行]]：[[加载界面上就一行字，两到四个字最耐看|太长会被截断显示，两到四字刚刚好|对局显示宽度有限，短名字永远占优]]——[[太长容易被截断，太短容易撞车|过长显示不全，过短又容易和别人重了]]。`,
@@ -153,6 +161,14 @@ export function kwBuild(p) {
       `${platform.name}的${p.type}长度有个[[隐形分界|隐形红线]]：[[超过 8 个字在部分列表页会被折叠显示|太长的名字在列表里会被截断]]，[[信息量最大的写法是"主体 2-4 字 + 一个情绪后缀"|"短主体 + 一个情绪尾巴"是信息量最高的写法]]。`,
       `如果${platform.name}账号[[主要给熟人看，${p.type}可以带一点只有朋友懂的梗|主要是朋友在看，名字里带个内部梗反而亲切]]；[[如果面向陌生人，纯气质型的名字转发时才不会尴尬|要是对外曝光多，气质型名字转发出去才不违和]]。`,
       `${platform.name}改${p.type}最忌讳[[为了特别而特别|为了独特硬凹]]：[[生僻字、乱码、超长符号串会让别人想@你时找不到你|生僻字和乱码符号会让人搜不到你]]——[[可读性永远排在独特性前面|先能被找到，再谈与众不同]]。`,
+    ],
+    qiye: [
+      `给${platform.name}取${p.type}，[[工商核名是第一道坎|核名环节最讲究规矩]]：[[两字字号 + 行业词的结构通过率最高|\"字号 + 行业\"的经典结构最稳]]——[[生僻字、纯数字、英文母会被打回|字号里夹生僻字或字母，材料多半要重交]]。`,
+      `${platform.name}的${p.type}重名率[[比想象中高得多|居高不下]]：[[\"恒昌\"\"瑞和\"这类顺口字号在册的很多|好念的两字字号大多已被注册]]，[[加地区词或换行业词组合，重名率立刻下降|城市词 + 字号 + 行业词的三段结构，一次过的概率大得多]]。`,
+      `${p.type}的字号[[两字最优|两字最经典]]：[[笔画适中、声调有起伏，印在合同和招牌上都好看|两字字号签合同落笔干脆，挂招牌也醒目]]——[[三个字以上容易在核名系统里撞车|字号越长，重名概率越高]]。`,
+      `${platform.name}的${p.type}里[[行业词要落在实处|行业词得和实际经营对上]]：[[做建材写\"建材\"、做咨询写\"咨询\"，客户一眼懂|经营什么就写什么，别为了大气乱套\"科技\"]]——[[行业词与执照经营范围一致，后续开票、投标都不折腾|名实相符，后端手续才顺]]。`,
+      `如果${platform.name}是${p.type}，[[带城市词的收益很直接|地名前缀很划算]]：[[本地客户一看就知道你扎根在哪|\"杭州 + 字号 + 行业\"本地搜索占优]]，[[后续在不同城市开分号，同一字号换城市词就能复用|以后开分店，字号不动、城市词一换就是新名字]]。`,
+      `${platform.name}的${p.type}定下来之前[[先查一遍在册同名|先把同名查一遍]]：[[企业信用信息公示系统按字号搜一圈|先在公示系统里搜同字号]]，[[注册商标和域名顺手一起查，避免将来被迫改名|商标和域名同步查，省得做大后被迫换名]]。`,
     ],
     common: [
       `[[挑${p.type}有个通用的"三天法则"|有个普适的"三天法则"可以用来挑${p.type}]]：[[选出三个候选轮流用三天|挑三个候选各用一天]]，每天问自己一次[[念出来顺不顺口、别人叫起来尴不尴尬|看到它的第一眼还有没有当初的感觉]]，最后留下的那个[[往往能用半年以上|大概率能陪你很久]]。`,
@@ -196,12 +212,14 @@ export function kwBuild(p) {
       if (c1 && c2) {
         const tail = FAMILY[p.platform] === 'game' ? `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字合起来，开局报给队友的就是这两个字的气场`
           : FAMILY[p.platform] === 'social' ? `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字放在主页，别人扫一眼就能接住你的气质`
+          : FAMILY[p.platform] === 'qiye' ? `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字字号核名好过、招牌好挂，客户记一遍就忘不掉`
           : `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字合体，${adj.name}的气质就立住了`;
         MEANINGS[nm] = { ch: c1 + c2, text: tail };
       }
       else if (c1) {
         const tail1 = FAMILY[p.platform] === 'game' ? `${CHAR_MEANINGS[c1]}——单字点题，加载界面那一行里最不占位的气场`
           : FAMILY[p.platform] === 'social' ? `${CHAR_MEANINGS[c1]}——单字点题，主页签名里留白最多的一格`
+          : FAMILY[p.platform] === 'qiye' ? `${CHAR_MEANINGS[c1]}——单字点题，字号里最压得住场的一个字`
           : `${CHAR_MEANINGS[c1]}——单字点题，${adj.name}的气质一个字就立住了`;
         MEANINGS[nm] = { ch: c1, text: tail1 };
       }
@@ -215,6 +233,7 @@ export const KW_GROUPS = [
   { id: 'game', name: '游戏平台', icon: '🎮', desc: '王者荣耀、原神、英雄联盟、梦幻西游——游戏 ID 专用，名字要和打法对味', platforms: ['wangzhe', 'yuanshen', 'lol', 'mhxy', 'hepingshiying', 'sanjiao', 'danzai', 'xingqiong', 'diwu'] },
   { id: 'social', name: '社交平台', icon: '💬', desc: '抖音、微信、小红书、微博、QQ——头像昵称一套搭，改起来最勤的地方', platforms: ['douyin', 'weixin', 'xhs', 'weibo', 'qq', 'kuaishou', 'bilibili'] },
   { id: 'english', name: '英文网名', icon: '🌍', desc: '词源含义一次讲清——Luna、Nova、Aurora 这类小众英文名', platforms: ['english'] },
+  { id: 'qiye', name: '企业与商户', icon: '🏢', desc: '公司起名、个体户字号、分区域公司名——工商核名一次过的结构都在这', platforms: ['gongsi', 'getihu', 'qiye-east', 'qiye-south', 'qiye-north', 'qiye-west'] },
 ];
 export const KW_GROUP_IDS = KW_GROUPS.map(g => g.id);
 

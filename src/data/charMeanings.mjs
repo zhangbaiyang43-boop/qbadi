@@ -1,5 +1,6 @@
 import { PLATFORM_CHAR_MEANINGS } from './platformCharMeanings.mjs';
 import { PLATFORM_CHAR_MEANINGS_P1 } from './platformCharMeaningsP1.mjs';
+import { PLATFORM_CHAR_MEANINGS_QIYE } from './platformCharMeaningsQiye.mjs';
 
 /* 全量单字意象字典（覆盖词库全部用字）
    每条 8-12 字，句式刻意差异化，避免整站解析段落同构 */
@@ -184,4 +185,5 @@ export default {
 '龙':'龙吟一声，气场全开',
   ...PLATFORM_CHAR_MEANINGS,
   ...PLATFORM_CHAR_MEANINGS_P1,
+  ...PLATFORM_CHAR_MEANINGS_QIYE,
 };

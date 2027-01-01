@@ -5,6 +5,7 @@ import { PLATFORM_POOLS } from './platformPools.mjs';
 import { PLATFORM_POOLS_P1 } from './platformPoolsP1.mjs';
 import { QIYE_POOLS, QIYE_CITY_PLATFORMS, QIYE_CITY_PINS } from './platformPoolsQiye.mjs';
 import { XIAOHAI_NANBAO, XIAOHAI_NVBAO, XIAOHAI_RUMING } from './platformPoolsXiaohai.mjs';
+import { XIAOSHUO_XUANHUAN, XIAOSHUO_DUSHI, XIAOSHUO_GUOFENG } from './platformPoolsXiaoshuo.mjs';
 import { seededShuffle } from './daily.mjs';
 import CHAR_MEANINGS from './charMeanings.mjs';
 import ETYM from './etymologies.mjs';
@@ -57,6 +58,10 @@ export const PLATFORMS = {
   nanbao: { name: '男宝', words: XIAOHAI_NANBAO, tip: '男宝名字讲究立得住：诗词典故里取两字名，写出来端正、念起来响亮，上户口前先念给长辈听三遍不拗口再定。', n: 20 },
   nvbao: { name: '女宝', words: XIAOHAI_NVBAO, tip: '女宝名字讲究清雅有画面：草木、天光、溪月类意象从诗词里来，写在小名签上好看，长大了签文件也不幼态。', n: 20 },
   ruming: { name: '乳名', words: XIAOHAI_RUMING, tip: '乳名图个亲昵好喊：叠字、食物、节气都是现成的素材，全家叫得顺口最重要，大名正式小名撒欢，一套搭配正好。', n: 20 },
+  /* —— 小说组（玄幻/都市/古风）—— */
+  xuanhuan: { name: '玄幻', words: XIAOSHUO_XUANHUAN, tip: '玄幻小说名讲究设定感拉满：功法、剑诀、秘境类构词自带世界观，读者一眼就知道这是修行世界，别混入现实感词汇。', n: 20 },
+  dushi: { name: '都市', words: XIAOSHUO_DUSHI, tip: '都市小说名讲究接地气：职场、租房、深夜食堂这些日常词一放进标题，读者立刻代入自己的生活，反差感就是流量。', n: 20 },
+  gufeng: { name: '古风', words: XIAOSHUO_GUOFENG, tip: '古风小说名讲究名门气度：世家、封号、官职类构词自带朝代质感，用真实官制词汇比生造词更可信，读者一眼入戏。', n: 20 },
   /* —— 英语 —— */
   english: { name: '英文', tip: '英文名讲究好读好记：两三个音节最佳，含义积极但不烂大街（Luna/Sky 这类已经撞车严重），小众词根更有辨识度。', catIds: ['en'], n: 20 },
 };
@@ -164,7 +169,7 @@ export function kwBuild(p) {
     p.slug + '·names'
   ).slice(0, n);
   /* 内容分层：按平台族分池（游戏族/社交族/通用）各 6 段，确定性选取，防模板同构 */
-  const FAMILY = { wangzhe: 'game', yuanshen: 'game', lol: 'game', mhxy: 'game', hepingshiying: 'game', sanjiao: 'game', danzai: 'game', xingqiong: 'game', diwu: 'game', weibo: 'social', qq: 'social', douyin: 'social', xhs: 'social', weixin: 'social', kuaishou: 'social', bilibili: 'social', english: 'common', gongsi: 'qiye', getihu: 'qiye', 'qiye-east': 'qiye', 'qiye-south': 'qiye', 'qiye-north': 'qiye', 'qiye-west': 'qiye', 'qiye-zhejiang': 'qiye', 'qiye-guangdong': 'qiye', 'qiye-hebei': 'qiye', 'qiye-sichuan': 'qiye', 'qiye-jiangsu': 'qiye', 'qiye-fujian': 'qiye', 'qiye-henan': 'qiye', 'qiye-hubei': 'qiye', 'qiye-hunan': 'qiye', 'qiye-shaanxi': 'qiye', 'qiye-anhui': 'qiye', 'qiye-liaoning': 'qiye', nanbao: 'xiaohai', nvbao: 'xiaohai', ruming: 'xiaohai', ...Object.fromEntries(Object.keys(QIYE_CITY_PLATFORMS).map(k => [k, 'qiye'])) };
+  const FAMILY = { wangzhe: 'game', yuanshen: 'game', lol: 'game', mhxy: 'game', hepingshiying: 'game', sanjiao: 'game', danzai: 'game', xingqiong: 'game', diwu: 'game', weibo: 'social', qq: 'social', douyin: 'social', xhs: 'social', weixin: 'social', kuaishou: 'social', bilibili: 'social', english: 'common', gongsi: 'qiye', getihu: 'qiye', 'qiye-east': 'qiye', 'qiye-south': 'qiye', 'qiye-north': 'qiye', 'qiye-west': 'qiye', 'qiye-zhejiang': 'qiye', 'qiye-guangdong': 'qiye', 'qiye-hebei': 'qiye', 'qiye-sichuan': 'qiye', 'qiye-jiangsu': 'qiye', 'qiye-fujian': 'qiye', 'qiye-henan': 'qiye', 'qiye-hubei': 'qiye', 'qiye-hunan': 'qiye', 'qiye-shaanxi': 'qiye', 'qiye-anhui': 'qiye', 'qiye-liaoning': 'qiye', nanbao: 'xiaohai', nvbao: 'xiaohai', ruming: 'xiaohai', xuanhuan: 'xiaoshuo', dushi: 'xiaoshuo', gufeng: 'xiaoshuo', ...Object.fromEntries(Object.keys(QIYE_CITY_PLATFORMS).map(k => [k, 'qiye'])) };
   const POOLS = {
     game: [
       `在${platform.name}里，${p.type}是[[队友对你的第一印象|开局时对手的第一眼|身份卡片上最醒目的一行]]：[[加载界面上就一行字，两到四个字最耐看|太长会被截断显示，两到四字刚刚好|对局显示宽度有限，短名字永远占优]]——[[太长容易被截断，太短容易撞车|过长显示不全，过短又容易和别人重了]]。`,
@@ -197,6 +202,14 @@ export function kwBuild(p) {
       `给宝宝取${p.type}还要[[过一遍书写关|笔画也是考题]]：[[考试写名字，笔画太多孩子吃亏|名字笔画简单，孩子写字快人一步]]，[[生僻字上户口、办证件都可能卡壳|生僻字系统里打不出来最麻烦]]——[[常用字里的好组合，比生僻字高级得多|真正的好名字藏在常用字里]]。`,
       `${p.type}和大名[[是一套系统|大名小名要呼应]]：[[大名\"知远\"、乳名\"小满\"，一套意象两个温度|正式场合用大名，家里喊乳名，各有各的亲]]——[[别让两个名字风格打架|一个端方一个软糯，搭配才完整]]。`,
       `定${p.type}的[[家庭共识法|全家表决法]]最实用：[[选出三个候选贴在冰箱上，一周后自然留下一个|每天喊一遍，喊得最顺口的就是答案]]——[[名字是喊出来的，不是想出来的|纸上的名字都要过嘴巴这一关]]。`,
+    ],
+    xiaoshuo: [
+      `给小说取${p.type}，[[设定感是第一关|世界观要藏在名字里]]：[[功法、门派、秘境类构词自带场景|读者扫一眼标题就知道是什么世界]]——[[玄幻别混入现实感词汇，都市别硬凹古意|类型跑偏的名字，点进来也留不住]]。`,
+      `${p.type}讲究[[好记好传播|书名要能口口相传]]：[[三到五字最佳，太长书城列表直接截断|标题栏宽度有限，短名吃香]]，[[意象要具体：剑冢、灯、末班车，一个词就是一个画面|抽象词堆砌不如一个具体意象]]。`,
+      `给小说取${p.type}先[[去书城搜一遍|查重是必须的]]：[[和爆款撞名的书会被淹没|同名书多的赛道，新书基本没曝光]]——[[换个意象字或调换语序，立刻拉开距离|微调一个字，从同名堆里跳出来]]。`,
+      `${p.type}的[[古风质感来自真实词汇|用真东西比编更可信]]：[[世家、封号、官职都是史书里现成的|琅琊、金吾、翰林这类词自带朝代感]]，[[生造词容易出戏|读者不认识的构词，代入感直接归零]]。`,
+      `给小说取${p.type}还要考虑[[IP 化的延展性|书名是品牌起点]]：[[以后出有声、漫画、影视，标题要念得顺口|好念的书名才传得开]]——[[别用生僻字和英文混排|搜索和口播都会吃亏]]。`,
+      `定${p.type}的[[终审法|最后一道关]]：[[把书名和简介放一起读一遍，风格要对齐|名字是钩子，简介是继续，两者气质要接上]]——[[读者三秒内被书名吸引，才会点开简介|标题的任务只有一件事：让人点进来]]。`,
     ],
     common: [
       `[[挑${p.type}有个通用的"三天法则"|有个普适的"三天法则"可以用来挑${p.type}]]：[[选出三个候选轮流用三天|挑三个候选各用一天]]，每天问自己一次[[念出来顺不顺口、别人叫起来尴不尴尬|看到它的第一眼还有没有当初的感觉]]，最后留下的那个[[往往能用半年以上|大概率能陪你很久]]。`,
@@ -242,6 +255,7 @@ export function kwBuild(p) {
           : FAMILY[p.platform] === 'social' ? `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字放在主页，别人扫一眼就能接住你的气质`
           : FAMILY[p.platform] === 'qiye' ? `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字字号核名好过、招牌好挂，客户记一遍就忘不掉`
           : FAMILY[p.platform] === 'xiaohai' ? `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字合起来，户口本上最好看的一行字`
+          : FAMILY[p.platform] === 'xiaoshuo' ? `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字合起来，书封上最抓眼的一行字`
           : `${CHAR_MEANINGS[c1]}；${CHAR_MEANINGS[c2]}——两字合体，${adj.name}的气质就立住了`;
         MEANINGS[nm] = { ch: c1 + c2, text: tail };
       }
@@ -264,6 +278,7 @@ export const KW_GROUPS = [
   { id: 'english', name: '英文网名', icon: '🌍', desc: '词源含义一次讲清——Luna、Nova、Aurora 这类小众英文名', platforms: ['english'] },
   { id: 'qiye', name: '企业与商户', icon: '🏢', desc: '公司起名、个体户字号、分区域公司名——工商核名一次过的结构都在这', platforms: ['gongsi', 'getihu', 'qiye-east', 'qiye-south', 'qiye-north', 'qiye-west', 'qiye-zhejiang', 'qiye-guangdong', 'qiye-hebei', 'qiye-sichuan', 'qiye-jiangsu', 'qiye-fujian', 'qiye-henan', 'qiye-hubei', 'qiye-hunan', 'qiye-shaanxi', 'qiye-anhui', 'qiye-liaoning', ...Object.keys(QIYE_CITY_PLATFORMS)] },
   { id: 'xiaohai', name: '小孩起名', icon: '👶', desc: '男宝、女宝、乳名——诗词典故里来，念着顺口、写着好看', platforms: ['nanbao', 'nvbao', 'ruming'] },
+  { id: 'xiaoshuo', name: '小说起名', icon: '📖', desc: '玄幻、都市、古风——功法秘境、职场烟火、世家封号，设定感构词一眼入戏', platforms: ['xuanhuan', 'dushi', 'gufeng'] },
 ];
 export const KW_GROUP_IDS = KW_GROUPS.map(g => g.id);
 

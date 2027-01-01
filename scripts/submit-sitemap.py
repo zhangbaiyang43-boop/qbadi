@@ -15,7 +15,7 @@ submit-sitemap.py — 站长平台提交（GSC + 百度），挂在 daily.yml �
 
 退出码：0 = 全部执行（或跳过）；1 = 存在平台调用失败
 """
-import os, sys, json, glob, urllib.request, urllib.parse, datetime
+import os, sys, json, glob, urllib.request, urllib.error, urllib.parse, datetime
 
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
 if not SITE_URL:
@@ -126,23 +126,44 @@ if bt:
         batch = pool[start:start + n_per_day]
         mode = f"轮换（第 {day_no % cycle + 1}/{cycle} 天，{start + 1}-{min(start + n_per_day, len(pool))} 池位）"
     urls = "\n".join(batch)
-    try:
-        resp = http_post(
-            f"http://data.zz.baidu.com/urls?site={urllib.parse.quote(bsite)}&token={urllib.parse.quote(bt)}",
-            urls.encode(), {"Content-Type": "text/plain"})
-        r = json.loads(resp.read())
-        ok = int(r.get("success", 0))
-        print(f"✓ 百度推送: 成功 {ok} 条 / 剩余额度 {r.get('remain', '?')} / {mode}")
-        if ok >= 1:
-            pushed += batch[:ok]
-            os.makedirs(os.path.dirname(state_path), exist_ok=True)
-            json.dump(pushed, open(state_path, "w"))
-            print(f"✓ 已记录推送进度（累计 {len(pushed)}/{len(pool)}）")
-        if ok < 1:
-            baidu_fail = True
-    except Exception as e:
+    dry_run = "--dry-run" in sys.argv
+    if dry_run:
+        print(f"[dry-run] {mode}")
+        for u in batch:
+            print("  " + u)
+        print(f"[dry-run] 本轮将推送 {len(batch)} 条（不实推、不写进度）")
+        sys.exit(0)
+    last_err = None
+    resp_body = ""
+    ok = 0
+    r = {}
+    for attempt in (1, 2):  # 百度偶发 400：读响应体判因后最多重试一次
+        try:
+            resp = http_post(
+                f"http://data.zz.baidu.com/urls?site={urllib.parse.quote(bsite)}&token={urllib.parse.quote(bt)}",
+                urls.encode(), {"Content-Type": "text/plain"})
+            resp_body = resp.read().decode("utf-8", "ignore")
+            r = json.loads(resp_body)
+            ok = int(r.get("success", 0))
+            break
+        except urllib.error.HTTPError as e:
+            resp_body = e.read().decode("utf-8", "ignore")
+            last_err = f"HTTP {e.code}: {resp_body or e.reason}"
+        except Exception as e:
+            last_err = str(e)
+        if attempt == 1:
+            print(f"… 第 {attempt} 次推送失败（{last_err}），3 秒后重试一次")
+            import time; time.sleep(3)
+    if ok >= 1:
+        print(f"✓ 百度推送: 成功 {ok} 条 / 剩余额度 {r.get('remain', '?')} / 响应体: {resp_body} / {mode}")
+        # 先落盘进度再收尾，避免中途异常导致进度丢失
+        pushed += batch[:ok]
+        os.makedirs(os.path.dirname(state_path), exist_ok=True)
+        json.dump(pushed, open(state_path, "w"))
+        print(f"✓ 已记录推送进度（累计 {len(pushed)}/{len(pool)}）")
+    else:
         baidu_fail = True
-        print(f"✗ 百度推送失败: {e}")
+        print(f"✗ 百度推送失败（含 1 次重试）: {last_err}")
 else:
     print("- 百度推送跳过（未设置 BAIDU_TOKEN）；sitemap 请在百度站长平台手动提交一次: " + sitemap_url)
 

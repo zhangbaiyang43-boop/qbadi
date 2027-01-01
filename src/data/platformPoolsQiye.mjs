@@ -54,8 +54,24 @@ const REGIONS = [
   { id: 'west', cities: ['成都', '重庆', '西安', '昆明', '贵阳', '兰州', '南宁', '南昌', '拉萨', '银川'], brands: BRANDS.slice(36, 48) },
 ];
 const REG_INDS = ['科技', '商贸', '咨询', '建材', '文化', '贸易'];
-/* 城市专属行业词集：本地服务业 8 词（与 INDS/REG_INDS 完全不相交），按城市气质错位配给 */
+/* 城市专属行业词集：本地服务业 8 词（与 INDS/REG_INDS 完全不相交），按城市画像配给 */
 const CITY_INDS = ['会展', '文旅', '家政', '婚庆', '民宿', '康养', '研学', '宠物'];
+/* 城市画像：每城 2-3 个主打行业（本地产业常识配对，零编造），词库生成按画像加权——
+   主打行业每字号必占 2 席（24 词/城/行业），其余 6 行业轮转填充 */
+const CITY_PROFILE = {
+  shanghai: ['会展', '文旅', '家政'], hangzhou: ['文旅', '民宿', '研学'], suzhou: ['文旅', '民宿', '家政'],
+  nanjing: ['文旅', '研学', '康养'], ningbo: ['会展', '研学', '宠物'], wuxi: ['康养', '研学', '文旅'],
+  wenzhou: ['宠物', '家政', '会展'], changzhou: ['文旅', '康养', '研学'], hefei: ['研学', '家政', '文旅'], qingdao: ['文旅', '康养', '会展'],
+  shenzhen: ['会展', '宠物', '家政'], guangzhou: ['会展', '家政', '文旅'], dongguan: ['会展', '宠物', '家政'], foshan: ['家政', '康养', '文旅'],
+  xiamen: ['文旅', '民宿', '研学'], fuzhou: ['家政', '文旅', '康养'], zhuhai: ['文旅', '民宿', '会展'], zhongshan: ['家政', '宠物', '民宿'],
+  huizhou: ['康养', '文旅', '民宿'], quanzhou: ['文旅', '研学', '民宿'],
+  beijing: ['会展', '研学', '文旅'], tianjin: ['会展', '康养', '家政'], shijiazhuang: ['家政', '康养', '研学'], taiyuan: ['文旅', '康养', '家政'],
+  shenyang: ['家政', '康养', '研学'], changchun: ['康养', '研学', '文旅'], zhengzhou: ['会展', '家政', '研学'], jinan: ['会展', '康养', '文旅'],
+  tangshan: ['康养', '家政', '民宿'], yantai: ['文旅', '康养', '民宿'],
+  chengdu: ['文旅', '民宿', '康养'], chongqing: ['文旅', '民宿', '会展'], xian: ['文旅', '研学', '会展'], kunming: ['文旅', '康养', '民宿'],
+  guiyang: ['文旅', '康养', '研学'], lanzhou: ['研学', '文旅', '康养'], nanning: ['会展', '家政', '文旅'], nanchang: ['研学', '文旅', '家政'],
+  lasa: ['文旅', '民宿', '康养'], yinchuan: ['研学', '康养', '文旅'],
+};
 export const QIYE_REGIONS = Object.fromEntries(REGIONS.map(r => [
   r.id,
   r.cities.flatMap(city => r.brands.map(b => city + b + REG_INDS[[...b].reduce((s, c) => s + c.charCodeAt(0), 0) % 6])),
@@ -101,10 +117,16 @@ export const QIYE_CITY_PLATFORMS = Object.fromEntries(
       'city-' + pin,
       {
         name: city + '公司',
-        /* 60 词/城：12 字号 × 5 城市专属行业词（CITY_INDS 8 词 (j*3+k)%8 轮转取 5，
-           全局城市序 ri*10+ci 起始错位——同区相邻城市行业气质不同），与区域/省级池零同形 */
-        words: REGIONS.find(r => r.id === rid).brands.flatMap((b, j) =>
-          [0, 1, 2, 4, 6].map(k => city + b + CITY_INDS[(ri * 10 + ci + j * 3 + k) % 8])),
+        /* 60 词/城：画像加权——每字号固定占 3 席主打行业（12 词/行业/城），
+           2 席非主打按城市偏移轮转（约 5 词/行业/城），主打:非主打 ≈ 2.4:1 */
+        words: REGIONS.find(r => r.id === rid).brands.flatMap((b, j) => {
+          const P = CITY_PROFILE[pin];
+          const R = CITY_INDS.filter(w => !P.includes(w));
+          const off = (ri * 10 + ci) % R.length;
+          return [P[0], P[1], P[2],
+            R[(off + j) % R.length], R[(off + j + 2) % R.length],
+          ].map(ind => city + b + ind);
+        }),
         tip: `${city}公司起名讲究本地扎根感：${city} + 两字字号 + 行业词，本地客户搜索一眼认出，字号跟着所属区域段走，重名率天然更低。`,
         n: 20,
         maxLen: 10,

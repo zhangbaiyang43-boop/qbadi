@@ -83,3 +83,10 @@ export const QIYE_PROVINCES = Object.fromEntries(PROVINCES.map(r => [
 ]));
 
 export const QIYE_POOLS = { gongsi: QIYE_GONGSI, getihu: QIYE_GETIHU, ...QIYE_REGIONS, ...QIYE_PROVINCES };
+
+/* 地域聚合视图数据：省（平台页链接）→ 城市（归属区域平台页）两列导航 */
+export const QIYE_GEO = {
+  provinces: PROVINCES.map(r => ({ id: r.id, name: r.name })),
+  cities: Object.fromEntries(REGIONS.map(r => [r.id, r.cities])),
+  regionNames: { east: '华东公司', south: '华南公司', north: '华北公司', west: '西南公司' },
+};

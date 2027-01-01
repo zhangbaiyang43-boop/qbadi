@@ -4,6 +4,7 @@ import { KW_GROUPS, kwGroupSorted, PLATFORMS } from '../../../../data/kw.mjs';
 import { buildHotIndex } from '../../../../data/kwHot.mjs';
 import ETYM from '../../../../data/etymologies.mjs';
 import { HOT_WORDS } from '../../../../data/hotWords.mjs';
+import { QIYE_GEO } from '../../../../data/platformPoolsQiye.mjs';
 export function getStaticPaths() {
   return KW_GROUPS.map(g => ({ params: { group: g.id }, props: { group: g } }));
 }
@@ -14,7 +15,21 @@ const description = `${group.desc}。${group.name}日期专题共 ${sorted.lengt
 
 /* 英文组专属：热词专区（单一来源 hotWords.mjs），词源卡构建期取自 etymologies；
    反查索引由 kwHot.mjs 共享实现（与 check:expand --hotword、日报 JSON 三端同源） */
+/* 企业组专属：地域聚合视图（省级→城市两列），frontmatter 预计算全部 href/文案 */
 const { newestHit, urgentHit } = buildHotIndex(HOT_WORDS);
+const geoRows = group.id === 'qiye'
+  ? QIYE_GEO.provinces.map(p => ({
+      name: p.name + '公司',
+      href: '/kw/p/qiye-' + p.id + '/',
+    }))
+  : [];
+const geoCityCols = group.id === 'qiye'
+  ? Object.entries(QIYE_GEO.cities).map(([rid, cities]) => ({
+      name: QIYE_GEO.regionNames[rid],
+      href: '/kw/p/qiye-' + rid + '/',
+      cities,
+    }))
+  : [];
 const hotCards = (group.id === 'english' ? HOT_WORDS : []).filter(w => ETYM[w]).map(w => {
   const hit = urgentHit[w] || newestHit[w];
   const urgent = hit === urgentHit[w];
@@ -47,6 +62,32 @@ const hotCards = (group.id === 'english' ? HOT_WORDS : []).filter(w => ETYM[w]).
       );
     })}
   </div>
+
+  {geoRows.length > 0 && (
+    <section style="margin-top:32px">
+      <h2>🗺️ 地域导航</h2>
+      <p class="lead" style="margin-top:6px">省级字号与 40 城地域词全覆盖——找哪里的公司名字，从这里进。</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px">
+        <div class="cat" style="cursor:default">
+          <div class="nm">省级公司起名</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+            {geoRows.map(g => <a class="pill" href={g.href}>{g.name}</a>)}
+          </div>
+        </div>
+        <div class="cat" style="cursor:default">
+          <div class="nm">城市公司起名</div>
+          {geoCityCols.map(col => (
+            <div style="margin-top:10px">
+              <span style="color:var(--muted-foreground,#888)"><a href={col.href}>{col.name}</a>：</span>
+              {col.cities.map((c, i) => (
+                <span>{i > 0 ? ' · ' : ''}<a href={col.href}>{c}</a></span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   {hotCards.length > 0 && (
     <section style="margin-top:32px">

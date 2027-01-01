@@ -12,7 +12,16 @@ const BRANDS = [
   /* 省级维度专用字号段（四省各 12，互相错开，且与城市区段不重叠） */
   '瑞盈', '恒基', '佳诚', '明诚', '联丰', '景明', '万鼎', '泰升',
   '伟诚', '华兴', '隆盛', '顺泰', '云翔', '广泰', '金源', '利达',
+  '瑞盈', '恒基', '佳诚', '明诚', '联丰', '景明', '万鼎', '泰升',
+  '伟诚', '华兴', '隆盛', '顺泰', '云翔', '广泰', '金源', '利达',
   '中泰', '正合', '永信', '长裕', '冠恒', '骏腾', '驰远', '丰盈',
+  /* 二期字号：全部由既有字典字合成，零新增字典负担 */
+  '泰恒', '金泰', '华恒', '瑞隆', '云泰', '星源', '桥丰', '嘉盈',
+  '元恒', '银盛', '百恒', '东泰', '和信', '长泰', '永昌', '兴源',
+  '天隆', '同信', '启泰', '博恒', '宏远', '锐泰', '汇泰', '明恒',
+  '青泰', '捷恒', '通源', '安泰', '跃丰', '朗泰', '锦盛', '恒远',
+  '广盈', '康泰', '源盛', '铭远', '云锦', '骏泰', '拓恒', '万信',
+  '合泰', '顺恒', '盈丰', '隆泰', '诚泰', '瑞源', '嘉源', '元泰',
 ];
 const INDS = ['科技', '建材', '商贸', '咨询', '文化', '物流', '餐饮', '贸易'];
 
@@ -50,13 +59,23 @@ export const QIYE_REGIONS = Object.fromEntries(REGIONS.map(r => [
   r.cities.flatMap(city => r.brands.map(b => city + b + REG_INDS[[...b].reduce((s, c) => s + c.charCodeAt(0), 0) % 6])),
 ]));
 
-/* 省级公司：省名 × 专属字号段 × 行业词（四省字号段互不重叠） */
+/* 省级公司：省名 × 滑窗字号 × 行业词。字号环 72（BRANDS[48..120)），12 省步长 6 滑窗各取 12：
+   相邻省重叠 6 个字号但全名因省名前缀必然不同；四区城市段（0..48）与省环完全不重叠。 */
+const PROV_RING = BRANDS.slice(48);
 const PROVINCES = [
-  { id: 'zhejiang', name: '浙江', brands: BRANDS.slice(48, 54) },
-  { id: 'guangdong', name: '广东', brands: BRANDS.slice(54, 60) },
-  { id: 'hebei', name: '河北', brands: BRANDS.slice(60, 66) },
-  { id: 'sichuan', name: '四川', brands: BRANDS.slice(66, 72) },
-];
+  { id: 'zhejiang', name: '浙江' },
+  { id: 'guangdong', name: '广东' },
+  { id: 'hebei', name: '河北' },
+  { id: 'sichuan', name: '四川' },
+  { id: 'jiangsu', name: '江苏' },
+  { id: 'fujian', name: '福建' },
+  { id: 'henan', name: '河南' },
+  { id: 'hubei', name: '湖北' },
+  { id: 'hunan', name: '湖南' },
+  { id: 'shaanxi', name: '陕西' },
+  { id: 'anhui', name: '安徽' },
+  { id: 'liaoning', name: '辽宁' },
+].map((r, i) => ({ ...r, brands: PROV_RING.slice(i * 6).concat(PROV_RING.slice(0, i * 6)).slice(0, 12) }));
 const PROV_INDS = ['科技', '商贸', '咨询', '文化'];
 export const QIYE_PROVINCES = Object.fromEntries(PROVINCES.map(r => [
   r.id,

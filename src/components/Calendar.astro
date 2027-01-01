@@ -31,12 +31,20 @@ const cur = months.find(x => x.y === defY && x.m === defM) || months[0];
 <script is:inline>
   if (!window.__CAL_INIT) {
     window.__CAL_INIT = true;
-    function calHash() {
-      var mch = (location.hash || '').match(/m=(\d{4})-(\d{2})/);
+    function calHash(id) {
+      var mch = (location.hash || '').match(new RegExp(id + '=(\\d{4})-(\\d{2})'));
       return mch ? { y: +mch[1], m: +mch[2] } : null;
     }
-    function calSetHash(y, m) {
-      history.replaceState(null, '', '#m=' + y + '-' + ('0' + m).slice(-2));
+    function calSetHash(id, y, m) {
+      var h = (location.hash || '').replace(/^#/, '');
+      var pairs = h ? h.split('&').filter(function (s) { return s && s.indexOf('=') > 0; }) : [];
+      var map = {};
+      pairs.forEach(function (s) { var kv = s.split('='); map[kv[0]] = kv[1]; });
+      map[id] = y + '-' + ('0' + m).slice(-2);
+      var order = [];
+      pairs.forEach(function (s) { var k = s.split('=')[0]; if (order.indexOf(k) < 0) order.push(k); });
+      if (order.indexOf(id) < 0) order.push(id);
+      history.replaceState(null, '', '#' + order.map(function (k) { return k + '=' + map[k]; }).join('&'));
     }
     function calRender(box, entry, y, m) {
       var mon = entry.months.find(function (x) { return x.y === y && x.m === m; }) || entry.months.find(function (x) { return x.y === entry.defY && x.m === entry.defM; }) || entry.months[0];
@@ -51,17 +59,18 @@ const cur = months.find(x => x.y === defY && x.m === defM) || months[0];
           var dotCls = c.n >= 2 ? ' cal-dot-lv2' : ' cal-dot-lv1';
           html += '<a class="cal-cell cal-has' + todayCls + '" href="' + c.href.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" title="' + (c.tip || '').replace(/"/g, '&quot;') + '">' + c.d + '<span class="cal-dot ' + dotCls + '"></span></a>';
         } else {
-          html += '<span class="cal-cell' + todayCls + '">' + c.d + '</span>';
+          var futCls = (entry.futureGrey && iso > entry.todayIso) ? ' cal-future' : '';
+          html += '<span class="cal-cell' + todayCls + futCls + '">' + c.d + '</span>';
         }
       }
       box.querySelector('.cal-days').innerHTML = html;
       box.dataset.y = mon.y; box.dataset.m = mon.m;
     }
     function calInit() {
-      var h = calHash();
       document.querySelectorAll('.cal-box').forEach(function (box) {
         var entry = (window.__CALS || []).find(function (x) { return x.id === box.dataset.cal; });
         if (!entry) return;
+        var h = calHash(entry.id);
         var y = entry.defY, m = entry.defM;
         if (h && entry.months.some(function (x) { return x.y === h.y && x.m === h.m; })) { y = h.y; m = h.m; }
         calRender(box, entry, y, m);
@@ -73,7 +82,7 @@ const cur = months.find(x => x.y === defY && x.m === defM) || months[0];
               var ny = parseInt(box.dataset.y, 10), nm = parseInt(box.dataset.m, 10) + dir;
               if (!entry.months.some(function (x) { return x.y === ny && x.m === nm; })) return;
               calRender(box, entry, ny, nm);
-              calSetHash(ny, nm);
+              calSetHash(entry.id, ny, nm);
             });
           });
         }
@@ -97,6 +106,7 @@ a.cal-cell:hover{background:var(--accent-soft)}
 .cal-dot{position:absolute;left:50%;transform:translateX(-50%);bottom:1px;width:6px;height:6px;border-radius:50%;display:inline-block}
 .cal-dot-lv1{background:#9be9a8}
 .cal-dot-lv2{background:#2da44e}
+.cal-future{color:var(--muted-foreground,#bbb);opacity:.45}
 .cal-nav{width:26px;height:26px;border-radius:8px;border:1px solid var(--border);background:var(--surface,#fff);color:var(--accent);cursor:pointer;font-size:15px;line-height:1;padding:0}
 .cal-nav:hover{background:var(--accent-soft)}
 .cal-label{font-weight:600;margin:0 6px}

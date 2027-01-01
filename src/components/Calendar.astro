@@ -9,7 +9,7 @@
 const { id, months, todayIso, defY, defM } = Astro.props;
 const cur = months.find(x => x.y === defY && x.m === defM) || months[0];
 ---
-<div class="cal-box" data-cal={id} tabindex="0" role="group" aria-label={'日历：' + cur.label + '（左右方向键翻月，Home 回本月）'}>
+<div class="cal-box" data-cal={id} tabindex="0" role="group" aria-label={'日历：' + cur.label + '（Tab 进入日期格后方向键移动，PageUp/PageDown 翻月，Home 回本月）'}>
   <div class="cal-title">
     <button class="cal-nav" data-dir="-1" aria-label="上个月">‹</button>
     <span class="cal-label">{cur.label}</span>
@@ -60,21 +60,37 @@ const cur = months.find(x => x.y === defY && x.m === defM) || months[0];
     function calRender(box, entry, y, m) {
       var mon = entry.months.find(function (x) { return x.y === y && x.m === m; }) || entry.months.find(function (x) { return x.y === entry.defY && x.m === entry.defM; }) || entry.months[0];
       box.querySelector('.cal-label').textContent = mon.label;
-      var html = '';
+      var prevDay = null;
+      var ae = document.activeElement;
+      if (ae && ae.classList && ae.classList.contains('cal-cell')) prevDay = ae.textContent;
+      var rows = [], row = [];
       for (var i = 0; i < mon.cells.length; i++) {
         var c = mon.cells[i];
-        if (!c) { html += '<span class="cal-cell cal-empty"></span>'; continue; }
-        var iso = mon.y + '-' + ('0' + mon.m).slice(-2) + '-' + ('0' + c.d).slice(-2);
-        var todayCls = iso === entry.todayIso ? ' cal-today' : '';
-        if (c.n > 0) {
-          var dotCls = c.n >= 2 ? ' cal-dot-lv2' : ' cal-dot-lv1';
-          html += '<a class="cal-cell cal-has' + todayCls + '" href="' + c.href.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" title="' + (c.tip || '').replace(/"/g, '&quot;') + '">' + c.d + '<span class="cal-dot ' + dotCls + '"></span></a>';
+        var cell;
+        if (!c) {
+          cell = '<span class="cal-cell cal-empty" role="gridcell" aria-hidden="true"></span>';
         } else {
-          var futCls = (entry.futureGrey && iso > entry.todayIso) ? ' cal-future' : '';
-          html += '<span class="cal-cell' + todayCls + futCls + '">' + c.d + '</span>';
+          var iso = mon.y + '-' + ('0' + mon.m).slice(-2) + '-' + ('0' + c.d).slice(-2);
+          var todayCls = iso === entry.todayIso ? ' cal-today' : '';
+          if (c.n > 0) {
+            var dotCls = c.n >= 2 ? ' cal-dot-lv2' : ' cal-dot-lv1';
+            cell = '<a class="cal-cell cal-has' + todayCls + '" role="gridcell" tabindex="-1" href="' + c.href.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" title="' + (c.tip || '').replace(/"/g, '&quot;') + '" aria-label="' + iso + '：' + c.n + ' 个专题">' + c.d + '<span class="cal-dot ' + dotCls + '"></span></a>';
+          } else {
+            var futCls = (entry.futureGrey && iso > entry.todayIso) ? ' cal-future' : '';
+            cell = '<span class="cal-cell' + todayCls + futCls + '" role="gridcell" tabindex="-1" aria-label="' + iso + '">' + c.d + '</span>';
+          }
         }
+        row.push(cell);
+        if (row.length === 7) { rows.push('<div class="cal-row" role="row">' + row.join('') + '</div>'); row = []; }
       }
-      box.querySelector('.cal-days').innerHTML = html;
+      if (row.length) rows.push('<div class="cal-row" role="row">' + row.join('') + '</div>');
+      var daysEl = box.querySelector('.cal-days');
+      daysEl.innerHTML = rows.join('');
+      var focusable = [].slice.call(daysEl.querySelectorAll('.cal-cell')).filter(function (x) { return x.tagName === 'A' || !x.classList.contains('cal-empty'); });
+      focusable.forEach(function (x) { x.tabIndex = -1; });
+      var focusIdx = 0;
+      if (prevDay) for (var k = 0; k < focusable.length; k++) if (focusable[k].textContent === prevDay) { focusIdx = k; break; }
+      if (focusable[focusIdx]) focusable[focusIdx].tabIndex = 0;
       box.dataset.y = mon.y; box.dataset.m = mon.m;
       var back = box.querySelector('.cal-back');
       if (back) back.hidden = (mon.y === entry.defY && mon.m === entry.defM);
@@ -106,13 +122,30 @@ const cur = months.find(x => x.y === defY && x.m === defM) || months[0];
               calClearHash(entry.id);
             });
           }
+          if (!box.__calGrid) {
+            box.__calGrid = true;
+            var daysEl = box.querySelector('.cal-days');
+            daysEl.setAttribute('role', 'grid');
+            daysEl.setAttribute('aria-label', '日期格：方向键移动，Enter 进入有绿点的日期');
+            daysEl.addEventListener('keydown', function (e) {
+              var delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+              if (!delta) return;
+              e.preventDefault(); e.stopPropagation();
+              var cells = [].slice.call(daysEl.querySelectorAll('.cal-cell'));
+              var focusable = cells.filter(function (x) { return x.tagName === 'A' || !x.classList.contains('cal-empty'); });
+              var i = focusable.indexOf(document.activeElement); if (i < 0) i = 0;
+              var n = i + delta; if (n < 0 || n >= focusable.length) return;
+              focusable.forEach(function (x) { x.tabIndex = -1; });
+              focusable[n].tabIndex = 0; focusable[n].focus();
+            });
+          }
           if (!box.__calKey) {
             box.__calKey = true;
             box.addEventListener('keydown', function (e) {
               var ny, nm;
-              if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+              if (e.key === 'PageUp' || e.key === 'PageDown') {
                 e.preventDefault();
-                ny = parseInt(box.dataset.y, 10); nm = parseInt(box.dataset.m, 10) + (e.key === 'ArrowRight' ? 1 : -1);
+                ny = parseInt(box.dataset.y, 10); nm = parseInt(box.dataset.m, 10) + (e.key === 'PageDown' ? 1 : -1);
                 if (entry.months.some(function (x) { return x.y === ny && x.m === nm; })) {
                   calRender(box, entry, ny, nm);
                   calSetHash(entry.id, ny, nm);
@@ -135,7 +168,9 @@ const cur = months.find(x => x.y === defY && x.m === defM) || months[0];
 .cal-wrap{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:24px;align-items:start;margin:12px 0 28px}
 .cal-box{background:var(--surface,#fff);border:1px solid var(--border);border-radius:12px;padding:14px}
 .cal-title{font-size:13px;color:var(--muted-foreground,#888);margin-bottom:10px;display:flex;align-items:center}
-.cal-grid,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:320px}
+.cal-grid,.cal-row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:320px}
+.cal-days{display:block;max-width:320px}
+.cal-cell:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .cal-wd{text-align:center;font-size:12px;color:var(--muted-foreground,#999);padding:2px 0}
 .cal-cell{position:relative;text-align:center;font-size:13px;padding:7px 0;border-radius:8px;min-height:30px;display:block;color:var(--text)}
 a.cal-cell{color:var(--accent);font-weight:600}

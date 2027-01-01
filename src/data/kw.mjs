@@ -222,6 +222,18 @@ export function kwGroupSorted(groupId) {
   return [...dated, ...weekly];
 }
 
+/* 平台内专题列表：临近日期优先（今天/倒计时小在前，已过沉底），每周档附后 */
+export function kwPlatformSorted(platformId) {
+  const items = KW_PAGES.filter(p => p.platform === platformId).map(p => ({ p, kw: kwBuild(p) }));
+  const dated = items.filter(x => x.p.iso).sort((a, b) => {
+    const da = a.kw.days < 0 ? 9999 : a.kw.days;
+    const db = b.kw.days < 0 ? 9999 : b.kw.days;
+    if (da !== db) return da - db;
+    return b.p.iso.localeCompare(a.p.iso);
+  });
+  return [...dated, ...items.filter(x => !x.p.iso)];
+}
+
 /* hub 分页每页专题数（首页与分页页共用） */
 export const KW_PER_PAGE = 60;
 

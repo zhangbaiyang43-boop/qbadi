@@ -1,0 +1,48 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { PLATFORMS, kwPlatformSorted, KW_PER_PAGE } from '../../../../data/kw.mjs';
+export function getStaticPaths() {
+  const paths = [];
+  for (const pid of Object.keys(PLATFORMS)) {
+    const totalPages = Math.max(1, Math.ceil(kwPlatformSorted(pid).length / KW_PER_PAGE));
+    for (let n = 1; n <= totalPages; n++) {
+      paths.push({ params: { platform: pid, page: n === 1 ? undefined : String(n) }, props: { platform: pid, pageNo: n } });
+    }
+  }
+  return paths;
+}
+const { platform: pid, pageNo } = Astro.props;
+const plat = PLATFORMS[pid];
+const sorted = kwPlatformSorted(pid);
+const totalPages = Math.max(1, Math.ceil(sorted.length / KW_PER_PAGE));
+const items = sorted.slice((pageNo - 1) * KW_PER_PAGE, pageNo * KW_PER_PAGE);
+const pager = (n) => n === 1 ? `/kw/p/${pid}/` : `/kw/p/${pid}/${n}/`;
+const title = pageNo === 1 ? `${plat.name}网名专题_每日更新_日期×平台 | 取名吧` : `${plat.name}网名专题 第${pageNo}页_往期归档 | 取名吧`;
+const description = `${plat.tip.slice(0, 40)}。${plat.name}日期专题共 ${sorted.length} 个，2027 年每天更新，按临近日期排序，每个名字带含义解析，一键复制。`;
+---
+<Base title={title} description={description}>
+  <p class="breadcrumb"><a href="/">首页</a> / <a href="/kw/">日期专题</a> / <a href={'/kw/g/' + pid + '/'}>{plat.name}</a>{pageNo > 1 ? `（第 ${pageNo} 页）` : ''}</p>
+  <h1>{plat.name}网名专题{pageNo > 1 ? `（第 ${pageNo} 页）` : ''}</h1>
+  <p class="lead">{plat.tip}</p>
+  <div class="names" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+    {items.map(({ p, kw }) => (
+      <a class="name-card" href={'/kw/' + p.slug + '/'}>
+        <div class="nm">{p.date}{p.festival ? ' · ' + p.festival : ''}{p.weekly ? ' · ' + kw.weeklyName : ''}</div>
+        <div class="ct">{p.date}{kw.adjName}的{p.type}{kw.days === 0 ? ' · 今天' : kw.days > 0 && !p.weekly ? ' · ' + kw.days + '天后' : ''}</div>
+      </a>
+    ))}
+  </div>
+  <div class="pill-row" style="margin:20px 0">
+    {pageNo > 1 && <a class="pill" href={pager(pageNo - 1)}>← 上一页</a>}
+    {Array.from({ length: totalPages }, (_, i) => i + 1).map(n => (
+      n === pageNo ? <span class="pill" style="background:var(--accent-soft);color:var(--accent);font-weight:600">{n}</span>
+      : <a class="pill" href={pager(n)}>{n}</a>
+    ))}
+    {pageNo < totalPages && <a class="pill" href={pager(pageNo + 1)}>下一页 →</a>}
+  </div>
+  <h2>换个平台看看</h2>
+  <div class="pill-row">
+    {Object.entries(PLATFORMS).filter(([k]) => k !== pid).slice(0, 9).map(([k, v]) => <a class="pill" href={'/kw/p/' + k + '/'}>{v.name}</a>)}
+    <a class="pill" href="/kw/">← 返回专题总览</a>
+  </div>
+</Base>

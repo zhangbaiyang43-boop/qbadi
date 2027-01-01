@@ -1,0 +1,38 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { KW_GROUPS, kwGroupSorted, PLATFORMS } from '../../../../data/kw.mjs';
+export function getStaticPaths() {
+  return KW_GROUPS.map(g => ({ params: { group: g.id }, props: { group: g } }));
+}
+const { group } = Astro.props;
+const sorted = kwGroupSorted(group.id);
+const title = `${group.name}网名专题_每日更新 | 取名吧`;
+const description = `${group.desc}。${group.name}日期专题共 ${sorted.length} 个，按临近日期排序每天更新，每个名字带含义解析，一键复制。`;
+---
+<Base title={title} description={description}>
+  <p class="breadcrumb"><a href="/">首页</a> / <a href="/kw/">日期专题</a> / {group.name}</p>
+  <h1>{group.icon} {group.name}网名专题</h1>
+  <p class="lead">{group.desc}。共 {sorted.length} 个专题，选一个平台进去看每一天的更新。</p>
+
+  <div class="cat-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+    {group.platforms.map(pid => {
+      const plat = PLATFORMS[pid];
+      const items = kwGroupSorted(pid);
+      const latest = items.slice(0, 2);
+      return (
+        <a class="cat" href={'/kw/p/' + pid + '/'}>
+          <div class="ico">📅</div>
+          <div class="nm">{plat.name}</div>
+          <div class="ct">{items.length} 个专题 · 最新：{latest.map(x => x.p.date).join('、')}</div>
+          <div class="ct" style="color:var(--muted-foreground,#888)">{plat.tip.slice(0, 30)}…</div>
+        </a>
+      );
+    })}
+  </div>
+
+  <h2>其他分类</h2>
+  <div class="pill-row">
+    {KW_GROUPS.filter(g => g.id !== group.id).map(g => <a class="pill" href={'/kw/g/' + g.id + '/'}>{g.icon} {g.name}</a>)}
+    <a class="pill" href="/kw/">← 返回专题总览</a>
+  </div>
+</Base>

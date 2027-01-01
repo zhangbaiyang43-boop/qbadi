@@ -24,6 +24,16 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(arg) || Number.isNaN(Date.parse(arg))) {
   process.exit(1);
 }
 
+/* 汇聚 gen-kw-daily Phase 0 补漏状态：alert=true 表示「当日缺口异常」（补漏>20） */
+let kwGap = null;
+try {
+  const st = JSON.parse(readFileSync(join(root, 'reports', 'kw-daily-status.json'), 'utf-8'));
+  if (st.date === arg) {
+    kwGap = { gapAdded: st.gapAdded, alert: !!st.alert };
+    if (st.alert) console.error(`🚨 当日缺口异常：${st.date} 补漏 ${st.gapAdded} 篇 > 20（${st.msg}）`);
+  }
+} catch { /* 无状态文件时忽略 */ }
+
 const items = dailyPick(arg);
 const dir = join(root, 'daily-data');
 mkdirSync(dir, { recursive: true });
@@ -33,6 +43,7 @@ writeFileSync(file, JSON.stringify({
   date: arg,
   count: items.length,
   url: `https://qbadi.com/daily/${arg}/`,
+  kwGap,
   names: items,
 }, null, 2), 'utf-8');
 

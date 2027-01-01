@@ -73,7 +73,15 @@ for (const b of BUCKETS) {
     gapAdded++;
   }
 }
-console.log(gapAdded ? `✓ 今日缺口补齐 ${gapAdded} 篇（${TODAY_ISO}）` : `✓ 今日各平台均已更新，无需补漏`);
+const gapMsg = gapAdded ? `✓ 今日缺口补齐 ${gapAdded} 篇（${TODAY_ISO}）` : `✓ 今日各平台均已更新，无需补漏`;
+console.log(gapMsg);
+/* 红警：补漏数 > 20 = 当日缺口异常（cron 正常跑应当只有个位数），写入日报状态供 daily.mjs 汇聚 */
+const gapAlert = gapAdded > 20;
+fs.mkdirSync(path.join(root, 'reports'), { recursive: true });
+fs.writeFileSync(path.join(root, 'reports', 'kw-daily-status.json'), JSON.stringify({
+  date: TODAY_ISO, gapAdded, alert: gapAlert, at: new Date().toISOString(), msg: gapMsg,
+}, null, 2));
+if (gapAlert) console.log(`🚨 当日缺口异常：补漏 ${gapAdded} 篇 > 20，已写入 reports/kw-daily-status.json（日报将标记）`);
 
 
 let added = gapAdded;

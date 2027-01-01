@@ -1,0 +1,179 @@
+{
+  "date": "2027-01-02",
+  "count": 24,
+  "url": "https://qbadi.com/daily/2027-01-02/",
+  "kwGap": {
+    "gapAdded": 0,
+    "alert": false
+  },
+  "names": [
+    {
+      "name": "桑",
+      "catId": "single",
+      "catName": "单字极简",
+      "catIcon": "✨",
+      "summary": "「桑」桑麻岁月，质朴之年"
+    },
+    {
+      "name": "广袖",
+      "catId": "ancient",
+      "catName": "古风诗意",
+      "catIcon": "🏮",
+      "summary": "「广」广阔天地，大有可为"
+    },
+    {
+      "name": "无解",
+      "catId": "cool",
+      "catName": "高冷简约",
+      "catIcon": "❄️",
+      "summary": "「无」无中生有，留白最美"
+    },
+    {
+      "name": "布丁",
+      "catId": "cute",
+      "catName": "可爱软萌",
+      "catIcon": "🍓",
+      "summary": "「布」一袭布衣，素朴有味"
+    },
+    {
+      "name": "Amber",
+      "catId": "en",
+      "catName": "英文小众",
+      "catIcon": "🌐",
+      "summary": "英文小众风格，气质干净"
+    },
+    {
+      "name": "星域行者",
+      "catId": "chuuni",
+      "catName": "中二热血",
+      "catIcon": "🔥",
+      "summary": "「星」一颗星，微光不灭"
+    },
+    {
+      "name": "Aster",
+      "catId": "en",
+      "catName": "英文小众",
+      "catIcon": "🌐",
+      "summary": "英文小众风格，气质干净"
+    },
+    {
+      "name": "Lovecore",
+      "catId": "en",
+      "catName": "英文小众",
+      "catIcon": "🌐",
+      "summary": "英文小众风格，气质干净"
+    },
+    {
+      "name": "桑落",
+      "catId": "fresh",
+      "catName": "文艺清新",
+      "catIcon": "🌿",
+      "summary": "「桑」桑麻岁月，质朴之年"
+    },
+    {
+      "name": "澹",
+      "catId": "single",
+      "catName": "单字极简",
+      "catIcon": "✨",
+      "summary": "「澹」澹然一处，波澜不惊"
+    },
+    {
+      "name": "沧海",
+      "catId": "ancient",
+      "catName": "古风诗意",
+      "catIcon": "🏮",
+      "summary": "「沧」沧海一粟，辽阔人生"
+    },
+    {
+      "name": "旧事",
+      "catId": "ancient",
+      "catName": "古风诗意",
+      "catIcon": "🏮",
+      "summary": "「旧」旧了的东西，最亲"
+    },
+    {
+      "name": "麻薯",
+      "catId": "cute",
+      "catName": "可爱软萌",
+      "catIcon": "🍓",
+      "summary": "「麻」麻薯一团，Q弹到犯规"
+    },
+    {
+      "name": "时空漫游者",
+      "catId": "chuuni",
+      "catName": "中二热血",
+      "catIcon": "🔥",
+      "summary": "「时」时时刻刻，光阴有价"
+    },
+    {
+      "name": "隔壁老王",
+      "catId": "funny",
+      "catName": "沙雕搞笑",
+      "catIcon": "🤪",
+      "summary": "「隔」隔一屏幕，思念照样到"
+    },
+    {
+      "name": "岫",
+      "catId": "single",
+      "catName": "单字极简",
+      "catIcon": "✨",
+      "summary": "「岫」云从岫出，山间气"
+    },
+    {
+      "name": "睡到自然醒",
+      "catId": "funny",
+      "catName": "沙雕搞笑",
+      "catIcon": "🤪",
+      "summary": "「睡」睡个好觉，天塌再说"
+    },
+    {
+      "name": "风眠",
+      "catId": "fresh",
+      "catName": "文艺清新",
+      "catIcon": "🌿",
+      "summary": "「风」风一吹，名字就动了"
+    },
+    {
+      "name": "空白",
+      "catId": "cool",
+      "catName": "高冷简约",
+      "catIcon": "❄️",
+      "summary": "「空」空一格，给想象留位"
+    },
+    {
+      "name": "荣耀之巅",
+      "catId": "chuuni",
+      "catName": "中二热血",
+      "catIcon": "🔥",
+      "summary": "「荣」荣光一刻，值得记住"
+    },
+    {
+      "name": "戒糖失败",
+      "catId": "funny",
+      "catName": "沙雕搞笑",
+      "catIcon": "🤪",
+      "summary": "「戒」戒不掉的，才是热爱"
+    },
+    {
+      "name": "冷白",
+      "catId": "cool",
+      "catName": "高冷简约",
+      "catIcon": "❄️",
+      "summary": "「冷」清冷气息，不假 warmth"
+    },
+    {
+      "name": "深巷",
+      "catId": "fresh",
+      "catName": "文艺清新",
+      "catIcon": "🌿",
+      "summary": "「深」深不见底，深藏不露"
+    },
+    {
+      "name": "汪汪",
+      "catId": "cute",
+      "catName": "可爱软萌",
+      "catIcon": "🍓",
+      "summary": "「汪」汪汪两声，狗子迎门"
+    }
+  ]
+}

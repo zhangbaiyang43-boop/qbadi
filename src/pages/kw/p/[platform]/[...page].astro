@@ -15,30 +15,91 @@ const { platform: pid, pageNo } = Astro.props;
 const plat = PLATFORMS[pid];
 const sortedAll = kwPlatformSorted(pid);
 const totalPages = Math.max(1, Math.ceil(sortedAll.length / KW_PER_PAGE));
-const items = sortedAll.slice((pageNo - 1) * KW_PER_PAGE, pageNo * KW_PER_PAGE);
-/* 形容词为主视图：按形容词分区（每区内日期临近优先），日期只做徽章 */
-const ADJ_ORDER = ['best', 'handsome', 'cute'];
-const adjSections = ADJ_ORDER
-  .map(a => ({ adj: ADJS[a], key: a, items: items.filter(x => x.p.adj === a) }))
-  .filter(s => s.items.length > 0);
-const adjCount = (a) => sortedAll.filter(x => x.p.adj === a).length;
 const pager = (n) => n === 1 ? `/kw/p/${pid}/` : `/kw/p/${pid}/${n}/`;
 const title = pageNo === 1 ? `${plat.name}网名专题_每日更新_日期×平台 | 取名吧` : `${plat.name}网名专题 第${pageNo}页_往期归档 | 取名吧`;
-const description = `${plat.tip.slice(0, 40)}。${plat.name}的${ADJ_ORDER.map(a => ADJS[a].name).join('、')}网名专题共 ${sortedAll.length} 个，按临近日期更新，每个名字带含义解析，一键复制。`;
+const description = `${plat.tip.slice(0, 40)}。${plat.name}的最好听、最帅、最萌网名专题共 ${sortedAll.length} 个，日历点日期直达，每个名字带含义解析，一键复制。`;
+
+/* 北京时区"今天"与本月日历骨架（GitHub 贡献图式） */
+const bj = new Date(Date.now() + 8 * 3600 * 1000);
+const todayISO = bj.getFullYear() + '-' + String(bj.getMonth() + 1).padStart(2, '0') + '-' + String(bj.getDate()).padStart(2, '0');
+const Y = bj.getFullYear(), M = bj.getMonth();
+const monthLabel = Y + ' 年 ' + (M + 1) + ' 月';
+const firstWd = (new Date(Y, M, 1).getDay() + 6) % 7; /* 周一=0 */
+const daysInMonth = new Date(Y, M + 1, 0).getDate();
+const calCells = [...Array(firstWd).fill(null), ...Array.from({ length: daysInMonth }, (_, i) => i + 1)];
+
+/* 形容词分区：每区 = 本月日历（绿点=有更新）+ 右侧节日/每周专题 */
+const ADJ_ORDER = ['best', 'handsome', 'cute'];
+const adjSections = ADJ_ORDER.map(a => {
+  const all = sortedAll.filter(x => x.p.adj === a);
+  const byDate = {};
+  for (const x of all) {
+    if (!x.p.iso) continue;
+    (byDate[x.p.iso] = byDate[x.p.iso] || []).push(x);
+  }
+  const today = all.find(x => x.p.iso === todayISO);
+  const upcoming = all.filter(x => x.kw.days > 0 && x.kw.days <= 30).slice(0, 4);
+  const festivals = all.filter(x => x.p.festival && x.kw.days > 0).sort((x, y) => x.kw.days - y.kw.days).slice(0, 4);
+  const weekly = all.filter(x => x.p.weekly);
+  const past = all.filter(x => x.kw.days < 0);
+  return { adj: ADJS[a], key: a, all, byDate, today, upcoming, festivals, weekly, past };
+}).filter(s => s.all.length > 0);
+const adjCount = (a) => sortedAll.filter(x => x.p.adj === a).length;
 ---
 <Base title={title} description={description}>
   <p class="breadcrumb"><a href="/">首页</a> / <a href="/kw/">日期专题</a> / <a href={'/kw/g/' + pid + '/'}>{plat.name}</a>{pageNo > 1 ? `（第 ${pageNo} 页）` : ''}</p>
   <h1>{plat.name}网名专题{pageNo > 1 ? `（第 ${pageNo} 页）` : ''}</h1>
-  <p class="lead">{plat.tip}</p>
+  <p class="lead">{plat.tip} 日历上有绿点的日期就是有更新的专题，点进去直接挑名字。</p>
   {adjSections.map(s => (
     <>
-      <h2>{plat.name}{s.adj.name}的{s.items[0].p.type}<span style="font-size:14px;font-weight:400;color:var(--muted-foreground,#888)">（{adjCount(s.key)} 个日期专题）</span></h2>
-      <div class="pill-row">
-        {s.items.map(({ p, kw }) => (
-          <a class="pill" href={'/kw/' + p.slug + '/'} style={kw.days === 0 ? 'border-color:var(--accent);color:var(--accent)' : ''}>
-            {p.date}{p.festival ? ' ' + p.festival : ''}{kw.days === 0 ? ' · 今天' : kw.days > 0 && !p.weekly ? ' · ' + kw.days + '天后' : ''}
-          </a>
-        ))}
+      <h2>{plat.name}{s.adj.name}的{s.all[0].p.type}<span style="font-size:14px;font-weight:400;color:var(--muted-foreground,#888)">（{adjCount(s.key)} 个日期专题）</span></h2>
+      <div class="cal-wrap">
+        <div class="cal-box">
+          <div class="cal-title">{monthLabel} · 有绿点的日期有更新</div>
+          <div class="cal-grid">
+            <span class="cal-wd">一</span><span class="cal-wd">二</span><span class="cal-wd">三</span><span class="cal-wd">四</span><span class="cal-wd">五</span><span class="cal-wd">六</span><span class="cal-wd">日</span>
+            {calCells.map(d => {
+              if (d === null) return <span class="cal-cell cal-empty"></span>;
+              const iso = Y + '-' + String(M + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+              const hits = s.byDate[iso];
+              const isToday = iso === todayISO;
+              if (hits) {
+                return <a class={'cal-cell cal-has' + (isToday ? ' cal-today' : '')} href={'/kw/' + hits[0].p.slug + '/'} title={iso + '：' + hits.length + ' 个专题'}>{d}<span class="cal-dot"></span></a>;
+              }
+              return <span class={'cal-cell' + (isToday ? ' cal-today' : '')}>{d}</span>;
+            })}
+          </div>
+          {s.today && <a class="pill" href={'/kw/' + s.today.p.slug + '/'} style="border-color:var(--accent);color:var(--accent)">⏳ 今天正好有更新 →</a>}
+        </div>
+        <div class="cal-side">
+          {s.festivals.length > 0 && <>
+            <div class="cal-side-title">节日专题</div>
+            {s.festivals.map(({ p, kw }) => (
+              <a class="cal-fest" href={'/kw/' + p.slug + '/'}>
+                <b>{p.festival}{(kw.days <= 7) ? '（剩 ' + kw.days + ' 天）' : ''}</b>
+                <span>{p.date} {kw.adjName}的{p.type}</span>
+              </a>
+            ))}
+          </>}
+          {s.weekly.length > 0 && <>
+            <div class="cal-side-title">每周固定档</div>
+            {s.weekly.map(({ p, kw }) => (
+              <a class="cal-fest" href={'/kw/' + p.slug + '/'}>
+                <b>{kw.weeklyName}（{kw.days} 天后）</b>
+                <span>{kw.adjName}的{p.type} · 每周准时上新</span>
+              </a>
+            ))}
+          </>}
+          {s.upcoming.length > 0 && <>
+            <div class="cal-side-title">即将到来</div>
+            {s.upcoming.map(({ p, kw }) => (
+              <a class="cal-fest" href={'/kw/' + p.slug + '/'}>
+                <b>{p.date}{p.festival ? ' ' + p.festival : ''}</b>
+                <span>{kw.adjName}的{p.type} · {kw.days} 天后</span>
+              </a>
+            ))}
+          </>}
+        </div>
       </div>
     </>
   ))}
@@ -56,3 +117,22 @@ const description = `${plat.tip.slice(0, 40)}。${plat.name}的${ADJ_ORDER.map(a
     <a class="pill" href="/kw/">← 返回专题总览</a>
   </div>
 </Base>
+<style is:global>
+.cal-wrap{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:24px;align-items:start;margin:12px 0 28px}
+.cal-box{background:var(--surface,#fff);border:1px solid var(--border);border-radius:12px;padding:14px}
+.cal-title{font-size:13px;color:var(--muted-foreground,#888);margin-bottom:10px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:320px}
+.cal-wd{text-align:center;font-size:12px;color:var(--muted-foreground,#999);padding:2px 0}
+.cal-cell{position:relative;text-align:center;font-size:13px;padding:7px 0;border-radius:8px;min-height:30px;display:block;color:var(--text)}
+a.cal-cell{color:var(--accent);font-weight:600}
+a.cal-cell:hover{background:var(--accent-soft)}
+.cal-empty{min-height:30px}
+.cal-today{background:var(--accent-soft)}
+.cal-dot{position:absolute;left:50%;transform:translateX(-50%);bottom:1px;width:6px;height:6px;border-radius:50%;background:#2da44e;display:inline-block}
+.cal-side-title{font-size:13px;color:var(--muted-foreground,#888);margin:10px 0 6px}
+.cal-fest{display:block;padding:8px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;text-decoration:none}
+.cal-fest:hover{border-color:var(--accent)}
+.cal-fest b{display:block;color:var(--text);font-size:14px}
+.cal-fest span{color:var(--muted-foreground,#888);font-size:12px}
+@media (max-width:720px){.cal-wrap{grid-template-columns:1fr}}
+</style>

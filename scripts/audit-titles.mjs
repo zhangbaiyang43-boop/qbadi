@@ -13,8 +13,10 @@ const walk = (rel) => {
   for (const f of fs.readdirSync(d, { withFileTypes: true })) {
     if (f.isDirectory()) walk(path.join(rel, f.name));
     else if (f.name === 'index.html') {
-      const t = fs.readFileSync(path.join(d, f.name), 'utf8').match(/<title>([^<]+)<\/title>/)?.[1];
-      if (t) pages.push({ url: '/' + rel.replace(/\\/g, '/') + '/', title: t, w: width(t) });
+      const html = fs.readFileSync(path.join(d, f.name), 'utf8');
+      const t = html.match(/<title>([^<]+)<\/title>/)?.[1];
+      const dm = html.match(/<meta name="description" content="([^"]*)"/);
+      if (t) pages.push({ url: '/' + rel.replace(/\\\\/g, '/') + '/', title: t, w: width(t), desc: dm ? dm[1] : null });
     }
   }
 };
@@ -29,6 +31,17 @@ console.log(`dist 页面: ${pages.length} | title 展示宽度中位: ${pages.ma
 if (dups.length) {
   console.error(`🚨 kw 详情 title 重复 ${dups.reduce((s, [, l]) => s + l.length - 1, 0)} 例（${dups.length} 组）：搜索同质化，禁止发布`);
   for (const [t, l] of dups.slice(0, 10)) console.error('  🚨 重复: ' + l.length + ' 页 | ' + t.slice(0, 44));
+  process.exit(1);
+}
+
+/* meta description 重复校验（全站，非 kw 区已核 0 重复）：同 desc 多页=搜索同质化，红警 */
+const dSeen = new Map();
+for (const p of pages) if (p.desc) (dSeen.get(p.desc) || dSeen.set(p.desc, []).get(p.desc)).push(p.url);
+const dDups = [...dSeen.entries()].filter(([, l]) => l.length > 1);
+console.log(`meta description 重复: ${dDups.reduce((s, [, l]) => s + l.length - 1, 0)} 例（${dDups.length} 组）`);
+if (dDups.length) {
+  console.error('🚨 meta description 重复：搜索同质化，禁止发布');
+  for (const [t, l] of dDups.slice(0, 10)) console.error('  🚨 重复: ' + l.length + ' 页 | ' + t.slice(0, 50) + ' | 如 ' + l[0] + ' / ' + l[1]);
   process.exit(1);
 }
 

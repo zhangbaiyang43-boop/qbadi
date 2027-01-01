@@ -9,6 +9,10 @@ const BRANDS = [
   '通达', '安然', '跃升', '朗行',
   '锦程', '恒信', '广厦', '瑞丰', '泰和', '康源', '铭泰', '云帆',
   '骏业', '拓新', '万合', '顺捷',
+  /* 省级维度专用字号段（四省各 12，互相错开，且与城市区段不重叠） */
+  '瑞盈', '恒基', '佳诚', '明诚', '联丰', '景明', '万鼎', '泰升',
+  '伟诚', '华兴', '隆盛', '顺泰', '云翔', '广泰', '金源', '利达',
+  '中泰', '正合', '永信', '长裕', '冠恒', '骏腾', '驰远', '丰盈',
 ];
 const INDS = ['科技', '建材', '商贸', '咨询', '文化', '物流', '餐饮', '贸易'];
 
@@ -46,4 +50,17 @@ export const QIYE_REGIONS = Object.fromEntries(REGIONS.map(r => [
   r.cities.flatMap(city => r.brands.map(b => city + b + REG_INDS[[...b].reduce((s, c) => s + c.charCodeAt(0), 0) % 6])),
 ]));
 
-export const QIYE_POOLS = { gongsi: QIYE_GONGSI, getihu: QIYE_GETIHU, ...QIYE_REGIONS };
+/* 省级公司：省名 × 专属字号段 × 行业词（四省字号段互不重叠） */
+const PROVINCES = [
+  { id: 'zhejiang', name: '浙江', brands: BRANDS.slice(48, 54) },
+  { id: 'guangdong', name: '广东', brands: BRANDS.slice(54, 60) },
+  { id: 'hebei', name: '河北', brands: BRANDS.slice(60, 66) },
+  { id: 'sichuan', name: '四川', brands: BRANDS.slice(66, 72) },
+];
+const PROV_INDS = ['科技', '商贸', '咨询', '文化'];
+export const QIYE_PROVINCES = Object.fromEntries(PROVINCES.map(r => [
+  r.id,
+  r.brands.flatMap(b => PROV_INDS.map(ind => r.name + b + ind)),
+]));
+
+export const QIYE_POOLS = { gongsi: QIYE_GONGSI, getihu: QIYE_GETIHU, ...QIYE_REGIONS, ...QIYE_PROVINCES };

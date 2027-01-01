@@ -38,6 +38,10 @@ export const PLATFORMS = {
   'qiye-south': { name: '华南公司', words: QIYE_POOLS.south, tip: '华南公司名字讲究开门见山：深圳、广州、东莞等城市词打头，字号取朝气足的两字组合，行业词落在实处，外贸和制造客户最认这种结构。', n: 20, maxLen: 10 },
   'qiye-north': { name: '华北公司', words: QIYE_POOLS.north, tip: '华北公司起名偏稳重大气：北京、天津、郑州等城市词 + 沉得住气的字号，京畿之地生意讲究个"正"字，名字端方能加分。', n: 20, maxLen: 10 },
   'qiye-west': { name: '西南公司', words: QIYE_POOLS.west, tip: '西南公司名字自带烟火与山水气：成都、重庆、昆明等城市词打底，字号不必过于严肃，带一点热络劲更贴本地市场。', n: 20, maxLen: 10 },
+  'qiye-zhejiang': { name: '浙江公司', words: QIYE_POOLS.zhejiang, tip: '浙江公司起名要带「省字号」的体面：浙江 + 两字字号 + 行业词，面向全省生意和电商客户最合适，注册在哪个市核名都认这个结构。', n: 20, maxLen: 10 },
+  'qiye-guangdong': { name: '广东公司', words: QIYE_POOLS.guangdong, tip: '广东公司名字讲究务实开扬：广东 + 两字字号 + 行业词，外贸、制造、跨境客户一看就懂，字号取口彩好的两字组合更合本地口味精。', n: 20, maxLen: 10 },
+  'qiye-hebei': { name: '河北公司', words: QIYE_POOLS.hebei, tip: '河北公司起名偏稳扎稳打：河北 + 两字字号 + 行业词，环京生意讲究可靠感，字号端方、行业词写实最对路。', n: 20, maxLen: 10 },
+  'qiye-sichuan': { name: '四川公司', words: QIYE_POOLS.sichuan, tip: '四川公司名字可以带点安逸劲：四川 + 两字字号 + 行业词，既要巴适亲切，也要在投标合同上显得正规，两字字号刚好两头兼顾。', n: 20, maxLen: 10 },
   /* —— 英语 —— */
   english: { name: '英文', tip: '英文名讲究好读好记：两三个音节最佳，含义积极但不烂大街（Luna/Sky 这类已经撞车严重），小众词根更有辨识度。', catIds: ['en'], n: 20 },
 };
@@ -145,7 +149,7 @@ export function kwBuild(p) {
     p.slug + '·names'
   ).slice(0, n);
   /* 内容分层：按平台族分池（游戏族/社交族/通用）各 6 段，确定性选取，防模板同构 */
-  const FAMILY = { wangzhe: 'game', yuanshen: 'game', lol: 'game', mhxy: 'game', hepingshiying: 'game', sanjiao: 'game', danzai: 'game', xingqiong: 'game', diwu: 'game', weibo: 'social', qq: 'social', douyin: 'social', xhs: 'social', weixin: 'social', kuaishou: 'social', bilibili: 'social', english: 'common', gongsi: 'qiye', getihu: 'qiye', 'qiye-east': 'qiye', 'qiye-south': 'qiye', 'qiye-north': 'qiye', 'qiye-west': 'qiye' };
+  const FAMILY = { wangzhe: 'game', yuanshen: 'game', lol: 'game', mhxy: 'game', hepingshiying: 'game', sanjiao: 'game', danzai: 'game', xingqiong: 'game', diwu: 'game', weibo: 'social', qq: 'social', douyin: 'social', xhs: 'social', weixin: 'social', kuaishou: 'social', bilibili: 'social', english: 'common', gongsi: 'qiye', getihu: 'qiye', 'qiye-east': 'qiye', 'qiye-south': 'qiye', 'qiye-north': 'qiye', 'qiye-west': 'qiye', 'qiye-zhejiang': 'qiye', 'qiye-guangdong': 'qiye', 'qiye-hebei': 'qiye', 'qiye-sichuan': 'qiye' };
   const POOLS = {
     game: [
       `在${platform.name}里，${p.type}是[[队友对你的第一印象|开局时对手的第一眼|身份卡片上最醒目的一行]]：[[加载界面上就一行字，两到四个字最耐看|太长会被截断显示，两到四字刚刚好|对局显示宽度有限，短名字永远占优]]——[[太长容易被截断，太短容易撞车|过长显示不全，过短又容易和别人重了]]。`,
@@ -234,7 +238,7 @@ export const KW_GROUPS = [
   { id: 'game', name: '游戏平台', icon: '🎮', desc: '王者荣耀、原神、英雄联盟、梦幻西游——游戏 ID 专用，名字要和打法对味', platforms: ['wangzhe', 'yuanshen', 'lol', 'mhxy', 'hepingshiying', 'sanjiao', 'danzai', 'xingqiong', 'diwu'] },
   { id: 'social', name: '社交平台', icon: '💬', desc: '抖音、微信、小红书、微博、QQ——头像昵称一套搭，改起来最勤的地方', platforms: ['douyin', 'weixin', 'xhs', 'weibo', 'qq', 'kuaishou', 'bilibili'] },
   { id: 'english', name: '英文网名', icon: '🌍', desc: '词源含义一次讲清——Luna、Nova、Aurora 这类小众英文名', platforms: ['english'] },
-  { id: 'qiye', name: '企业与商户', icon: '🏢', desc: '公司起名、个体户字号、分区域公司名——工商核名一次过的结构都在这', platforms: ['gongsi', 'getihu', 'qiye-east', 'qiye-south', 'qiye-north', 'qiye-west'] },
+  { id: 'qiye', name: '企业与商户', icon: '🏢', desc: '公司起名、个体户字号、分区域公司名——工商核名一次过的结构都在这', platforms: ['gongsi', 'getihu', 'qiye-east', 'qiye-south', 'qiye-north', 'qiye-west', 'qiye-zhejiang', 'qiye-guangdong', 'qiye-hebei', 'qiye-sichuan'] },
 ];
 export const KW_GROUP_IDS = KW_GROUPS.map(g => g.id);
 

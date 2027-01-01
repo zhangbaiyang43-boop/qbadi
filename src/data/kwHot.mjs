@@ -1,7 +1,7 @@
 /* 热词反查共享实现（三端单点：组页渲染 / check:expand --hotword 校验 / 日报 JSON）。
    语义：遍历 KW_PAGES，对每页复刻 [slug].astro 渲染（seededShuffle(slug·排序) 取前 12），
    记录热词的最新命中 newestHit 与临期命中 urgentHit（days∈[0,2]，最临天数优先、平手取 iso 更新）。 */
-import { KW_PAGES, kwBuild } from './kw.mjs';
+import { KW_PAGES, PLATFORMS, kwBuild } from './kw.mjs';
 import { seededShuffle } from './daily.mjs';
 
 /** 详情页实际展示的词（与 [slug].astro 渲染同源） */
@@ -34,4 +34,43 @@ export function buildHotIndex(hotWords) {
     }
   }
   return { newestHit, urgentHit };
+}
+
+/**
+ * 组页「热门词推荐」：各平台词库先反查全池命中（复刻 shownNames 铁律，只对有详情页的词抽样），
+ * 再 seededShuffle(pid·推荐) 固定抽样 sampleCount 个直链最新详情页——同种子永远同结果。
+ * @param {string[]} platformIds 平台清单
+ * @param {number} sampleCount 每平台抽样词数
+ * @param {number} maxPlatforms 平台数上限（超限 seededShuffle('rec-platforms') 抽样，0=不限）
+ * @returns {{ pid, name, words: {w, href, date}[] }[]}
+ */
+export function buildWordRecs(platformIds, sampleCount = 8, maxPlatforms = 0) {
+  let pids = platformIds.filter(pid => PLATFORMS[pid] && PLATFORMS[pid].words);
+  if (maxPlatforms && pids.length > maxPlatforms) {
+    pids = seededShuffle(pids, 'rec-platforms').slice(0, maxPlatforms);
+  }
+  const pidSet = new Set(pids);
+  const poolMap = new Map(pids.map(pid => [pid, PLATFORMS[pid].words]));
+  const hitsByPid = new Map(pids.map(pid => [pid, {}]));
+  for (const p of KW_PAGES) {
+    if (!pidSet.has(p.platform)) continue;
+    const pool = poolMap.get(p.platform);
+    const shown = seededShuffle(kwBuild(p).names, p.slug + '·排序').slice(0, 12);
+    const hits = hitsByPid.get(p.platform);
+    for (const w of shown) if (pool.includes(w)) {
+      const cur = hits[w];
+      if (!cur || p.iso > cur.iso) hits[w] = { slug: p.slug, date: p.date };
+    }
+  }
+  return pids.map(pid => {
+    const pool = poolMap.get(pid);
+    const hits = hitsByPid.get(pid);
+    const hittable = pool.filter(w => hits[w]);
+    const picked = seededShuffle(hittable, pid + '·推荐').slice(0, sampleCount);
+    return {
+      pid,
+      name: PLATFORMS[pid].name,
+      words: picked.map(w => ({ w, href: '/kw/' + hits[w].slug + '/', date: hits[w].date })),
+    };
+  }).filter(r => r.words.length > 0);
 }

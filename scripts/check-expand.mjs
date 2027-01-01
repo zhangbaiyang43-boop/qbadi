@@ -127,7 +127,7 @@ if (!adOk) process.exitCode = 1;
    再核对 dist 组页里每张热词卡的直链目标页真的包含该词。 */
 if (process.argv.includes('--hotword')) {
   const { KW_PAGES } = await import('../src/data/kw.mjs');
-  const { shownNames, buildHotIndex } = await import('../src/data/kwHot.mjs');
+  const { shownNames, buildHotIndex, buildWordRecs } = await import('../src/data/kwHot.mjs');
   const { default: ETYM } = await import('../src/data/etymologies.mjs');
   const { HOT_WORDS } = await import('../src/data/hotWords.mjs');
   const hotSet = new Set(HOT_WORDS);
@@ -173,4 +173,38 @@ if (process.argv.includes('--hotword')) {
       if (process.argv.includes('--json')) console.log('__JSON__' + JSON.stringify({ hotword: { cards: cards.length, urgent: hotStatus.filter(s => s.urgent).length, badLink: badLink.length, badWord: badWord.length, missingEtym: hotMissEtym.length, ok: process.exitCode !== 1, words: hotStatus } }));
     }
   }
+
+  /* —— 组页热门词推荐校验（xiaoshuo/xiaohai/qiye）：与组页同一 buildWordRecs 复算，
+        死链 / 目标页不含词 / 组页缺该直链，任一即红警 —— */
+  const { KW_GROUPS } = await import('../src/data/kw.mjs');
+  const recBadLink = [];
+  const recBadWord = [];
+  const recMissing = [];
+  let recTotal = 0;
+  for (const g of KW_GROUPS.filter(x => ['xiaoshuo', 'xiaohai', 'qiye'].includes(x.id))) {
+    const gFile = path.join(ROOT, 'dist/kw/g/' + g.id + '/index.html');
+    if (!fs.existsSync(gFile)) { recBadLink.push(g.id + ' 组页不存在'); continue; }
+    const html = fs.readFileSync(gFile, 'utf8');
+    const recs = buildWordRecs(g.platforms, 8, g.id === 'qiye' ? 10 : 0);
+    for (const r of recs) for (const x of r.words) {
+      recTotal++;
+      const target = path.join(ROOT, 'dist', x.href.replace(/^\//, ''), 'index.html');
+      if (!fs.existsSync(target)) { recBadLink.push(x.w + '→' + x.href); continue; }
+      const m = x.href.match(/\/kw\/([^/]+)\/$/);
+      const list = m ? shownNames(m[1]) : null;
+      if (!list || !list.includes(x.w)) recBadWord.push(x.w + '→' + x.href + '（反查链不一致）');
+      else if (!html.includes('href="' + x.href + '"')) recMissing.push(g.id + ':' + x.w);
+    }
+    /* 组页里所有 /kw/kw-* 直链必须 ⊆ 复算集合——多出来的（注入幽灵/换锚失效）即红警 */
+    const computed = new Set(recs.flatMap(r => r.words.map(x => x.href)));
+    for (const m of html.matchAll(/href="(\/kw\/kw-[^/"]+\/)"/g)) {
+      if (!computed.has(m[1])) recBadLink.push(g.id + ' 组页含未授权直链: ' + m[1]);
+    }
+  }
+  if (recTotal === 0) fail('--hotword: 三组热门词推荐 0 条（渲染回归？）');
+  if (recBadLink.length) fail('--hotword 推荐死链: ' + recBadLink.join(', '));
+  if (recBadWord.length) fail('--hotword 推荐词-页不一致: ' + recBadWord.join(', '));
+  if (recMissing.length) fail('--hotword 组页缺推荐链接: ' + recMissing.join(', '));
+  if (process.exitCode !== 1 && recTotal > 0) console.log(`✅ 热门词推荐校验通过：${recTotal} 条直链，死链/词-页不一致/组页缺失均为 0`);
+  if (process.argv.includes('--json')) console.log('__JSON__' + JSON.stringify({ wordRecs: { total: recTotal, badLink: recBadLink.length, badWord: recBadWord.length, missing: recMissing.length, ok: process.exitCode !== 1 } }));
 }

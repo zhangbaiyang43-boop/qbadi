@@ -127,7 +127,8 @@ export const QIYE_CITY_PLATFORMS = Object.fromEntries(
             R[(off + j) % R.length], R[(off + j + 2) % R.length],
           ].map(ind => city + b + ind);
         }),
-        tip: `${city}公司起名讲究本地扎根感：${city} + 两字字号 + 行业词，本地客户搜索一眼认出，字号跟着所属区域段走，重名率天然更低。`,
+        /* tip 接入画像：主打行业在文案层可见，与词频层呼应（0 编造，只陈述配词特色） */
+        tip: `${city}公司起名以${CITY_PROFILE[pin].join('、')}为特色：${city} + 两字字号 + 行业词，本地客户搜索一眼认出，字号跟着所属区域段走，重名率天然更低。`,
         n: 20,
         maxLen: 10,
       },

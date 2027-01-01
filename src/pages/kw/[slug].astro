@@ -11,11 +11,13 @@ export function getStaticPaths() {
 const { p } = Astro.props;
 const kw = kwBuild(p);
 const { date, festival, platformName, adjName, type, names } = kw;
-const title = `${date}${festival || ''}${platformName}${adjName}的${type}${kw.nCount ? names.length + '个' : ''}${kw.days > 0 && kw.days <= 7 ? `【剩${kw.days}天】` : ''} | 取名吧`;
-/* 城市平台详情页：description 接入 CITY_PROFILE 画像（SEO 价值延伸到详情层），其余平台走通用文案 */
+/* 城市平台详情页：title/description 接入 CITY_PROFILE 画像（SEO 延伸到详情层），其余平台走通用文案 */
 const cityPin = p.platform.startsWith('city-') ? p.platform.slice(5) : null;
 const cityProfile = cityPin ? CITY_PROFILE[cityPin] : null;
 const cityName = cityPin ? CITY_PIN_TO_NAME[cityPin] : '';
+const title = cityProfile
+  ? `${date}${festival || ''}${cityName}${cityProfile.join('/')}公司名字${names.length}个带含义（${adjName}·${type}）${kw.days > 0 && kw.days <= 7 ? `【剩${kw.days}天】` : ''} | 取名吧`
+  : `${date}${festival || ''}${platformName}${adjName}的${type}${kw.nCount ? names.length + '个' : ''}${kw.days > 0 && kw.days <= 7 ? `【剩${kw.days}天】` : ''} | 取名吧`;
 const description = cityProfile
   ? `${date}${festival ? '（' + festival + '）' : ''}${cityName}${cityProfile.join('/')}公司名字大全，每日更新${names.length}个带含义解析，${adjName}标准精选一键复制。`
   : `${date}${festival ? '（' + festival + '）' : ''}${platformName}${adjName}的${type}推荐${names.length} 个，每个都带含义解析和一键复制，按${adjName}标准从真实词库精选，换新昵称不用翻半天。`;

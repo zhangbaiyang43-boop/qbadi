@@ -46,86 +46,78 @@ const countPages = (prefix) => {
   walk(dir);
   return n;
 };
-const total = countPages('');
-const groups = {};
-for (const g of ['kw', 'name', 'daily', 'cat', 'topic', 'topics']) groups[g] = countPages(g);
+
+
+/* 快照：单一文件 reports/expand-baseline.json 同时存分组数字 + 全量 slug 清单 */
+const collectSlugs = () => {
+  const groups = {};
+  const walk = (rel) => {
+    const d = path.join(ROOT, 'dist', rel);
+    if (!fs.existsSync(d)) return;
+    for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+      if (f.isDirectory()) walk(path.join(rel, f.name));
+      else if (f.name === 'index.html') {
+        const g = rel.split(/[\\/]/)[0];
+        (groups[g] = groups[g] || []).push('/' + rel.replace(/\\/g, '/') + '/');
+      }
+    }
+  };
+  walk('');
+  for (const g of Object.keys(groups)) groups[g].sort();
+  const total = Object.values(groups).reduce((s, u) => s + u.length, 0);
+  return { total, groups, at: new Date().toISOString() };
+};
+
+const snap = collectSlugs();
+const total = snap.total;
+const groups = Object.fromEntries(Object.entries(snap.groups).map(([g, u]) => [g, u.length]));
 console.log('\n—— 页面数 ——');
 console.log(`dist 总页: ${total}`);
 for (const [g, n] of Object.entries(groups)) console.log(`  /${g}/: ${n}`);
 
-/* --diff：记录 dist 各分组 slug 快照（reports/expand-slugs.json），下次对比输出新增/消失 URL 清单；消失页即红警 */
-const collectSlugs = () => {
-  const snap = {};
-  const walk = (rel, out) => {
-    const d = path.join(ROOT, 'dist', rel);
-    if (!fs.existsSync(d)) return;
-    for (const f of fs.readdirSync(d, { withFileTypes: true })) {
-      if (f.isDirectory()) walk(path.join(rel, f.name), out);
-      else if (f.name === 'index.html') out.push('/' + rel.replace(/\\/g, '/') + '/');
-    }
-  };
-  const all = [];
-  walk('', all);
-  for (const u of all) {
-    const g = u.split('/')[1] || '(root)';
-    (snap[g] = snap[g] || []).push(u);
-  }
-  for (const g of Object.keys(snap)) snap[g].sort();
-  return { total: all.length, groups: snap, at: new Date().toISOString() };
-};
-
-const SNAP = path.join(ROOT, 'reports', 'expand-slugs.json');
-if (process.argv.includes('--diff')) {
+const BL = path.join(ROOT, 'reports', 'expand-baseline.json');
+const wantDiff = process.argv.includes('--diff');
+const wantJson = process.argv.includes('--json');
+if (wantDiff && process.argv.includes('--baseline')) {
   const cur = collectSlugs();
-  if (process.argv.includes('--baseline')) {
-    fs.writeFileSync(SNAP, JSON.stringify(cur, null, 2));
-    console.log(`\n📌 已记录 slug 快照 reports/expand-slugs.json（${cur.total} 页）`);
-  } else if (fs.existsSync(SNAP)) {
-    const prev = JSON.parse(fs.readFileSync(SNAP, 'utf8'));
-    const prevSet = new Set(Object.values(prev.groups).flat());
-    const curSet = new Set(Object.values(cur.groups).flat());
-    const added = [...curSet].filter(u => !prevSet.has(u));
-    const lost = [...prevSet].filter(u => !curSet.has(u));
-    console.log(`\n—— slug 对比（${prev.at.slice(0, 16)}，${prev.total} 页 → ${cur.total} 页）——`);
-    console.log(`新增 ${added.length} 页 / 消失 ${lost.length} 页`);
-    if (added.length) {
-      console.log('【新增】');
-      for (const u of added.slice(0, 50)) console.log('  +' + u);
-      if (added.length > 50) console.log(`  …还有 ${added.length - 50} 条`);
-    }
-    if (lost.length) {
-      console.log('🔴【消失页——红警，检查是否有页面意外丢失】');
-      for (const u of lost.slice(0, 50)) console.log('  -' + u);
-      if (lost.length > 50) console.log(`  …还有 ${lost.length - 50} 条`);
-      process.exitCode = 1;
-    } else {
-      console.log('✅ 无页面丢失');
-    }
-    fs.writeFileSync(SNAP, JSON.stringify(cur, null, 2));
-    console.log('📌 快照已更新为本次');
-  } else {
-    fs.writeFileSync(SNAP, JSON.stringify(cur, null, 2));
-    console.log('\nℹ️ 无旧快照，已记录本次 reports/expand-slugs.json；下次再跑 --diff 即对比');
+  fs.writeFileSync(BL, JSON.stringify(cur, null, 2));
+  console.log(`\n📌 快照已记录 reports/expand-baseline.json（${cur.total} 页，含 URL 清单）`);
+} else if (wantDiff && fs.existsSync(BL)) {
+  const prev = JSON.parse(fs.readFileSync(BL, 'utf8'));
+  const cur = collectSlugs();
+  const prevSet = new Set(Object.values(prev.groups).flat());
+  const curSet = new Set(Object.values(cur.groups).flat());
+  const added = [...curSet].filter(u => !prevSet.has(u)).sort();
+  const lost = [...prevSet].filter(u => !curSet.has(u)).sort();
+  console.log(`\n—— 对比（${prev.at.slice(0, 16)}，${prev.total} 页 → ${cur.total} 页）——`);
+  console.log(`新增 ${added.length} 页 / 消失 ${lost.length} 页`);
+  for (const [g] of Object.entries(cur.groups)) {
+    const d = cur.groups[g].length - (prev.groups[g] ? prev.groups[g].length : 0);
+    if (d !== 0) console.log(`  /${g}/: ${d >= 0 ? '+' : ''}${d}`);
   }
+  if (added.length) {
+    console.log('【新增】');
+    for (const u of added.slice(0, 50)) console.log('  +' + u);
+    if (added.length > 50) console.log(`  …还有 ${added.length - 50} 条`);
+  }
+  if (lost.length) {
+    console.log('🔴【消失页——红警，检查是否有页面意外丢失】');
+    for (const u of lost.slice(0, 50)) console.log('  -' + u);
+    if (lost.length > 50) console.log(`  …还有 ${lost.length - 50} 条`);
+    process.exitCode = 1;
+  } else {
+    console.log('✅ 无页面丢失');
+  }
+  if (wantJson) console.log('\n__JSON__' + JSON.stringify({ total: cur.total, added: added.length, lost: lost.length, addedUrls: added, lostUrls: lost, at: cur.at }));
+  fs.writeFileSync(BL, JSON.stringify(cur, null, 2));
+} else if (wantDiff) {
+  const cur = collectSlugs();
+  fs.writeFileSync(BL, JSON.stringify(cur, null, 2));
+  console.log('\nℹ️ 无旧快照，已记录本次；下次 --diff 即对比');
 }
 
-const BL = path.join(ROOT, 'reports', 'expand-baseline.json');
-if (process.argv.includes('--baseline')) {
-  fs.writeFileSync(BL, JSON.stringify({ total, groups, at: new Date().toISOString() }, null, 2));
-  console.log('\n📌 已记录为基线 reports/expand-baseline.json');
-} else if (fs.existsSync(BL)) {
-  const bl = JSON.parse(fs.readFileSync(BL, 'utf8'));
-  console.log(`\n—— 对比基线（${bl.at.slice(0, 16)}，总 ${bl.total}）——`);
-  const diff = total - bl.total;
-  console.log(`总页: ${bl.total} → ${total}（${diff >= 0 ? '+' : ''}${diff}）`);
-  let any = false;
-  for (const [g, n] of Object.entries(groups)) {
-    const d = n - (bl.groups[g] || 0);
-    if (d !== 0) { any = true; console.log(`  /${g}/: ${bl.groups[g] || 0} → ${n}（${d >= 0 ? '+' : ''}${d}）`); }
-  }
-  if (!any) console.log('  各分组无变化');
-} else {
-  console.log('\nℹ️ 无基线。记录基线：node scripts/check-expand.mjs --baseline');
+if (wantJson && !wantDiff) {
+  console.log('\n__JSON__' + JSON.stringify({ total, groups, ok: process.exitCode !== 1, at: new Date().toISOString() }));
 }
 
 if (!adOk) process.exitCode = 1;

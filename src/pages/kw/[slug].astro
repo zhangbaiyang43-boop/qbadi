@@ -25,7 +25,11 @@ const title = cityProfile
 /* description 同质化消重：同日同平台同 adj（不限 type，覆盖旧式 slug 与 city gongsi/gongsicheng 对）第 2+ 页追本页独有词样例 */
 const descPeers = KW_PAGES.filter(x => x.iso && x.iso === p.iso && x.platform === p.platform && x.adj === p.adj).sort((a, b) => a.slug < b.slug ? -1 : 1);
 const descIdx = descPeers.findIndex(x => x.slug === p.slug);
-const descExtra = descIdx > 0 && names.length >= 2 ? `，含「${names[0]}」「${names[1]}」等本页独有精选` : '';
+/* 长尾词密度：全量详情页 desc 追 2 个真实词样例（seededShuffle 确定性抽词）；重复组合第 2+ 页用「本页独有」措辞强化区分 */
+const dw = seededShuffle(names, p.slug + '·desc样例').slice(0, 2);
+const descExtra = names.length < 2 ? ''
+  : descIdx > 0 ? `，含「${dw[0]}」「${dw[1]}」等本页独有精选`
+  : `，如「${dw[0]}」「${dw[1]}」`;
 const description = cityProfile
   ? `${date}${festival ? '（' + festival + '）' : ''}${cityName}${cityProfile.join('/')}${type === '公司名称' ? '公司名称' : '公司名字'}大全，每日更新${names.length}个带含义解析，${adjName}标准精选一键复制${descExtra}。`
   : `${date}${festival ? '（' + festival + '）' : ''}${platformName}${adjName}的${type}推荐${names.length} 个，每个都带含义解析和一键复制，按${adjName}标准从真实词库精选，换新昵称不用翻半天${descExtra}。`;

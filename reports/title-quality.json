@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-02T13:11:33.971Z",
-  "pages": 6289,
+  "generatedAt": "2027-01-02T13:23:31.796Z",
+  "pages": 6239,
   "gates": {
     "titleOver": {
       "count": 0,
@@ -35,16 +35,6 @@
   },
   "allGreen": true,
   "history": [
-    {
-      "at": "2027-01-02T02:49:17.564Z",
-      "allGreen": true,
-      "counts": {
-        "titleOver": 0,
-        "titleDup": 0,
-        "descDup": 0,
-        "descOver": 0
-      }
-    },
     {
       "at": "2027-01-02T03:07:21.794Z",
       "allGreen": true,
@@ -363,6 +353,17 @@
         "descOver": 0
       },
       "pages": 6289
+    },
+    {
+      "at": "2027-01-02T13:23:31.796Z",
+      "allGreen": true,
+      "counts": {
+        "titleOver": 0,
+        "titleDup": 0,
+        "descDup": 0,
+        "descOver": 0
+      },
+      "pages": 6239
     }
   ]
 }

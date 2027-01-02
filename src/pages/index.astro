@@ -4,6 +4,15 @@ import AdSlot from '../components/AdSlot.astro';
 import { CATS, buildTopics } from '../data/index.mjs';
 import { dailyPick, fmt, beijingNow } from '../data/daily.mjs';
 import { kwHomePicks } from '../data/kw.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+/* 关于区动态计数：kwAuto 专题页数与全站页面总数（构建期读取，随每日 cron 自动增长） */
+const readCount = rel => { try { return JSON.parse(fs.readFileSync(path.resolve(process.cwd(), rel), 'utf8')).length; } catch { return 0; } };
+const kwCount = readCount('src/data/kwAuto.json');
+const enCount = readCount('src/data/en/enAuto.json');
+const curatedCount = CATS.reduce((s, c) => s + c.words.length, 0);
+const kwTotal = kwCount + enCount;
+const siteTotal = curatedCount + kwTotal;
 
 const topics = buildTopics().slice(0, 12);
 const homePicks = kwHomePicks().map(({ p, kw }) => {
@@ -83,7 +92,7 @@ const faqs = [
 
   <h2>关于取名吧</h2>
   <div class="prose">
-    <p>取名吧收录 {CATS.reduce((s,c)=>s+c.words.length,0)}+ 个精选网名，覆盖文艺清新、古风诗意、可爱软萌、高冷简约、沙雕搞笑、中二热血、英文小众、单字极简 8 大风格，每个网名都有逐字意象解析、适用场景和搭配建议。词库每天更新，可以在<a href={`/daily/${today}/`} style="color:var(--accent)">每日精选</a>里看到今天的新推荐；纠结选哪个时，用<a href="/generator/" style="color:var(--accent)">网名生成器</a>现场生成一批，或者先收藏几个候选隔天再定。</p>
+    <p>取名吧收录 {CATS.reduce((s,c)=>s+c.words.length,0)} 个精选网名（覆盖文艺清新、古风诗意、可爱软萌、高冷简约、沙雕搞笑、中二热血、英文小众、单字极简 8 大风格，每个都有逐字意象解析、适用场景和搭配建议），另有 {kwTotal} 个每日自动生成的平台日期专题页（微信、抖音、小红书、英文站等，每天新增约 160 个），全站合计 {siteTotal} 个页面。可以在<a href={`/daily/${today}/`} style="color:var(--accent)">每日精选</a>里看到今天的新推荐；纠结选哪个时，用<a href="/generator/" style="color:var(--accent)">网名生成器</a>现场生成一批，或者先收藏几个候选隔天再定。</p>
     <p>挑网名的三个原则：一看读感，连读三遍不拗口、别人一次就能记住；二看场景，微信昵称别太长（显示不全），游戏 ID 避免生僻字，小红书可以用带情绪的三个字；三看留白，别把真实姓名、生日、手机号嵌进去，隐私比好看重要。选好后点卡片上的"复制"直接粘贴到 App 的昵称设置里就行。</p>
     <p>还有个小提醒：网名不是终身制，大多数平台随时可以改。先收藏 2-3 个候选（右上角 ☆），用一个星期，不顺手就换下一个——比反复纠结半天高效得多。想自己动手组合的，去生成器按风格和字数现场出一批，候选都带解析页。</p>
   </div>

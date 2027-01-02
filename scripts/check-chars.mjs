@@ -8,10 +8,13 @@
    用法：node scripts/check-chars.mjs
 ========================================================= */
 import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+/* QUALITY_ROOT：tmp e2e 测试可注入隔离词库（缺字红警负向验证），缺省为仓库根 */
+const root = process.env.QUALITY_ROOT
+  ? resolve(process.env.QUALITY_ROOT)
+  : join(dirname(fileURLToPath(import.meta.url)), '..');
 
 /* 1. 从词库文件提取所有中文名字（只取 words:[...] 段内的纯中文词） */
 const dataSrc = readFileSync(join(root, 'src/data/index.mjs'), 'utf-8');

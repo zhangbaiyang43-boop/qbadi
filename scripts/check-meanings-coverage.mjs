@@ -1,7 +1,12 @@
 /* 字典/词源覆盖率门禁：中文首字全覆盖 + 英文词源 80/80，缺口即 exit 1（挂 prebuild） */
-import CHAR_MEANINGS from '../src/data/charMeanings.mjs';
-import ETYM from '../src/data/etymologies.mjs';
-import { CATS } from '../src/data/index.mjs';
+/* QUALITY_DATA_DIR：tmp e2e 注入隔离词库（覆盖率不足负向验证），缺省为仓库 src/data */
+import { join, dirname } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const DATA_DIR = process.env.QUALITY_DATA_DIR || join(dirname(new URL(import.meta.url).pathname), '..', 'src', 'data');
+const imp = (f) => import(pathToFileURL(join(DATA_DIR, f)));
+const CHAR_MEANINGS = (await imp('charMeanings.mjs')).default;
+const ETYM = (await imp('etymologies.mjs')).default;
+const { CATS } = await imp('index.mjs');
 
 const enCat = CATS.find(c => c.id === 'en');
 const missEtym = enCat.words.filter(w => !ETYM[w]);

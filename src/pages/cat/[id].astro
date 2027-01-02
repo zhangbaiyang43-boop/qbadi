@@ -18,7 +18,7 @@ const title = isSingleCat
   : `${c.name}网名大全_${c.words.length}个精选每日更新 | 取名吧`;
 const description = isSingleCat
   ? `一个字也能当好网名。${c.words.length} 个单字按水泽、山野、时序等 8 种意象分组，附逐字解析，一键复制。`
-  : `${c.desc}这里收录 ${c.words.length} 个${c.name}网名，每日更新、一键复制。`;
+  : `${c.desc.slice(0, 30)}这里收录 ${c.words.length} 个${c.name}网名，每日更新、一键复制。`;
 const jsonld = [{
   '@context':'https://schema.org','@type':'CollectionPage', name:title, description,
   breadcrumb:{'@type':'BreadcrumbList',itemListElement:[

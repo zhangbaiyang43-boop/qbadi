@@ -16,7 +16,7 @@ const walk = (rel) => {
       const html = fs.readFileSync(path.join(d, f.name), 'utf8');
       const t = html.match(/<title>([^<]+)<\/title>/)?.[1];
       const dm = html.match(/<meta name="description" content="([^"]*)"/);
-      if (t) pages.push({ url: '/' + rel.replace(/\\\\/g, '/') + '/', title: t, w: width(t), desc: dm ? dm[1] : null });
+      if (t) pages.push({ url: '/' + rel.replace(/\\/g, '/') + '/', title: t, w: width(t), desc: dm ? dm[1] : null, descWidth: dm ? width(dm[1]) : 0 });
     }
   }
 };
@@ -42,6 +42,17 @@ console.log(`meta description 重复: ${dDups.reduce((s, [, l]) => s + l.length 
 if (dDups.length) {
   console.error('🚨 meta description 重复：搜索同质化，禁止发布');
   for (const [t, l] of dDups.slice(0, 10)) console.error('  🚨 重复: ' + l.length + ' 页 | ' + t.slice(0, 50) + ' | 如 ' + l[0] + ' / ' + l[1]);
+  process.exit(1);
+}
+
+/* meta description 长度门禁：>75 全角会被搜索引擎截断，红警 exit 1；顺带输出宽度分布 */
+const DESC_MAX = 75;
+const dOver = pages.filter(p => p.desc && p.descWidth > DESC_MAX);
+const dws = pages.filter(p => p.desc && p.descWidth > 0).map(p => p.descWidth).sort((a, b) => a - b);
+console.log(`meta description 宽度: 最大 ${dws[dws.length - 1].toFixed(1)} | 中位 ${dws[Math.floor(dws.length / 2)].toFixed(1)} | 超 ${DESC_MAX} 全角: ${dOver.length}`);
+if (dOver.length) {
+  console.error(`🚨 meta description 超 ${DESC_MAX} 全角 ${dOver.length} 页：SERP 截断，禁止发布`);
+  for (const p of dOver.slice(0, 10)) console.error('  🚨 ' + p.descWidth.toFixed(1) + ' | ' + p.url + ' | ' + p.desc.slice(0, 40));
   process.exit(1);
 }
 

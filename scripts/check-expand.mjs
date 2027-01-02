@@ -5,17 +5,18 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { validateQuality } from './quality-schema.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const fail = (msg) => { console.error('✗ ' + msg); process.exitCode = 1; };
 const ok = (msg) => console.log('✅ ' + msg);
 
-/* 0) safeCut 单测（含负向 monkey-patch 回退硬截），失败输出全文并 exit 1 */
+/* 0) safeCut 单测（含负向 monkey-patch 回退硬截）+ 质量清单结构校验单测，失败输出全文并 exit 1 */
 try {
-  const out = execSync('node scripts/test-safeCut.mjs', { cwd: ROOT, stdio: 'pipe' }).toString().trim();
-  ok('safeCut 单测：' + out.split('\n').pop());
+  const out = execSync('node scripts/test-safeCut.mjs && node scripts/test-quality-schema.mjs', { cwd: ROOT, stdio: 'pipe' }).toString().trim();
+  ok('safeCut/质量清单单测：' + out.split('\n').pop());
 } catch (e) {
-  fail('safeCut 单测失败\n' + (e.stdout?.toString() || '') + (e.stderr?.toString() || ''));
+  fail('单测失败\n' + (e.stdout?.toString() || '') + (e.stderr?.toString() || ''));
 }
 
 /* 1) 字符门禁（缺字即失败，直接复用 check-chars 的退出码） */
@@ -46,8 +47,18 @@ try {
 try {
   const out = execSync('node scripts/audit-titles.mjs', { cwd: ROOT, stdio: 'pipe' }).toString().trim().split('\n')[0];
   ok('title 长度门禁：' + out);
+  /* 质量清单消费：reports/title-quality.json 结构完整性校验（共享 quality-schema 单点）+ 日报侧展示 */
+  const q = JSON.parse(fs.readFileSync(path.join(ROOT, 'reports', 'title-quality.json'), 'utf-8'));
+  const qErr = validateQuality(q);
+  if (qErr) {
+    fail(`title-quality.json 结构不完整（${qErr}）`);
+  } else {
+    const g = q.gates;
+    ok(`质量清单：title超长${g.titleOver.count} title重复${g.titleDup.count} desc重复${g.descDup.count} desc超宽${g.descOver.count} | 宽度 title ${q.dist.titleWidth.median}/${q.dist.titleWidth.max} desc ${q.dist.descWidth.median}/${q.dist.descWidth.max} | allGreen=${q.allGreen}`);
+    if (!q.allGreen) fail('质量清单 allGreen=false（存在红警项）');
+  }
 } catch (e) {
-  fail('title 超长（>30 全角）\\n' + e.stdout?.toString());
+  fail('title 门禁失败\n' + e.stdout?.toString() + (String(e).includes('title-quality') ? String(e) : ''));
 }
 
 /* 6) ld+json 结构化数据门禁：en 词页须含可解析 DefinedTerm 且 description 与词源库一致；中文页不得含 DefinedTerm */

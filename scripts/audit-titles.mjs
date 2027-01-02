@@ -27,29 +27,48 @@ const over = pages.filter(p => p.w > 30);
 const seen = new Map();
 for (const p of pages) if (p.url.includes('/kw/kw-')) (seen.get(p.title) || seen.set(p.title, []).get(p.title)).push(p.url);
 const dups = [...seen.entries()].filter(([, l]) => l.length > 1);
-console.log(`dist 页面: ${pages.length} | title 展示宽度中位: ${pages.map(p => p.w).sort((a, b) => a - b)[Math.floor(pages.length / 2)].toFixed(1)} | 超 30 全角: ${over.length} | kw 详情 title 重复: ${dups.reduce((s, [, l]) => s + l.length - 1, 0)}`);
-if (dups.length) {
-  console.error(`🚨 kw 详情 title 重复 ${dups.reduce((s, [, l]) => s + l.length - 1, 0)} 例（${dups.length} 组）：搜索同质化，禁止发布`);
-  for (const [t, l] of dups.slice(0, 10)) console.error('  🚨 重复: ' + l.length + ' 页 | ' + t.slice(0, 44));
-  process.exit(1);
-}
-
 /* meta description 重复校验（全站，非 kw 区已核 0 重复）：同 desc 多页=搜索同质化，红警 */
 const dSeen = new Map();
 for (const p of pages) if (p.desc) (dSeen.get(p.desc) || dSeen.set(p.desc, []).get(p.desc)).push(p.url);
 const dDups = [...dSeen.entries()].filter(([, l]) => l.length > 1);
-console.log(`meta description 重复: ${dDups.reduce((s, [, l]) => s + l.length - 1, 0)} 例（${dDups.length} 组）`);
+/* meta description 长度门禁：>75 全角会被搜索引擎截断 */
+const DESC_MAX = 75;
+const dOver = pages.filter(p => p.desc && p.descWidth > DESC_MAX);
+const tws = pages.map(p => p.w).sort((a, b) => a - b);
+const dws = pages.filter(p => p.desc && p.descWidth > 0).map(p => p.descWidth).sort((a, b) => a - b);
+const dist = (arr) => ({ max: arr.length ? +arr[arr.length - 1].toFixed(1) : 0, median: arr.length ? +arr[Math.floor(arr.length / 2)].toFixed(1) : 0 });
+
+/* 质量清单固化：reports/title-quality.json（四项门禁状态+宽度分布+时间戳），供 check-expand/日报消费 */
+const quality = {
+  generatedAt: new Date().toISOString(),
+  pages: pages.length,
+  gates: {
+    titleOver: { count: over.length, max: 30, ok: over.length === 0 },
+    titleDup: { count: dups.reduce((s, [, l]) => s + l.length - 1, 0), groups: dups.length, ok: dups.length === 0 },
+    descDup: { count: dDups.reduce((s, [, l]) => s + l.length - 1, 0), groups: dDups.length, ok: dDups.length === 0 },
+    descOver: { count: dOver.length, max: DESC_MAX, ok: dOver.length === 0 },
+  },
+  dist: { titleWidth: dist(tws), descWidth: dist(dws) },
+  allGreen: over.length === 0 && dups.length === 0 && dDups.length === 0 && dOver.length === 0,
+};
+const QPATH = path.join(ROOT, 'reports', 'title-quality.json');
+fs.mkdirSync(path.join(ROOT, 'reports'), { recursive: true });
+fs.writeFileSync(QPATH, JSON.stringify(quality, null, 2));
+console.log(`📌 质量清单已写入 reports/title-quality.json（allGreen=${quality.allGreen}）`);
+
+console.log(`dist 页面: ${pages.length} | title 展示宽度中位: ${dist(tws).median} | 超 30 全角: ${over.length} | kw 详情 title 重复: ${quality.gates.titleDup.count}`);
+if (dups.length) {
+  console.error(`🚨 kw 详情 title 重复 ${quality.gates.titleDup.count} 例（${dups.length} 组）：搜索同质化，禁止发布`);
+  for (const [t, l] of dups.slice(0, 10)) console.error('  🚨 重复: ' + l.length + ' 页 | ' + t.slice(0, 44));
+  process.exit(1);
+}
+console.log(`meta description 重复: ${quality.gates.descDup.count} 例（${dDups.length} 组）`);
 if (dDups.length) {
   console.error('🚨 meta description 重复：搜索同质化，禁止发布');
   for (const [t, l] of dDups.slice(0, 10)) console.error('  🚨 重复: ' + l.length + ' 页 | ' + t.slice(0, 50) + ' | 如 ' + l[0] + ' / ' + l[1]);
   process.exit(1);
 }
-
-/* meta description 长度门禁：>75 全角会被搜索引擎截断，红警 exit 1；顺带输出宽度分布 */
-const DESC_MAX = 75;
-const dOver = pages.filter(p => p.desc && p.descWidth > DESC_MAX);
-const dws = pages.filter(p => p.desc && p.descWidth > 0).map(p => p.descWidth).sort((a, b) => a - b);
-console.log(`meta description 宽度: 最大 ${dws[dws.length - 1].toFixed(1)} | 中位 ${dws[Math.floor(dws.length / 2)].toFixed(1)} | 超 ${DESC_MAX} 全角: ${dOver.length}`);
+console.log(`meta description 宽度: 最大 ${dist(dws).max} | 中位 ${dist(dws).median} | 超 ${DESC_MAX} 全角: ${dOver.length}`);
 if (dOver.length) {
   console.error(`🚨 meta description 超 ${DESC_MAX} 全角 ${dOver.length} 页：SERP 截断，禁止发布`);
   for (const p of dOver.slice(0, 10)) console.error('  🚨 ' + p.descWidth.toFixed(1) + ' | ' + p.url + ' | ' + p.desc.slice(0, 40));

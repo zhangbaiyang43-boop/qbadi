@@ -16,6 +16,14 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "";
   {description && <meta name="description" content={description} />}
   {keywords && <meta name="keywords" content={keywords} />}
   <link rel="canonical" href={canonical ?? url} />
+  {/* zh↔en hreflang 仅在首页对互指（/ 与 /en/），其余页 canonical 已足够，避免错配 */}
+  {(Astro.url.pathname === '/' || Astro.url.pathname.replace(/\/$/, '') === '/en') && (
+    <>
+      <link rel="alternate" hreflang="zh-CN" href={Astro.url.pathname === '/' ? url : site.replace(/\/$/, '') + '/'} />
+      <link rel="alternate" hreflang="en" href={Astro.url.pathname === '/' ? site.replace(/\/$/, '') + '/en/' : url} />
+      <link rel="alternate" hreflang="x-default" href={url} />
+    </>
+  )}
   {noindex && <meta name="robots" content="noindex,follow" />}
   <meta name="theme-color" content="#faf9f5">
   <!-- Open Graph -->
@@ -126,6 +134,7 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "";
       <a href="/cats/">分类</a>
       <a href="/topics/">专题</a>
       <a href="/favorites/">收藏</a>
+      <a href="/en/" hreflang="en">English</a>
     </nav>
   </div>
 </header>
@@ -135,7 +144,7 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "";
 <footer>
   <div class="wrap">
     <div class="links">
-      <a href="/">首页</a><a href="/cats/">全部分类</a><a href="/topics/">全部专题</a><a href="/kw/">日期专题</a><a href="/daily/">每日精选</a><a href="/search/">搜索网名</a><a href="/generator/">网名生成器</a><a href="/favorites/">我的收藏</a><a href="/rss.xml">RSS 订阅</a><a href="/sitemap-index.xml">网站地图</a>
+      <a href="/">首页</a><a href="/cats/">全部分类</a><a href="/topics/">全部专题</a><a href="/kw/">日期专题</a><a href="/daily/">每日精选</a><a href="/search/">搜索网名</a><a href="/generator/">网名生成器</a><a href="/favorites/">我的收藏</a><a href="/rss.xml">RSS 订阅</a><a href="/sitemap-index.xml">网站地图</a><a href="/en/" hreflang="en">English names</a>
     </div>
     © 2026 取名吧 · 让每个人都能找到心仪的网名
   </div>

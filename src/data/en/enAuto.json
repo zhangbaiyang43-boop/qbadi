@@ -334,5 +334,47 @@
   "key": "unisex",
   "adj": "cute",
   "iso": "2027-01-09"
+ },
+ {
+  "slug": "en-instagram-20270110-best-ideas",
+  "key": "instagram",
+  "adj": "best",
+  "iso": "2027-01-10"
+ },
+ {
+  "slug": "en-tiktok-20270110-cute-ideas",
+  "key": "tiktok",
+  "adj": "cute",
+  "iso": "2027-01-10"
+ },
+ {
+  "slug": "en-discord-20270110-best-ideas",
+  "key": "discord",
+  "adj": "best",
+  "iso": "2027-01-10"
+ },
+ {
+  "slug": "en-nature-20270110-best-ideas",
+  "key": "nature",
+  "adj": "best",
+  "iso": "2027-01-10"
+ },
+ {
+  "slug": "en-royal-20270110-best-ideas",
+  "key": "royal",
+  "adj": "best",
+  "iso": "2027-01-10"
+ },
+ {
+  "slug": "en-one-syllable-20270110-best-ideas",
+  "key": "one-syllable",
+  "adj": "best",
+  "iso": "2027-01-10"
+ },
+ {
+  "slug": "en-unisex-20270110-best-ideas",
+  "key": "unisex",
+  "adj": "best",
+  "iso": "2027-01-10"
  }
 ]

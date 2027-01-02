@@ -10,12 +10,31 @@ export function getStaticPaths() {
 const { iso } = Astro.props;
 const d = kwDateData(iso);
 const fest = d.festivals.join('、');
-const title = `${d.dateCn}${fest ? d.festivals[0] : ''}网名专题汇总 | 取名吧`;
+const ldName = `${d.dateCn}网名专题汇总${fest ? `（${fest}）` : ''}`;
 const description = safeCut(`${d.dateCn}${fest ? `（${fest}）` : ''}全网名专题一日汇总：${d.total} 个平台专题一次看全，每条带含义解析与一键复制，改名挑日子不迷路。`, 75);
+const title = ldName + ' | 取名吧';
+/* GEO：CollectionPage 结构化数据——name/description 与页面 h1/meta 同一变量同源注入，hasPart=当日专题 ItemList */
+const jsonld = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: ldName,
+  description,
+  datePublished: iso,
+  url: 'https://qbadi.com/kw/d/' + iso + '/',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: d.items.map(it => ({
+      '@type': 'ListItem',
+      position: d.items.indexOf(it) + 1,
+      name: `${it.platName}${it.adjName}的${it.type}`,
+      url: 'https://qbadi.com/kw/' + it.slug + '/',
+    })),
+  },
+}];
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} jsonld={jsonld}>
   <p class="breadcrumb"><a href="/">首页</a> / <a href="/kw/">日期专题</a> / {d.dateCn}</p>
-  <h1>{d.dateCn}网名专题汇总{fest ? `（${fest}）` : ''}</h1>
+  <h1>{ldName}</h1>
   <p class="lead">{fest ? `${fest}将至，` : ''}这一天全站共 {d.total} 个平台专题：按平台一次看全，点任意专题直达名字列表，含义解析与复制按钮都在详情页内。</p>
 
   <div class="cat-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">

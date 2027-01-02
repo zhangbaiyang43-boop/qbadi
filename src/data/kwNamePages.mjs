@@ -1,7 +1,8 @@
 /* kw 词级长尾页（/name/{词}/）数据单点：
    反查索引复刻 shownNames 铁律（seededShuffle(slug·排序).slice(0,12)），
    逐页记录词的命中列表；薄内容红线：反查 < minLinks 条的词不生成页。 */
-import { KW_PAGES, kwBuild, PLATFORMS } from './kw.mjs';
+import { KW_PAGES, kwBuild, PLATFORMS, KW_GROUPS } from './kw.mjs';
+import { datePageIsos, dateHref } from './kwDatePages.mjs';
 import { seededShuffle } from './daily.mjs';
 import { allNames, isSingle } from './index.mjs';
 import CHAR_MEANINGS from './charMeanings.mjs';
@@ -95,7 +96,9 @@ export function kwNameExtras(word, pid) {
       for (let d = 1; d <= dim; d++) {
         const iso = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
         const hits = byIso[iso];
-        cells.push(hits ? { d, n: hits.length, href: '/kw/' + hits[0].slug + '/', tip: iso + '：含「' + word + '」' + hits.length + ' 期' } : { d, n: 0 });
+        /* 绿点直达：日期聚合页（≥3）优先，否则第一个命中 slug */
+        const dHref = datePageIsos().includes(iso) ? dateHref(iso) : '';
+        cells.push(hits ? { d, n: hits.length, href: dHref || '/kw/' + hits[0].slug + '/', tip: iso + '：含「' + word + '」' + hits.length + ' 期' } : { d, n: 0 });
       }
       months.push({ y, m, label: y + ' 年 ' + m + ' 月', cells });
     }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T02:50:10.395Z",
+  "generatedAt": "2027-01-02T03:09:19.604Z",
   "pages": 5850,
   "gates": {
     "titleOver": {
@@ -33,5 +33,105 @@
       "median": 53
     }
   },
-  "allGreen": true
+  "allGreen": true,
+  "history": [
+    {
+      "at": "2027-01-02T02:49:17.564Z",
+      "allGreen": true,
+      "counts": {
+        "titleOver": 0,
+        "titleDup": 0,
+        "descDup": 0,
+        "descOver": 0
+      }
+    },
+    {
+      "at": "2027-01-02T03:07:21.794Z",
+      "allGreen": true,
+      "counts": {
+        "titleOver": 0,
+        "titleDup": 0,
+        "descDup": 0,
+        "descOver": 0
+      },
+      "pages": 5850
+    },
+    {
+      "at": "2027-01-02T03:07:22.537Z",
+      "allGreen": true,
+      "counts": {
+        "titleOver": 0,
+        "titleDup": 0,
+        "descDup": 0,
+        "descOver": 0
+      },
+      "pages": 5850
+    },
+    {
+      "at": "2027-01-02T03:07:24.464Z",
+      "allGreen": true,
+      "counts": {
+        "titleOver": 0,
+        "titleDup": 0,
+        "descDup": 0,
+        "descOver": 0
+      },
+      "pages": 5850
+    },
+    {
+      "at": "2027-01-02T03:08:22.492Z",
+      "allGreen": true,
+      "counts": {
+        "titleOver": 0,
+        "titleDup": 0,
+        "descDup": 0,
+        "descOver": 0
+      },
+      "pages": 5850
+    },
+    {
+      "at": "2027-01-02T03:08:23.224Z",
+      "allGreen": true,
+      "counts": {
+        "titleOver": 0,
+        "titleDup": 0,
+        "descDup": 0,
+        "descOver": 0
+      },
+      "pages": 5850
+    },
+    {
+      "at": "2027-01-02T03:08:25.133Z",
+      "allGreen": true,
+      "counts": {
+        "titleOver": 0,
+        "titleDup": 0,
+        "descDup": 0,
+        "descOver": 0
+      },
+      "pages": 5850
+    },
+    {
+      "at": "2027-01-02T03:08:56.996Z",
+      "allGreen": true,
+      "counts": {
+        "titleOver": 0,
+        "titleDup": 0,
+        "descDup": 0,
+        "descOver": 0
+      },
+      "pages": 5850
+    },
+    {
+      "at": "2027-01-02T03:09:19.604Z",
+      "allGreen": true,
+      "counts": {
+        "titleOver": 0,
+        "titleDup": 0,
+        "descDup": 0,
+        "descOver": 0
+      },
+      "pages": 5850
+    }
+  ]
 }

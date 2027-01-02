@@ -2,6 +2,7 @@
    超 30 全角字符的页面按模板分组输出，供缩短模板用。exit 1 = 存在超长。 */
 import fs from 'node:fs';
 import path from 'node:path';
+import { pushHistory } from './quality-schema.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const width = (s) => [...s].reduce((n, c) => n + (c.charCodeAt(0) > 0xff ? 1 : 0.5), 0);
@@ -38,23 +39,31 @@ const tws = pages.map(p => p.w).sort((a, b) => a - b);
 const dws = pages.filter(p => p.desc && p.descWidth > 0).map(p => p.descWidth).sort((a, b) => a - b);
 const dist = (arr) => ({ max: arr.length ? +arr[arr.length - 1].toFixed(1) : 0, median: arr.length ? +arr[Math.floor(arr.length / 2)].toFixed(1) : 0 });
 
-/* 质量清单固化：reports/title-quality.json（四项门禁状态+宽度分布+时间戳），供 check-expand/日报消费 */
+/* 质量清单固化：reports/title-quality.json（四项门禁状态+宽度分布+历史轨迹+时间戳），供 check-expand/日报消费 */
+const counts = { titleOver: over.length, titleDup: dups.reduce((s, [, l]) => s + l.length - 1, 0), descDup: dDups.reduce((s, [, l]) => s + l.length - 1, 0), descOver: dOver.length };
+const QPATH = path.join(ROOT, 'reports', 'title-quality.json');
+/* 历史轨迹：读旧文件（无 history 则从旧快照合成一条），push 当前快照，保留最近 30 条 */
+let oldHist = [];
+try {
+  const old = JSON.parse(fs.readFileSync(QPATH, 'utf-8'));
+  oldHist = old.history?.length ? old.history : (old.generatedAt ? [{ at: old.generatedAt, allGreen: !!old.allGreen, counts: old.gates ? { titleOver: old.gates.titleOver.count, titleDup: old.gates.titleDup.count, descDup: old.gates.descDup.count, descOver: old.gates.descOver.count } : { titleOver: 0, titleDup: 0, descDup: 0, descOver: 0 } }] : []);
+} catch { /* 首次运行无旧文件 */ }
 const quality = {
   generatedAt: new Date().toISOString(),
   pages: pages.length,
   gates: {
     titleOver: { count: over.length, max: 30, ok: over.length === 0 },
-    titleDup: { count: dups.reduce((s, [, l]) => s + l.length - 1, 0), groups: dups.length, ok: dups.length === 0 },
-    descDup: { count: dDups.reduce((s, [, l]) => s + l.length - 1, 0), groups: dDups.length, ok: dDups.length === 0 },
+    titleDup: { count: counts.titleDup, groups: dups.length, ok: dups.length === 0 },
+    descDup: { count: counts.descDup, groups: dDups.length, ok: dDups.length === 0 },
     descOver: { count: dOver.length, max: DESC_MAX, ok: dOver.length === 0 },
   },
   dist: { titleWidth: dist(tws), descWidth: dist(dws) },
   allGreen: over.length === 0 && dups.length === 0 && dDups.length === 0 && dOver.length === 0,
 };
-const QPATH = path.join(ROOT, 'reports', 'title-quality.json');
+quality.history = pushHistory(oldHist, { at: quality.generatedAt, allGreen: quality.allGreen, counts, pages: pages.length });
 fs.mkdirSync(path.join(ROOT, 'reports'), { recursive: true });
 fs.writeFileSync(QPATH, JSON.stringify(quality, null, 2));
-console.log(`📌 质量清单已写入 reports/title-quality.json（allGreen=${quality.allGreen}）`);
+console.log(`📌 质量清单已写入 reports/title-quality.json（allGreen=${quality.allGreen}，history ${quality.history.length} 条）`);
 
 console.log(`dist 页面: ${pages.length} | title 展示宽度中位: ${dist(tws).median} | 超 30 全角: ${over.length} | kw 详情 title 重复: ${quality.gates.titleDup.count}`);
 if (dups.length) {

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pushHistory } from './quality-schema.mjs';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(process.env.QUALITY_ROOT || path.join(import.meta.dirname, '..'));
 const width = (s) => [...s].reduce((n, c) => n + (c.charCodeAt(0) > 0xff ? 1 : 0.5), 0);
 
 const pages = [];
@@ -42,11 +42,15 @@ const dist = (arr) => ({ max: arr.length ? +arr[arr.length - 1].toFixed(1) : 0, 
 /* 质量清单固化：reports/title-quality.json（四项门禁状态+宽度分布+历史轨迹+时间戳），供 check-expand/日报消费 */
 const counts = { titleOver: over.length, titleDup: dups.reduce((s, [, l]) => s + l.length - 1, 0), descDup: dDups.reduce((s, [, l]) => s + l.length - 1, 0), descOver: dOver.length };
 const QPATH = path.join(ROOT, 'reports', 'title-quality.json');
-/* 历史轨迹：读旧文件（无 history 则从旧快照合成一条），push 当前快照，保留最近 30 条 */
+/* 历史轨迹：读旧文件（无 history 则从旧快照合成一条），push 当前快照，保留最近 30 条；
+   --no-history 测试参数：不读旧文件不追加，history 仅含当前快照（fixture 隔离，防测试污染生产轨迹） */
+const NO_HISTORY = process.argv.includes('--no-history');
 let oldHist = [];
 try {
-  const old = JSON.parse(fs.readFileSync(QPATH, 'utf-8'));
-  oldHist = old.history?.length ? old.history : (old.generatedAt ? [{ at: old.generatedAt, allGreen: !!old.allGreen, counts: old.gates ? { titleOver: old.gates.titleOver.count, titleDup: old.gates.titleDup.count, descDup: old.gates.descDup.count, descOver: old.gates.descOver.count } : { titleOver: 0, titleDup: 0, descDup: 0, descOver: 0 } }] : []);
+  if (!NO_HISTORY) {
+    const old = JSON.parse(fs.readFileSync(QPATH, 'utf-8'));
+    oldHist = old.history?.length ? old.history : (old.generatedAt ? [{ at: old.generatedAt, allGreen: !!old.allGreen, counts: old.gates ? { titleOver: old.gates.titleOver.count, titleDup: old.gates.titleDup.count, descDup: old.gates.descDup.count, descOver: old.gates.descOver.count } : { titleOver: 0, titleDup: 0, descDup: 0, descOver: 0 } }] : []);
+  }
 } catch { /* 首次运行无旧文件 */ }
 const quality = {
   generatedAt: new Date().toISOString(),

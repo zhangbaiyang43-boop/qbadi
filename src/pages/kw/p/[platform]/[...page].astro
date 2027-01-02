@@ -1,5 +1,6 @@
 ---
 import Base from '../../../../layouts/Base.astro';
+import { safeCut } from '../../../../data/safeCut.mjs';
 import Calendar from '../../../../components/Calendar.astro';
 import { PLATFORMS, ADJS, kwPlatformSorted, KW_PER_PAGE, KW_GROUPS } from '../../../../data/kw.mjs';
 export function getStaticPaths() {
@@ -18,7 +19,7 @@ const sortedAll = kwPlatformSorted(pid);
 const totalPages = Math.max(1, Math.ceil(sortedAll.length / KW_PER_PAGE));
 const pager = (n) => n === 1 ? `/kw/p/${pid}/` : `/kw/p/${pid}/${n}/`;
 const title = pageNo === 1 ? `${plat.name}网名专题_每日更新_日期×平台 | 取名吧` : `${plat.name}网名专题 第${pageNo}页_往期归档 | 取名吧`;
-const description = `${plat.tip.slice(0, 28)}。${plat.name}网名专题共 ${sortedAll.length} 个，点日期直达，带含义解析一键复制${pageNo > 1 ? `（第${pageNo}页·往期归档）` : ''}。`;
+const description = `${safeCut(plat.tip, 28)}。${plat.name}网名专题共 ${sortedAll.length} 个，点日期直达，带含义解析一键复制${pageNo > 1 ? `（第${pageNo}页·往期归档）` : ''}。`;
 
 /* 北京时区"今天"与本月日历骨架（GitHub 贡献图式） */
 const bj = new Date(Date.now() + 8 * 3600 * 1000);

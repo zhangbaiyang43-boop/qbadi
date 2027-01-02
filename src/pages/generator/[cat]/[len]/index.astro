@@ -1,5 +1,6 @@
 ---
 import Base from '../../../../layouts/Base.astro';
+import { safeCut } from '../../../../data/safeCut.mjs';
 import AdSlot from '../../../../components/AdSlot.astro';
 import { CATS, isSingle } from '../../../../data/index.mjs';
 import { LEN_LABELS, genCombos, genPool, genBatch } from '../../../../data/generator.mjs';
@@ -18,7 +19,7 @@ const link = (n, lib) => lib
   ? (isSingle(cat.id) ? `/cat/single/?n=${encodeURIComponent(n)}` : `/name/${encodeURIComponent(n)}/`)
   : `/cat/${cat.id}/`;
 const title = `${cat.name}${lenLabel}网名生成器_一键生成100个 | 取名吧`;
-const description = `${cat.desc.slice(0, 28)}点一下生成 12 个${cat.name}${lenLabel}网名，可无限换一批，一键复制或收藏。`;
+const description = `${safeCut(cat.desc, 28)}点一下生成 12 个${cat.name}${lenLabel}网名，可无限换一批，一键复制或收藏。`;
 const jsonld = [{
   '@context':'https://schema.org','@type':'WebApplication', name:title.split('_')[0], applicationCategory:'UtilitiesApplication', operatingSystem:'Web', description,
   offers:{'@type':'Offer', price:'0', priceCurrency:'CNY'},

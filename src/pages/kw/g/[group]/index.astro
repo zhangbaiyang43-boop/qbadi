@@ -1,5 +1,6 @@
 ---
 import Base from '../../../../layouts/Base.astro';
+import { safeCut } from '../../../../data/safeCut.mjs';
 import { KW_GROUPS, kwGroupSorted, PLATFORMS } from '../../../../data/kw.mjs';
 import { buildHotIndex, buildWordRecs } from '../../../../data/kwHot.mjs';
 import ETYM from '../../../../data/etymologies.mjs';
@@ -11,7 +12,7 @@ export function getStaticPaths() {
 const { group } = Astro.props;
 const sorted = kwGroupSorted(group.id);
 const title = `${group.name}网名专题_每日更新 | 取名吧`;
-const description = `${group.desc.slice(0, 26)}。${group.name}日期专题共 ${sorted.length} 个，点日期直达，带含义解析一键复制。`;
+const description = `${safeCut(group.desc, 26)}。${group.name}日期专题共 ${sorted.length} 个，点日期直达，带含义解析一键复制。`;
 
 /* 英文组专属：热词专区（单一来源 hotWords.mjs），词源卡构建期取自 etymologies；
    反查索引由 kwHot.mjs 共享实现（与 check:expand --hotword、日报 JSON 三端同源） */

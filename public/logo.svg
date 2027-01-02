@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- 取名吧 LOGO 母版：圆角方块 #d97757 + 白色「名」（Georgia/宋体系衬线） -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d97757"/>
+      <stop offset="1" stop-color="#c05b3c"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1024" height="1024" rx="328" ry="328" fill="url(#g)"/>
+  <text x="512" y="512" text-anchor="middle" dominant-baseline="central"
+        font-family="Georgia, 'Songti SC', 'Noto Serif SC', serif"
+        font-size="560" font-weight="700" fill="#ffffff">名</text>
+</svg>

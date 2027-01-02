@@ -26,6 +26,11 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "";
   )}
   {noindex && <meta name="robots" content="noindex,follow" />}
   <meta name="theme-color" content="#faf9f5">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+  <meta property="og:image" content={site.replace(/\/$/, '') + '/og-image.png'} />
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />
@@ -121,7 +126,7 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "";
 <header>
   <div class="wrap nav">
     <a href="/" style="display:flex;align-items:center;gap:10px">
-      <span class="logo">名</span>
+      <img class="logo" src="/logo.svg" alt="取名吧 LOGO" style="display:block" loading="eager" />
       <div><strong>取名吧</strong><br><span class="tag">每天更新好网名</span></div>
     </a>
     <form class="head-search" action="/search/" method="get" role="search">

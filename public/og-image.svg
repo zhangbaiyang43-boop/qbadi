@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- OG 分享图：LOGO 左上 + 主标语 + 域名（实底，缩略图可读） -->
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d97757"/>
+      <stop offset="1" stop-color="#c05b3c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#faf9f5"/>
+  <!-- 左上 LOGO 120px -->
+  <g transform="translate(64,64) scale(0.1171875)">
+    <rect width="1024" height="1024" rx="328" ry="328" fill="url(#lg)"/>
+    <text x="512" y="512" text-anchor="middle" dominant-baseline="central"
+          font-family="Georgia, 'Songti SC', 'Noto Serif SC', serif"
+          font-size="560" font-weight="700" fill="#ffffff">名</text>
+  </g>
+  <!-- 品牌名与标语 -->
+  <text x="64" y="330" font-family="Georgia, 'Songti SC', 'Noto Serif SC', serif" font-size="96" font-weight="700" fill="#1f1e1a">取名吧</text>
+  <text x="64" y="440" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="52" fill="#4a463f">每天更新好网名 · 每日专属 · 一键复制</text>
+  <!-- 域名（右下） -->
+  <text x="1136" y="566" text-anchor="end" font-family="Georgia, serif" font-size="44" fill="#d97757">qbadi.com</text>
+</svg>

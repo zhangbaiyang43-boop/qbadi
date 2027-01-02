@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+const title = '隐私政策 | 取名吧';
+const description = '取名吧隐私政策：本站不设账户、不收集个人身份信息；收藏数据仅保存在你自己的浏览器中；第三方广告与统计 Cookie 说明。';
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, inLanguage: 'zh-CN', url: 'https://qbadi.com/privacy/' }];
+---
+<Base title={title} description={description} jsonld={jsonld}>
+  <p class="breadcrumb"><a href="/">首页</a> / 隐私政策</p>
+  <h1>隐私政策</h1>
+  <p class="lead">更新日期：2027 年 1 月 2 日。本政策说明取名吧（qbadi.com）收集哪些信息、如何使用，以及你的选择权。</p>
+
+  <h2>1. 我们不收集个人身份信息</h2>
+  <div class="prose">
+    <p>本站无需注册、无需登录，不设账户系统。我们不会主动索取或存储你的姓名、邮箱、手机号等个人身份信息。</p>
+    <p>「我的收藏」功能将你收藏的网名保存在<b>你自己的浏览器本地存储（localStorage）</b>中，数据不上传到服务器，清除浏览器数据即会消失。</p>
+    <p>「一键复制」等交互均在你的浏览器内完成，不经过服务器。</p>
+  </div>
+
+  <h2>2. 自动收集的技术信息</h2>
+  <div class="prose">
+    <p>与绝大多数网站一样，当你访问本站时，服务器与 CDN（Cloudflare）会记录标准访问日志（IP 地址、浏览器类型、访问时间、请求页面），用于安全防护、防滥用与流量统计。这些日志不会用于识别你的个人身份。</p>
+    <p>本站可能使用 Cloudflare Web Analytics 等匿名统计工具（不使用 Cookie 指纹追踪个人）。</p>
+  </div>
+
+  <h2>3. 广告与 Cookie</h2>
+  <div class="prose">
+    <p>本站通过 Google AdSense 展示广告。Google 及其合作伙伴可能使用 Cookie 或类似技术，根据你的访问记录展示个性化广告。你可以在 <a href="https://adssettings.google.com" rel="noopener nofollow" target="_blank">Google 广告设置</a> 中关闭个性化广告，或在 <a href="https://www.aboutads.info" rel="noopener nofollow" target="_blank">aboutads.info</a> 管理第三方 Cookie。</p>
+  </div>
+
+  <h2>4. 未成年人</h2>
+  <div class="prose">
+    <p>本站内容为起名灵感参考，面向一般公众，不设年龄门槛，也不针对未成年人进行定向广告。</p>
+  </div>
+
+  <h2>5. 政策变更</h2>
+  <div class="prose">
+    <p>如政策有实质性变更，我们将在本页更新并修改「更新日期」。</p>
+  </div>
+
+  <p style="margin-top:16px"><a class="pill" href="/terms/">用户协议与免责声明 →</a></p>
+</Base>

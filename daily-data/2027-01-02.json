@@ -6,6 +6,17 @@
     "gapAdded": 0,
     "alert": false
   },
+  "qualityTrend": {
+    "total": 9,
+    "redCount": 0,
+    "lastRedAt": null,
+    "maxCounts": {
+      "titleOver": 0,
+      "titleDup": 0,
+      "descDup": 0,
+      "descOver": 0
+    }
+  },
   "names": [
     {
       "name": "桑",

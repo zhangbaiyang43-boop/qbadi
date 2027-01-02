@@ -8,6 +8,19 @@ export function pushHistory(oldHistory, entry) {
   return [...(Array.isArray(oldHistory) ? oldHistory : []), entry].slice(-HISTORY_MAX);
 }
 
+/** 质量趋势计算（日报消费）：history → {total, redCount, lastRedAt, maxCounts} */
+export function qualityTrend(history) {
+  const h = Array.isArray(history) ? history : [];
+  const maxCounts = {};
+  for (const k of GATE_KEYS) maxCounts[k] = 0;
+  let redCount = 0, lastRedAt = null;
+  for (const e of h) {
+    if (!e) continue;
+    for (const k of GATE_KEYS) if (typeof e.counts?.[k] === 'number') maxCounts[k] = Math.max(maxCounts[k], e.counts[k]);
+    if (e.allGreen === false) { redCount++; lastRedAt = e.at; }
+  }
+  return { total: h.length, redCount, lastRedAt, maxCounts };
+}
 /** 返回错误信息字符串；合法返回 null */
 export function validateQuality(q) {
   if (!q || typeof q !== 'object' || Array.isArray(q)) return '非对象';

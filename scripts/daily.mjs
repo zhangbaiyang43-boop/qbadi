@@ -10,6 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dailyPick, lastNDays, fmt } from '../src/data/daily.mjs';
+import { qualityTrend } from './quality-schema.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 /* 北京时间（UTC+8）：站点受众以北京时区为主，CI 在 UTC 16:00（北京 0 点）运行，
@@ -34,6 +35,17 @@ try {
   }
 } catch { /* 无状态文件时忽略 */ }
 
+/* 汇聚质量趋势（title-quality.json history → total/redCount/lastRedAt/maxCounts），日报正文「质量趋势」行消费 */
+let qualityT = null, qWarn = '';
+try {
+  const q = JSON.parse(readFileSync(join(root, 'reports', 'title-quality.json'), 'utf-8'));
+  qualityT = qualityTrend(q.history);
+  qWarn = qualityT.redCount > 0
+    ? `🚨 质量趋势：近 ${qualityT.total} 次审计红警 ${qualityT.redCount} 次（最近 ${qualityT.lastRedAt}），峰值 ${JSON.stringify(qualityT.maxCounts)}`
+    : `✅ 质量趋势：近 ${qualityT.total} 次审计全绿，历史峰值 ${JSON.stringify(qualityT.maxCounts)}`;
+  console.log(qWarn);
+} catch { /* 无质量清单时日报不携带该字段 */ }
+
 const items = dailyPick(arg);
 const dir = join(root, 'daily-data');
 mkdirSync(dir, { recursive: true });
@@ -44,6 +56,7 @@ writeFileSync(file, JSON.stringify({
   count: items.length,
   url: `https://qbadi.com/daily/${arg}/`,
   kwGap,
+  qualityTrend: qualityT,
   names: items,
 }, null, 2), 'utf-8');
 

@@ -3,6 +3,7 @@ import Base from '../../../../layouts/Base.astro';
 import { safeCut } from '../../../../data/safeCut.mjs';
 import Calendar from '../../../../components/Calendar.astro';
 import { PLATFORMS, ADJS, kwPlatformSorted, KW_PER_PAGE, KW_GROUPS } from '../../../../data/kw.mjs';
+import { datePageIsos, dateHref } from '../../../../data/kwDatePages.mjs';
 export function getStaticPaths() {
   const paths = [];
   for (const pid of Object.keys(PLATFORMS)) {
@@ -59,7 +60,8 @@ const buildCal = (y, m, byDate, slugOf) => {
   for (let d = 1; d <= dim; d++) {
     const iso = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
     const hits = byDate[iso];
-    cells.push(hits ? { d, n: hits.length, href: '/kw/' + slugOf(hits[0].p) + '/', tip: iso + '：' + hits.length + ' 个专题' } : { d, n: 0 });
+    const dHref = datePageIsos().includes(iso) ? dateHref(iso) : '';
+    cells.push(hits ? { d, n: hits.length, href: dHref || '/kw/' + slugOf(hits[0].p) + '/', tip: iso + '：' + hits.length + ' 个专题' } : { d, n: 0 });
   }
   return { y, m: m + 1, label: y + ' 年 ' + (m + 1) + ' 月', cells };
 };

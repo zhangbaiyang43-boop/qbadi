@@ -1,0 +1,39 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { safeCut } from '../../../data/safeCut.mjs';
+import { datePageIsos, dateHref, kwDateData } from '../../../data/kwDatePages.mjs';
+
+export function getStaticPaths() {
+  /* 薄内容红线：当日专题 ≥3 才生成（kwDatePages 单点判定） */
+  return datePageIsos().map(iso => ({ params: { date: iso }, props: { iso } }));
+}
+const { iso } = Astro.props;
+const d = kwDateData(iso);
+const fest = d.festivals.join('、');
+const title = `${d.dateCn}${fest ? d.festivals[0] : ''}网名专题汇总 | 取名吧`;
+const description = safeCut(`${d.dateCn}${fest ? `（${fest}）` : ''}全网名专题一日汇总：${d.total} 个平台专题一次看全，每条带含义解析与一键复制，改名挑日子不迷路。`, 75);
+---
+<Base title={title} description={description}>
+  <p class="breadcrumb"><a href="/">首页</a> / <a href="/kw/">日期专题</a> / {d.dateCn}</p>
+  <h1>{d.dateCn}网名专题汇总{fest ? `（${fest}）` : ''}</h1>
+  <p class="lead">{fest ? `${fest}将至，` : ''}这一天全站共 {d.total} 个平台专题：按平台一次看全，点任意专题直达名字列表，含义解析与复制按钮都在详情页内。</p>
+
+  <div class="cat-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+    {d.items.map(it => (
+      <a class="cat" href={`/kw/${it.slug}/`}>
+        <div class="ico">{it.groupName || '📅'}</div>
+        <div class="nm">{it.platName}{it.adjName}的{it.type}</div>
+        <div class="ct">{it.dateCn}{it.festival ? ` · ${it.festival}` : ''} · {it.count} 个名字</div>
+        <div class="ct" style="color:var(--muted-foreground,#888)">进入 {it.platName} 专题 →</div>
+      </a>
+    ))}
+  </div>
+
+  {(d.prevIso || d.nextIso) && (
+    <p style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap">
+      {d.prevIso && <a class="pill" href={dateHref(d.prevIso)}>← {kwDateData(d.prevIso).dateCn}</a>}
+      {d.nextIso && <a class="pill" href={dateHref(d.nextIso)}>{kwDateData(d.nextIso).dateCn} →</a>}
+    </p>
+  )}
+  <p style="margin-top:16px"><a class="pill" href="/kw/">← 返回全部日期×平台专题</a></p>
+</Base>

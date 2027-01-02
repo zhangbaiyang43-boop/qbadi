@@ -1,11 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { kwHubSorted, kwGroupSorted, KW_GROUPS, KW_PER_PAGE, DICT_COUNTS } from '../../data/kw.mjs';
+import { datePageIsos, dateHref, kwDateData } from '../../data/kwDatePages.mjs';
 const title = '日期×平台网名专题_节日昵称大全 | 取名吧';
 const description = '按平台类型分类的网名昵称专题：游戏平台、社交平台、英文网名，节日节点改名推荐按临近日期排序每天更新，每个名字带含义解析。';
 const sorted = kwHubSorted();
 const archivePages = Math.max(1, Math.ceil(sorted.length / KW_PER_PAGE));
 const soon = sorted.filter(x => x.kw.days >= 0 && x.kw.days <= 3 && !x.p.weekly).slice(0, 12);
+/* hub「日期专题」区：与今天距离升序（未来优先、往期次之），确定性取前 12 个聚合页 */
+import { todayBJ } from '../../data/daily.mjs';
+const _today = todayBJ();
+const _dist = (iso) => Math.abs((new Date(iso) - new Date(_today)) / 86400000) + (iso < _today ? 0.5 : 0);
+const datePills = datePageIsos()
+  .map(iso => ({ iso, ...(() => { const d = kwDateData(iso); return { dateCn: d.dateCn, fest: d.festivals[0] || '', total: d.total }; })() }))
+  .sort((a, b) => _dist(a.iso) - _dist(b.iso) || b.iso.localeCompare(a.iso))
+  .slice(0, 12);
 ---
 <Base title={title} description={description}>
   <p class="breadcrumb"><a href="/">首页</a> / 日期×平台专题</p>
@@ -31,6 +40,15 @@ const soon = sorted.filter(x => x.kw.days >= 0 && x.kw.days <= 3 && !x.p.weekly)
   <div class="pill-row">
     {soon.map(({ p, kw }) => (
       <a class="pill" href={'/kw/' + p.slug + '/'}>{p.date}{p.festival ? ' ' + p.festival : ''} {kw.platformName}{kw.days === 0 ? ' · 今天' : ' · ' + kw.days + '天'}</a>
+    ))}
+  </div>
+
+  <h2>日期专题汇总</h2>
+  <p class="lead" style="font-size:14px">同一天全部平台的专题汇总成一页，节日节点改名先来这里。</p>
+  <div class="pill-row">
+    {/* 临近日期优先：days<0 沉底；每日期取 kwDateData 的 total 展示 */}
+    {datePills.map(x => (
+      <a class="pill" href={dateHref(x.iso)}>{x.dateCn}{x.fest ? ' ' + x.fest : ''} · {x.total} 专题</a>
     ))}
   </div>
 

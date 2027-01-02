@@ -92,6 +92,39 @@ try {
   } else ok(`ld+json 门禁：DefinedTerm ${enOk}/${enWords.length} 全量一致，中文页零泄漏`);
 } catch (e) { fail('ld+json 门禁运行失败\n' + e.message); }
 
+/* 7) 日期聚合页门禁：/kw/d/ 页全部存在性（反查索引 vs dist）、页内专题直链均指向真实详情页、每页专题数 ≥3 */
+try {
+  const { datePageIsos, dateHref, kwDateData } = await import(path.join(ROOT, 'src/data/kwDatePages.mjs'));
+  const isos = datePageIsos();
+  const missingPage = isos.filter(iso => !fs.existsSync(path.join(ROOT, 'dist', 'kw', 'd', iso, 'index.html')));
+  const slugExists = (slug) => fs.existsSync(path.join(ROOT, 'dist', 'kw', slug, 'index.html')) || fs.existsSync(path.join(ROOT, 'dist', 'kw', slug, 'index.html'.replace('index.html', ''), 'index.html'));
+  let badLinks = [], thin = [];
+  for (const iso of isos) {
+    const f = path.join(ROOT, 'dist', 'kw', 'd', iso, 'index.html');
+    if (!fs.existsSync(f)) continue;
+    const html = fs.readFileSync(f, 'utf-8');
+    const d = kwDateData(iso);
+    if (d.total < 3) thin.push(iso + '=' + d.total);
+    for (const u of [...html.matchAll(/href="(\/kw\/kw-[^"]+\/)"/g)].map(m => m[1])) {
+      const slug = u.replace('/kw/', '').replace(/\/$/, '');
+      if (!slugExists(slug)) badLinks.push(iso + '→' + slug);
+    }
+  }
+  /* 全站任何页面不得链到不存在的 /kw/d/ 页 */
+  const walkAll = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(x =>
+    x.isDirectory() ? walkAll(path.join(dir, x.name)) : x.name === 'index.html' ? [path.join(dir, x.name)] : []);
+  const ghost = [];
+  for (const f of walkAll(path.join(ROOT, 'dist', 'kw'))) {
+    const html = fs.readFileSync(f, 'utf-8');
+    for (const u of [...html.matchAll(/href="(\/kw\/d\/[^"]+\/)"/g)].map(m => m[1])) {
+      if (!fs.existsSync(path.join(ROOT, 'dist', u.replace(/\/$/, ''), 'index.html'))) ghost.push(u);
+    }
+  }
+  if (missingPage.length || badLinks.length || thin.length || ghost.length) {
+    fail(`日期页门禁：缺页 ${missingPage.length} ${missingPage.slice(0, 5)} | 死链 ${badLinks.length} ${badLinks.slice(0, 5)} | 薄页(<3) ${thin.length} ${thin.slice(0, 5)} | 幽灵链接 ${ghost.length} ${[...new Set(ghost)].slice(0, 5)}`);
+  } else ok(`日期页门禁：${isos.length} 页全存在，专题直链 0 死链，薄页 0，幽灵链接 0`);
+} catch (e) { fail('日期页门禁运行失败\n' + e.message); }
+
 /* 4) 页面数统计 + 与基线对比 */
 const countPages = (prefix) => {
   const dir = path.join(ROOT, 'dist', prefix);

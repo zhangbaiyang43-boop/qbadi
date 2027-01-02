@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import { EN_PLATFORMS, EN_BABY_THEMES } from '../../data/en/enPlatforms.mjs';
+import { EN_PAGES, enDateIsos, enDateHref, enDateData, enLongDate } from '../../data/en/enPages.mjs';
+
+const title = 'English Username and Baby Name Ideas Daily | qbadi';
+const description = 'Fresh English username and baby-name ideas every day: social platform lists, baby name themes and date-by-date picks you can copy in one click.';
+const latestByKey = {};
+for (const p of EN_PAGES) if (!latestByKey[p.key] || p.iso > latestByKey[p.key].iso) latestByKey[p.key] = p;
+const socials = Object.values(EN_PLATFORMS);
+const babies = Object.values(EN_BABY_THEMES);
+const isoList = enDateIsos();
+const datePills = isoList.map(iso => ({ iso, ...(() => { const d = enDateData(iso); return { total: d.total }; })() })).sort((a, b) => b.iso.localeCompare(a.iso)).slice(0, 14);
+const keyOfPlatform = Object.fromEntries(Object.entries(EN_PLATFORMS).map(([k, v]) => [v.name, k]));
+const keyOfBaby = Object.fromEntries(Object.entries(EN_BABY_THEMES).map(([k, v]) => [v.name, k]));
+---
+<Base title={title} description={description}>
+  <p class="breadcrumb"><a href="/">中文首页</a> / /en/ English home</p>
+  <h1>English Name Ideas — updated every day</h1>
+  <p class="lead">Pick a category: social usernames or baby names. Every topic is dated, refreshed daily, and lists 12 copy-ready names with picking tips.</p>
+
+  <h2>Social usernames</h2>
+  <div class="cat-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+    {socials.map(s => {
+      const k = keyOfPlatform[s.name]; const lp = latestByKey[k];
+      return (
+        <a class="cat" href={lp ? lp.href : '/en/'}>
+          <div class="ico">@</div>
+          <div class="nm">{s.name} usernames</div>
+          <div class="ct">{lp ? 'Latest: ' + enLongDate(lp.iso) : 'Coming soon'}</div>
+          <div class="ct" style="color:var(--muted-foreground,#888)">{s.catDesc}</div>
+        </a>
+      );
+    })}
+  </div>
+
+  <h2>Baby names</h2>
+  <div class="cat-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+    {babies.map(s => {
+      const k = keyOfBaby[s.name]; const lp = latestByKey[k];
+      return (
+        <a class="cat" href={lp ? lp.href : '/en/'}>
+          <div class="ico">★</div>
+          <div class="nm">{s.name} baby names</div>
+          <div class="ct">{lp ? 'Latest: ' + enLongDate(lp.iso) : 'Coming soon'}</div>
+          <div class="ct" style="color:var(--muted-foreground,#888)">{s.catDesc}</div>
+        </a>
+      );
+    })}
+  </div>
+
+  <h2>Dates — daily topic roundups</h2>
+  <p class="lead" style="font-size:14px">Every date bundles all topics published that day on one page.</p>
+  <div class="pill-row">
+    {datePills.map(x => (
+      <a class="pill" href={enDateHref(x.iso)}>{enLongDate(x.iso)} · {x.total} topics</a>
+    ))}
+  </div>
+
+  <h2>All topics</h2>
+  <div class="pill-row">
+    {EN_PAGES.slice().sort((a, b) => b.iso.localeCompare(a.iso)).slice(0, 40).map(p => (
+      <a class="pill" href={p.href}>{p.adjName} {p.platName} · {enLongDate(p.iso)}</a>
+    ))}
+  </div>
+  <p class="meanings-note">All {EN_PAGES.length} topics are generated deterministically from hand-maintained English word pools ({EN_PAGES.length ? EN_PAGES[0].poolSize : 0}+ names per platform), updated on the same daily schedule as the main site. No invented trending or ranking data.</p>
+</Base>

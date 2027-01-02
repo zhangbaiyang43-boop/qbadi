@@ -1,0 +1,88 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { EN_PAGES, enDateIsos, enDateHref, enDateData, enLongDate } from '../../../../data/en/enPages.mjs';
+import { enHeading, enTitle, enDesc } from '../../../../data/en/enSeo.mjs';
+
+export function getStaticPaths() {
+  return EN_PAGES.map(p => ({
+    params: { category: p.category, platform: p.key, date: p.iso },
+    props: { p },
+  }));
+}
+const { p } = Astro.props;
+const heading = enHeading(p);
+const title = enTitle(p);
+const description = enDesc(p);
+const sameKey = EN_PAGES.filter(x => x.key === p.key).sort((a, b) => a.iso.localeCompare(b.iso));
+const pos = sameKey.findIndex(x => x.iso === p.iso);
+const prev = pos > 0 ? sameKey[pos - 1] : null;
+const next = pos >= 0 && pos < sameKey.length - 1 ? sameKey[pos + 1] : null;
+const d = enDateData(p.iso);
+const catLabel = p.category === 'social' ? 'Social usernames' : 'Baby names';
+/* GEO：Article（headline/description 与 h1/meta 同源变量）+ ItemList（当日 12 个名字） */
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: heading,
+    description,
+    datePublished: p.iso,
+    dateModified: p.iso,
+    inLanguage: 'en',
+    articleSection: catLabel,
+    mainEntityOfPage: 'https://qbadi.com' + p.href,
+    author: { '@type': 'Organization', name: 'qbadi' },
+    publisher: { '@type': 'Organization', name: 'qbadi' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: heading,
+    numberOfItems: p.names.length,
+    itemListElement: p.names.map((n, i) => ({ '@type': 'ListItem', position: i + 1, name: n })),
+  },
+];
+---
+<Base title={title} description={description} jsonld={jsonld}>
+  <p class="breadcrumb"><a href="/en/">English home</a> / {catLabel} / {p.platName} / {enLongDate(p.iso)}</p>
+  <h1>{heading}</h1>
+  <p class="lead">{p.catDesc}</p>
+  <p class="lead" style="font-size:14px">{p.names.length} hand-picked picks from a {p.poolSize}-name pool · updated for {enLongDate(p.iso)}.</p>
+
+  <div class="cat-grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
+    {p.names.map((n, i) => (
+      <div class="cat">
+        <div class="nm">{n}</div>
+        <div class="ct">#{i + 1} · {p.platName} {p.typeName}</div>
+      </div>
+    ))}
+  </div>
+
+  <h2>Picking tips</h2>
+  <p class="lead">{p.tip}</p>
+
+  {/* TODO(meaning): 英文词源/词义段落待补——etymologies 词源库命中 0/528，需先建英文名源表再渲染；此处不编造释义。 */}
+
+  <h2>Other days for {p.platName}</h2>
+  <div class="pill-row">
+    {sameKey.filter(x => x.iso !== p.iso).slice(0, 12).map(x => (
+      <a class="pill" href={x.href}>{enLongDate(x.iso)}</a>
+    ))}
+  </div>
+
+  <h2>More on {enLongDate(p.iso)}</h2>
+  <div class="pill-row">
+    {d.items.filter(x => x.href !== p.href).map(x => (
+      <a class="pill" href={x.href}>{x.adjName} {x.platName}</a>
+    ))}
+    <a class="pill" href={enDateHref(p.iso)}>All {d.total} topics for {enLongDate(p.iso)} →</a>
+  </div>
+
+  {(prev || next) && (
+    <p style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap">
+      {prev && <a class="pill" href={prev.href}>← {enLongDate(prev.iso)}</a>}
+      {next && <a class="pill" href={next.href}>{enLongDate(next.iso)} →</a>}
+    </p>
+  )}
+  <p style="margin-top:16px"><a class="pill" href="/en/">← English name ideas home</a></p>
+</Base>

@@ -4,6 +4,7 @@ import AdSlot from '../../components/AdSlot.astro';
 import { KW_PAGES, kwBuild, PLATFORMS, ADJS, DICT_COUNTS } from '../../data/kw.mjs';
 import { CITY_PROFILE, CITY_PIN_TO_NAME } from '../../data/platformPoolsQiye.mjs';
 import { seededShuffle } from '../../data/daily.mjs';
+import { textWidth } from '../../data/safeCut.mjs';
 
 export function getStaticPaths() {
   return KW_PAGES.map(p => ({ params: { slug: p.slug }, props: { p } }));
@@ -18,10 +19,15 @@ const cityName = cityPin ? CITY_PIN_TO_NAME[cityPin] : '';
 /* 同日同平台同 adj+type 的重复组合页（历史 -2 slug）：第 2+ 页 title 追加差异化后缀，杜绝搜索同质化 */
 const sameCombo = KW_PAGES.filter(x => x.iso && x.iso === p.iso && x.platform === p.platform && x.adj === p.adj && x.type === p.type).sort((a, b) => a.slug < b.slug ? -1 : 1);
 const dupIdx = sameCombo.findIndex(x => x.slug === p.slug);
-const dupSuffix = dupIdx > 0 ? (['', '', '·精选', '·新编', '·加更'][dupIdx] || `·番外${dupIdx}`) : '';
+/* 序号错位修正：dupIdx=1（第 2 页）必须是 ·精选——旧数组空串被 falsy 回退成 ·番外1，与 names 拼成「番外120个」且爆 30 全角宽 */
+const dupSuffix = dupIdx > 0 ? (['', '·精选', '·新编', '·加更'][dupIdx] || `·番外${dupIdx}`) : '';
+/* 带差异化后缀的第 2+ 页：宽度吃紧时先弃倒计时【剩N天】再弃后缀，保 title ≤30 全角（audit 同一口径 textWidth） */
+const countdown = kw.days > 0 && kw.days <= 7 ? `【剩${kw.days}天】` : '';
 const title = cityProfile
   ? `${date}${festival || ''}${cityName}${cityProfile.join('/')}公司名字${names.length}个（${adjName}${type === '公司名称' ? '·名称' : ''}）${dupSuffix}`
-  : `${date}${festival || ''}${platformName}${adjName}的${type}${dupSuffix}${kw.nCount ? names.length + '个' : ''}${kw.days > 0 && kw.days <= 7 ? `【剩${kw.days}天】` : ''} | 取名吧`;
+  : (textWidth(`${date}${festival || ''}${platformName}${adjName}的${type}${dupSuffix}${kw.nCount ? names.length + '个' : ''}${countdown} | 取名吧`) > 30
+    ? `${date}${festival || ''}${platformName}${adjName}的${type}${dupSuffix}${kw.nCount ? names.length + '个' : ''} | 取名吧`
+    : `${date}${festival || ''}${platformName}${adjName}的${type}${dupSuffix}${kw.nCount ? names.length + '个' : ''}${countdown} | 取名吧`);
 /* description 同质化消重：同日同平台同 adj（不限 type，覆盖旧式 slug 与 city gongsi/gongsicheng 对）第 2+ 页追本页独有词样例 */
 const descPeers = KW_PAGES.filter(x => x.iso && x.iso === p.iso && x.platform === p.platform && x.adj === p.adj).sort((a, b) => a.slug < b.slug ? -1 : 1);
 const descIdx = descPeers.findIndex(x => x.slug === p.slug);

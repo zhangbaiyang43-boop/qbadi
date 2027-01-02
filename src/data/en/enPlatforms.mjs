@@ -47,7 +47,7 @@ export const EN_BABY_THEMES = {
     maxLen: 20,
   },
   royal: {
-    name: 'Royal & Classic',
+    name: 'Classic Royal',
     catDesc: 'Timeless names with royal and literary pedigree — carried by kings, queens and classic novels.',
     tip: 'Classic names shorten well: full form for the certificate, short form for everyday.',
     maxLen: 20,

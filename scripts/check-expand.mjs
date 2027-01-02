@@ -125,6 +125,48 @@ try {
   } else ok(`日期页门禁：${isos.length} 页全存在，专题直链 0 死链，薄页 0，幽灵链接 0`);
 } catch (e) { fail('日期页门禁运行失败\n' + e.message); }
 
+/* 8) 英文分站 /en/ 门禁：页面存在性、title 唯一性、title≤30/desc≤75 全角宽、/en/ 幽灵链接 0、JSON-LD 可解析 */
+try {
+  const { EN_PAGES, enDateIsos, enDateHref } = await import(path.join(ROOT, 'src/data/en/enPages.mjs'));
+  const { enTitle, enDesc, EN_TITLE_MAX, EN_DESC_MAX } = await import(path.join(ROOT, 'src/data/en/enSeo.mjs'));
+  const { textWidth } = await import(path.join(ROOT, 'src/data/safeCut.mjs'));
+  const enRoot = path.join(ROOT, 'dist', 'en');
+  const missing = EN_PAGES.filter(p => !fs.existsSync(path.join(enRoot, p.category, p.key, p.iso, 'index.html')));
+  const missingDaily = enDateIsos().filter(iso => !fs.existsSync(path.join(enRoot, 'daily', iso, 'index.html')));
+  if (!fs.existsSync(path.join(enRoot, 'index.html'))) missing.push({ href: '/en/' });
+  const seenT = new Map(), dupT = [], wideT = [], wideD = [], ldBad = [];
+  for (const p of EN_PAGES) {
+    const t = enTitle(p), d = enDesc(p);
+    if (textWidth(t) > EN_TITLE_MAX) wideT.push(p.href + ' ' + textWidth(t));
+    if (textWidth(d) > EN_DESC_MAX) wideD.push(p.href + ' ' + textWidth(d));
+    if (seenT.has(t)) dupT.push(t); seenT.set(t, p.href);
+    const f = path.join(enRoot, p.category, p.key, p.iso, 'index.html');
+    if (!fs.existsSync(f)) continue;
+    const html = fs.readFileSync(f, 'utf-8');
+    if (!html.includes('<title>' + t.replace(/&/g, '&amp;') + '</title>')) ldBad.push('title不同源 ' + p.href);
+    const lds = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => m[1]);
+    const types = [];
+    for (const raw of lds) { try { types.push(JSON.parse(raw)['@type']); } catch { ldBad.push('LD解析失败 ' + p.href); } }
+    if (!types.includes('Article') || !types.includes('ItemList')) ldBad.push('缺 Article/ItemList ' + p.href);
+    for (const n of p.names) if (!html.includes('>' + n + '<')) { ldBad.push('名字缺失 ' + p.href + ' ' + n); break; }
+  }
+  /* 全站（含中文页）不得链到不存在的 /en/ 页 */
+  const enGhost = [];
+  const walkEn = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(x =>
+    x.isDirectory() ? walkEn(path.join(dir, x.name)) : x.name === 'index.html' ? [path.join(dir, x.name)] : []);
+  for (const f of walkEn(path.join(ROOT, 'dist'))) {
+    const html = fs.readFileSync(f, 'utf-8');
+    for (const u of [...html.matchAll(/href="(\/en\/[^"#?]*)"/g)].map(m => m[1])) {
+      if (u.endsWith('.xml') || u.endsWith('.png') || u.endsWith('.css')) continue;
+      const rel = u.replace(/^\//, '').replace(/\/$/, '');
+      if (!fs.existsSync(path.join(ROOT, 'dist', rel, 'index.html')) && !fs.existsSync(path.join(ROOT, 'dist', rel))) enGhost.push(u);
+    }
+  }
+  if (missing.length || missingDaily.length || dupT.length || wideT.length || wideD.length || ldBad.length || enGhost.length) {
+    fail(`英文分站门禁：缺页 ${missing.length} ${missing.slice(0, 3).map(x => x.href ?? x)} | 日页缺 ${missingDaily.length} | title重复 ${dupT.length} ${dupT.slice(0, 2)} | title超宽 ${wideT.length} ${wideT.slice(0, 2)} | desc超宽 ${wideD.length} ${wideD.slice(0, 2)} | ld/同源问题 ${ldBad.length} ${ldBad.slice(0, 3)} | 幽灵链接 ${enGhost.length} ${[...new Set(enGhost)].slice(0, 3)}`);
+  } else ok(`英文分站门禁：${EN_PAGES.length} 专题页 + ${enDateIsos().length} 日聚合页 + 首页全存在，title 唯一且 ≤${EN_TITLE_MAX * 2} 字符，desc ≤${EN_DESC_MAX * 2} 字符，JSON-LD Article+ItemList 可解析，幽灵链接 0`);
+} catch (e) { fail('英文分站门禁运行失败\n' + e.message); }
+
 /* 4) 页面数统计 + 与基线对比 */
 const countPages = (prefix) => {
   const dir = path.join(ROOT, 'dist', prefix);

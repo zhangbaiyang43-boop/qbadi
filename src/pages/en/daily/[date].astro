@@ -1,0 +1,58 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { safeCut } from '../../../data/safeCut.mjs';
+import { enDateIsos, enDateHref, enDateData, enLongDate } from '../../../data/en/enPages.mjs';
+
+export function getStaticPaths() {
+  /* 薄内容红线：当日专题 >=3 才生成（enPages 单点判定） */
+  return enDateIsos().map(iso => ({ params: { date: iso }, props: { iso } }));
+}
+const { iso } = Astro.props;
+const d = enDateData(iso);
+const ldName = `Name ideas for ${enLongDate(iso)} — all ${d.total} topics`;
+const description = safeCut(`Every ${enLongDate(iso)} name topic in one place: ${d.total} fresh lists of usernames and baby names to pick from.`, 75);
+const title = `Name ideas for ${enLongDate(iso)} | qbadi`;
+/* GEO：CollectionPage——name/description 与 h1/meta 同一变量同源，mainEntity = 当日专题 ItemList */
+const jsonld = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: ldName,
+  description,
+  datePublished: iso,
+  inLanguage: 'en',
+  url: 'https://qbadi.com' + enDateHref(iso),
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: d.items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${it.adjName} ${it.platName} ${it.typeName}`,
+      url: 'https://qbadi.com' + it.href,
+    })),
+  },
+}];
+---
+<Base title={title} description={description} jsonld={jsonld}>
+  <p class="breadcrumb"><a href="/en/">English home</a> / {enLongDate(iso)}</p>
+  <h1>{ldName}</h1>
+  <p class="lead">All {d.total} topics published for {enLongDate(iso)}: social username lists and baby-name lists on one page — open any card for 12 picks and tips.</p>
+
+  <div class="cat-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+    {d.items.map(it => (
+      <a class="cat" href={it.href}>
+        <div class="ico">{it.category === 'social' ? '@' : '★'}</div>
+        <div class="nm">{it.adjName} {it.platName}</div>
+        <div class="ct">{it.names.length} {it.typeName} · {enLongDate(it.iso)}</div>
+        <div class="ct" style="color:var(--muted-foreground,#888)">Open the list →</div>
+      </a>
+    ))}
+  </div>
+
+  {(d.prevIso || d.nextIso) && (
+    <p style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap">
+      {d.prevIso && <a class="pill" href={enDateHref(d.prevIso)}>← {enLongDate(d.prevIso)}</a>}
+      {d.nextIso && <a class="pill" href={enDateHref(d.nextIso)}>{enLongDate(d.nextIso)} →</a>}
+    </p>
+  )}
+  <p style="margin-top:16px"><a class="pill" href="/en/">← English name ideas home</a></p>
+</Base>

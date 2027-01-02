@@ -13,7 +13,7 @@ const enAuto = readJson('src/data/en/enAuto.json');
 
 export function GET(context) {
   const now = new Date();
-  const精选 = CATS.flatMap(c =>
+  const curated = CATS.flatMap(c =>
     c.words.slice(0, 5).map(w => ({
       title: `${w} - ${c.name}风格网名`,
       link: `/name/${w}/`,
@@ -41,6 +41,6 @@ export function GET(context) {
       description: `${p.adjName} ${p.platName} ${p.typeName} for ${p.iso} — 12 copy-ready picks.`,
       pubDate: p.iso ? new Date(p.iso + 'T09:00:00+08:00') : now,
     }));
-  const items = [...精选, ...kwLatest, ...enLatest];
+  const items = [...curated, ...kwLatest, ...enLatest];
   return rss({ title: '取名吧 · 每日网名', description: '每天更新好网名', site: context.site, items });
 }

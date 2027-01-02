@@ -1,7 +1,8 @@
 /* safeCut — 句读感知截断：宽度不超 max（CJK=1 全角，ASCII=0.5），
    超长时优先截到 max 预算内最近的句号/分号/叹问号边界，无标点回退硬截。 */
 
-const PUN = new Set(['。', '；', '！', '？', '，', '、']);
+/* PUN 导出供单测 monkey-patch（负向验证回退硬截路径用） */
+export const PUN = new Set(['。', '；', '！', '？', '，', '、']);
 const width = (s) => [...s].reduce((n, c) => n + (c.charCodeAt(0) > 0xff ? 1 : 0.5), 0);
 
 export function safeCut(str, max) {

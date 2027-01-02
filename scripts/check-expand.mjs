@@ -10,6 +10,14 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const fail = (msg) => { console.error('✗ ' + msg); process.exitCode = 1; };
 const ok = (msg) => console.log('✅ ' + msg);
 
+/* 0) safeCut 单测（含负向 monkey-patch 回退硬截），失败输出全文并 exit 1 */
+try {
+  const out = execSync('node scripts/test-safeCut.mjs', { cwd: ROOT, stdio: 'pipe' }).toString().trim();
+  ok('safeCut 单测：' + out.split('\n').pop());
+} catch (e) {
+  fail('safeCut 单测失败\n' + (e.stdout?.toString() || '') + (e.stderr?.toString() || ''));
+}
+
 /* 1) 字符门禁（缺字即失败，直接复用 check-chars 的退出码） */
 try {
   execSync('node scripts/check-chars.mjs', { cwd: ROOT, stdio: 'pipe' });

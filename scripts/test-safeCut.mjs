@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* safeCut 单测：中文长句截断在标点处 / 无标点硬截 / 宽度保证 / ASCII 半宽 */
-import { safeCut, textWidth } from '../src/data/safeCut.mjs';
+import { safeCut, textWidth, PUN } from '../src/data/safeCut.mjs';
 
 let bad = 0;
 const ok = (cond, msg) => { if (!cond) { console.error('✗ ' + msg); bad++; } else console.log('✓ ' + msg); };
@@ -31,5 +31,20 @@ ok(r7 === 'abc', '纯 ASCII 短串原样返回');
 const r8 = safeCut('A。超出部分很长很长很长很长很长很长很长', 4);
 ok(r8 === 'A。', 'ASCII+标点混排：截在标点后');
 
+/* 负向：monkey-patch PUN 为空集 → 验证回退硬截路径（finally 恢复） */
+{
+  const backup = [...PUN];
+  try {
+    PUN.clear();
+    const rn = safeCut('第一句很短。第二句超长内容继续延伸', 10);
+    ok(rn === '第一句很短。第二句超', 'PUN 空集回退硬截：按宽度直接截 → ' + JSON.stringify(rn));
+    ok(!['。', '，', '；'].some(p => rn.endsWith(p) && rn.indexOf(p) === rn.length - 1 && rn.length < 8), 'PUN 空集回退硬截：未做句读收缩');
+  } finally {
+    for (const p of backup) PUN.add(p);
+  }
+  const rr = safeCut('第一句很短。第二句超长内容继续延伸', 10);
+  ok(rr === '第一句很短。', '恢复后句读截断仍生效');
+}
+
 if (bad) { console.error(`✗ ${bad} 例失败`); process.exit(1); }
-console.log('✅ safeCut 单测 9 例全过');
+console.log('✅ safeCut 单测 11 例全过（含负向 monkey-patch）');

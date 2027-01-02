@@ -208,7 +208,20 @@ if (wantDiff && process.argv.includes('--baseline')) {
 }
 
 if (wantJson && !wantDiff) {
-  console.log('\n__JSON__' + JSON.stringify({ total, groups, ok: process.exitCode !== 1, at: new Date().toISOString() }));
+  /* datePages：日期聚合页扩容观察（页数/平均专题数/最近 3 个 iso/今日新增 iso），供日报连日追踪增长率 */
+  let datePages = null;
+  try {
+    const dp = await import(path.join(ROOT, 'src/data/kwDatePages.mjs'));
+    const isos = dp.datePageIsos();
+    const totals = isos.map(iso => dp.kwDateData(iso).total);
+    datePages = {
+      pages: isos.length,
+      avgTopics: isos.length ? +(totals.reduce((a, b) => a + b, 0) / isos.length).toFixed(1) : 0,
+      latest: isos.slice(-3),
+      todayAdded: isos.filter(iso => iso === new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10)).length,
+    };
+  } catch { /* 无日期页模块时日报不带该字段 */ }
+  console.log('\n__JSON__' + JSON.stringify({ total, groups, datePages, ok: process.exitCode !== 1, at: new Date().toISOString() }));
 }
 
 if (!adOk) process.exitCode = 1;

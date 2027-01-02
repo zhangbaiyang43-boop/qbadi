@@ -8,7 +8,7 @@
 ========================================================= */
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dailyPick, lastNDays, fmt } from '../src/data/daily.mjs';
 import { qualityTrend } from './quality-schema.mjs';
 
@@ -46,6 +46,20 @@ try {
   console.log(qWarn);
 } catch { /* 无质量清单时日报不携带该字段 */ }
 
+/* 汇聚日期聚合页观察指标（kwDatePages 单点）：页数/平均专题数/最新日期——daily-data JSON 携带，供连日追踪扩容增长率 */
+let datePages = null;
+try {
+  const dp = await import(pathToFileURL(join(root, 'src/data/kwDatePages.mjs')));
+  const isos = dp.datePageIsos();
+  const totals = isos.map(iso => dp.kwDateData(iso).total);
+  datePages = {
+    pages: isos.length,
+    avgTopics: isos.length ? +(totals.reduce((a, b) => a + b, 0) / isos.length).toFixed(1) : 0,
+    latest: isos.slice(-3),
+  };
+  console.log(`📅 日期聚合页：${datePages.pages} 页 / 平均 ${datePages.avgTopics} 专题 / 最新 ${datePages.latest.join(', ')}`);
+} catch { /* 无模块时日报不带该字段 */ }
+
 const items = dailyPick(arg);
 const dir = join(root, 'daily-data');
 mkdirSync(dir, { recursive: true });
@@ -57,6 +71,7 @@ writeFileSync(file, JSON.stringify({
   url: `https://qbadi.com/daily/${arg}/`,
   kwGap,
   qualityTrend: qualityT,
+  datePages,
   names: items,
 }, null, 2), 'utf-8');
 

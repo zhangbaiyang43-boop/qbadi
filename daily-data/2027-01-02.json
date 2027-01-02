@@ -7,7 +7,7 @@
     "alert": false
   },
   "qualityTrend": {
-    "total": 9,
+    "total": 14,
     "redCount": 0,
     "lastRedAt": null,
     "maxCounts": {
@@ -16,6 +16,15 @@
       "descDup": 0,
       "descOver": 0
     }
+  },
+  "datePages": {
+    "pages": 63,
+    "avgTopics": 48.7,
+    "latest": [
+      "2027-03-02",
+      "2027-03-03",
+      "2028-01-01"
+    ]
   },
   "names": [
     {

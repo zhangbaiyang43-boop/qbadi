@@ -1,19 +1,20 @@
 ---
 import Base from '../../../../layouts/Base.astro';
 import { EN_PLATFORMS, EN_BABY_THEMES } from '../../../../data/en/enPlatforms.mjs';
+import { EN_BUSINESS } from '../../../../data/en/enBusiness.mjs';
 import { EN_PAGES, enLongDate, enDateHref } from '../../../../data/en/enPages.mjs';
 
 export function getStaticPaths() {
-  const keys = [...Object.keys(EN_PLATFORMS), ...Object.keys(EN_BABY_THEMES)];
+  const keys = [...Object.keys(EN_PLATFORMS), ...Object.keys(EN_BABY_THEMES), ...Object.keys(EN_BUSINESS)];
   return keys.map(key => ({
-    params: { category: EN_PLATFORMS[key] ? 'social' : 'baby', platform: key },
+    params: { category: EN_PLATFORMS[key] ? 'social' : EN_BABY_THEMES[key] ? 'baby' : 'business', platform: key },
     props: { key },
   }));
 }
 const { key } = Astro.props;
-const meta = EN_PLATFORMS[key] || EN_BABY_THEMES[key];
-const category = EN_PLATFORMS[key] ? 'social' : 'baby';
-const typeName = category === 'social' ? 'usernames' : 'baby names';
+const meta = EN_PLATFORMS[key] || EN_BABY_THEMES[key] || EN_BUSINESS[key];
+const category = EN_PLATFORMS[key] ? 'social' : EN_BABY_THEMES[key] ? 'baby' : 'business';
+const typeName = category === 'social' ? 'usernames' : category === 'baby' ? 'baby names' : 'business names';
 const pages = EN_PAGES.filter(p => p.key === key).sort((a, b) => b.iso.localeCompare(a.iso));
 const latest = pages[0];
 const isos = [...new Set(pages.map(p => p.iso))].sort();
@@ -47,7 +48,7 @@ const jsonld = [{
 }];
 ---
 <Base title={title} description={description} jsonld={jsonld}>
-  <p class="breadcrumb"><a href="/en/">English home</a> / <a href={`/en/${category}/`}>{category === 'social' ? 'Social usernames' : 'Baby names'}</a> / {meta.name}</p>
+  <p class="breadcrumb"><a href="/en/">English home</a> / <a href={`/en/${category}/`}>{category === 'social' ? 'Social usernames' : category === 'baby' ? 'Baby names' : 'Business names'}</a> / {meta.name}</p>
   <h1>{heading}</h1>
   <p class="lead">{meta.catDesc}</p>
   <p class="lead" style="font-size:14px">{pages.length} dated topics · {total} picks total · refreshed daily. Start with the latest: <a href={latest.href} style="color:var(--accent)">{enLongDate(latest.iso)} list →</a></p>

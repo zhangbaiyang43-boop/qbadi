@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { enBuild } from './enBuild.mjs';
 import { EN_PLATFORMS, EN_BABY_THEMES } from './enPlatforms.mjs';
+import { EN_BUSINESS } from './enBusiness.mjs';
 
 export const EN_MIN_TOPICS = 3; /* 薄页红线：当日专题 <3 不生成日聚合页 */
 
@@ -21,7 +22,7 @@ if (fs.existsSync(AUTO)) {
 }
 
 export function enCategory(key) {
-  return EN_PLATFORMS[key] ? 'social' : (EN_BABY_THEMES[key] ? 'baby' : '');
+  return EN_PLATFORMS[key] ? 'social' : (EN_BABY_THEMES[key] ? 'baby' : (EN_BUSINESS[key] ? 'business' : ''));
 }
 
 export function enPageHref(p) {

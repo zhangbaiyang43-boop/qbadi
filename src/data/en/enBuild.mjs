@@ -5,23 +5,29 @@ import { seededShuffle } from '../daily.mjs';
 import { EN_PLATFORMS, EN_ADJS, EN_TYPES, EN_BABY_THEMES } from './enPlatforms.mjs';
 import { EN_WORDS } from './enWordPools.mjs';
 import { EN_BABY_WORDS } from './enBabyPools.mjs';
+import { EN_BUSINESS } from './enBusiness.mjs';
 
 export const EN_PER_PAGE = 12;
 export const EN_MIN_POOL = 100;   /* 社交平台词库下限 */
 export const EN_BABY_MIN_POOL = 60; /* baby 主题词库下限 */
+export const EN_BUSINESS_MIN_POOL = 60; /* business niche 词库下限 */
 
-const EN_KEYS = { ...EN_WORDS, ...EN_BABY_WORDS };
+const EN_KEYS = { ...EN_WORDS, ...EN_BABY_WORDS, ...EN_BUSINESS };
 const META = {
   instagram: EN_PLATFORMS.instagram, tiktok: EN_PLATFORMS.tiktok, discord: EN_PLATFORMS.discord,
+  reddit: EN_PLATFORMS.reddit, snapchat: EN_PLATFORMS.snapchat, steam: EN_PLATFORMS.steam,
   ...EN_BABY_THEMES,
+  ...EN_BUSINESS,
 };
 
-/* key -> 词条全池（确定性顺序：池原序），去空格防词内空格混排 */
+/* key -> 词条全池（确定性顺序：池原序），business 池为 {words,...} 对象需解包；允许词内空格（business Title Case） */
 export function enPool(key) {
-  return (EN_KEYS[key] || []).filter(w => /^[a-zA-Z][a-zA-Z-]*$/.test(w) && w.length <= (META[key]?.maxLen || 20));
+  const raw = EN_KEYS[key];
+  const list = Array.isArray(raw) ? raw : (raw?.words || []);
+  return list.filter(w => /^[a-zA-Z][a-zA-Z -]*$/.test(w) && w.length <= (META[key]?.maxLen || 20));
 }
 
-/* 词条展示名：社交平台小写，baby 人名原样 */
+/* 词条展示名：社交平台小写，baby/business 原样 */
 export function enDisplayName(key, word) {
   return EN_WORDS[key] ? word.toLowerCase() : word;
 }
@@ -37,14 +43,14 @@ export function enBuild(key, adj, iso) {
   return {
     slug,
     key,
-    kind: EN_WORDS[key] ? 'social' : 'baby',
+    kind: EN_WORDS[key] ? 'social' : (EN_BABY_WORDS[key] ? 'baby' : 'business'),
     platName: meta.name,
     catDesc: meta.catDesc,
     tip: meta.tip,
     adj,
     adjName: EN_ADJS[adj].name,
     blurb: EN_ADJS[adj].blurb,
-    typeName: EN_WORDS[key] ? (EN_TYPES[key] || 'usernames') : 'baby names',
+    typeName: EN_WORDS[key] ? (EN_TYPES[key] || 'usernames') : (EN_BABY_WORDS[key] ? 'baby names' : 'business names'),
     iso,
     dateCn: iso,
     names,

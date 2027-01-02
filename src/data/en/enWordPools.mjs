@@ -1,5 +1,5 @@
-/* 英文社交平台词库：3 平台 × 100 词，手写、风格错位、零 IP 名、全小写或常规拼写。
-   负向自检清单（扩池前后各跑一遍 enSelfCheck）：池长/池内重复/跨池撞词/超 maxLen/非 ASCII。 */
+/* 社交平台词库扩容：reddit/snapchat/steam 各 100 手写词（全小写、常规拼写、零 IP 专属词）。
+   en-selfcheck 负向门禁：社交池 ∩ 社交池/∩baby/∩business/∩老站 en 分类 严格 0，撞词即换。 */
 export const EN_WORDS = {
   instagram: [
     'lumenray', 'fablefox', 'velaria', 'sundanceray', 'dewdrop', 'moonmilk', 'marmalade', 'quietfox', 'pastelia', 'peachpit',
@@ -36,5 +36,41 @@ export const EN_WORDS = {
     'juggernautj', 'keepsake', 'lionheart', 'moonmaul', 'nightfalln', 'onyxorder', 'phantompike', 'quarrystone', 'rimewind', 'soulspike',
     'thunderthorn', 'undyingu', 'valorvow', 'whisperwind', 'xenialx', 'yearningy', 'zenithz', 'arcwarden', 'blackbriar', 'coldcrown',
     'deathsdoor', 'emberfall', 'frostfall', 'grimgrimoire', 'hollowhymn', 'ivoryivory', 'jinxjaw', 'knavesknife', 'loamlord', 'mudmaw',
+  ],
+  reddit: [
+    'quietloop', 'deskfern', 'porchmoth', 'midnightoats', 'filedaway', 'sockdrawer', 'rustedumbrella', 'papermoose', 'calmcactus', 'dampkettle',
+    'loosegravel', 'slowbus', 'ninthfloor', 'woolgatherer', 'flatwhitefog', 'cordwood', 'tinroof', 'oldferry', 'glassjar', 'gravelroad',
+    'leftsock', 'drowsyfox', 'nightporter', 'rainbarrel', 'secondstamp', 'brassbell', 'quietquartz', 'saltlamp', 'mildmoss', 'paperplane',
+    'northwindow', 'corkboard', 'dusksitter', 'faintsmile', 'greendoor', 'halfmown', 'inkribbon', 'junkdrawer', 'kettlemade', 'lamplit',
+    'mildwinter', 'narrowboat', 'oatmilkdusk', 'pocketcomb', 'quietfog', 'rainsheet', 'slowcoast', 'teaplant', 'underblanket', 'vellumnote',
+    'warmbrick', 'xrayfern', 'yawninghill', 'zipside', 'aptcactus', 'briskwalk', 'candlegrey', 'dampstone', 'evenoat', 'fiftytrees',
+    'gloomlight', 'hallwayecho', 'idlecrane', 'jarfly', 'kneedeep', 'linttrap', 'mothnote', 'napmath', 'oldfuton', 'peachstatic',
+    'quietmeter', 'rustkey', 'shycomet', 'tinmouse', 'umbrellastack', 'vinylhiss', 'wornmap', 'yeastcloud', 'zenmailbox', 'aptfox',
+    'blankfort', 'cinderbed', 'driftmail', 'eightwinters', 'fogledger', 'gladegrown', 'humofbees', 'inkstone', 'junebud', 'kettlewise',
+    'loworbitfern', 'mildlysalted', 'notemoth', 'oatfield', 'pineneedle', 'quietrails', 'sofasprout', 'thirdmoon', 'wallmoss', 'yellowstair',
+  ],
+  snapchat: [
+    'sunbee', 'mintsoda', 'poppymae', 'liltad', 'fizzbee', 'cocofern', 'beanbun', 'peachdot', 'sunnysid', 'kitkaty',
+    'mochabud', 'bubbwren', 'daisymae', 'ellieloo', 'frankiefu', 'gigiroo', 'hazelbee', 'izzyiz', 'jamjam', 'kkcloud',
+    'lulumoon', 'mimibop', 'ninanana', 'ollieo', 'pippop', 'quinnq', 'rororoo', 'sususun', 'tatatap', 'uvuvu',
+    'vivibee', 'wawawave', 'xoxomae', 'yoyoyo', 'zozobop', 'beabean', 'cocobun', 'dododot', 'fufufizz', 'gigiglow',
+    'hihihaze', 'isisle', 'jujujune', 'kikikit', 'lululime', 'mimimint', 'nonanight', 'orooroo', 'pipipi', 'quiqui',
+    'roriris', 'sasusky', 'titatap', 'uumumu', 'vavavan', 'wuwuwave', 'xaxamax', 'yayayard', 'zazazip', 'bibibee',
+    'cucucup', 'dadadot', 'efefern', 'guguglow', 'huhuhue', 'ijiji', 'kukukit', 'leleloo', 'mememint', 'nununut',
+    'ososun', 'pupupop', 'quququee', 'rururug', 'sesusea', 'tititoe', 'uvuvan', 'wewewen', 'xixixin', 'yuyuyun',
+    'bebebob', 'cicicat', 'dededee', 'fofofizz', 'gigigem', 'hehehue', 'ijijoy', 'jojojade', 'kakakit', 'lililee',
+    'mumumoo', 'nananat', 'osoat', 'pipippa', 'quiquen', 'rorirob', 'sususky', 'tatatee', 'viviwu', 'wowowen',
+  ],
+  steam: [
+    'leadfoot', 'rustreign', 'patchking', 'headshotz', 'quietraid', 'sprintfox', 'crouchlord', 'grapplecrow', 'ironlag', 'pixelmaru',
+    'savepoint', 'respawnrat', 'critmiss', 'fullheal', 'backcap', 'spraypray', 'noobslayer', 'geargrind', 'lootgnome', 'chestgoblin',
+    'buffstack', 'debuffdrew', 'aggroman', 'tankpot', 'healslut', 'carriedcal', 'clutchcain', 'acehole', 'acevent', 'clutchclaw',
+    'wallbang', 'smokescreen', 'flashbang', 'mollymid', 'ecoqueen', 'forceround', 'pistolking', 'awpwalker', 'quickswitch', 'defusefox',
+    'bombtimer', 'plantpot', 'sitepush', 'rotateking', 'flankwatch', 'midcontrol', 'jumpspot', 'bhopdrew', 'surfmap', 'gravitron',
+    'rocketrat', 'rocketrain', 'meleemike', 'parrypete', 'dodgeroll', 'stambar', 'hpzero', 'manapool', 'cooldowndan', 'crowdctrl',
+    'pullaggro', 'dotdmg', 'aoemike', 'burstdps', 'sustainlane', 'roamrat', 'gankbank', 'wardwatch', 'lasthit', 'farmking',
+    'itemizer', 'buildcraft', 'metaslave', 'offmeta', 'patchnote', 'nerfbat', 'buffbanned', 'smurfvillage', 'rankedrat', 'eloella',
+    'promodrew', 'scrimshep', 'tryhardted', 'casualcarl', 'nightqueue', 'duoqueue', 'soloroam', 'flexpick', 'blindpick', 'draftdrew',
+    'banphase', 'pickphase', 'loadoutleo', 'karmakat', 'fragmovie', 'clipthat', 'copehard', 'aimassist', 'hitreg', 'packetloss',
   ],
 };

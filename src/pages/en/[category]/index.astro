@@ -1,24 +1,29 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { EN_PLATFORMS, EN_BABY_THEMES } from '../../../data/en/enPlatforms.mjs';
+import { EN_BUSINESS } from '../../../data/en/enBusiness.mjs';
+import { EN_BUSINESS_CAT } from '../../../data/en/enPlatforms.mjs';
 import { EN_PAGES } from '../../../data/en/enPages.mjs';
 
 export function getStaticPaths() {
-  const cats = ['social', 'baby'];
+  const cats = ['social', 'baby', 'business'];
   return cats.map(category => ({ params: { category }, props: { category } }));
 }
 const { category } = Astro.props;
-const META = category === 'social' ? EN_PLATFORMS : EN_BABY_THEMES;
+const META = category === 'social' ? EN_PLATFORMS : category === 'baby' ? EN_BABY_THEMES : EN_BUSINESS;
 const entries = Object.entries(META);
 const keyOf = Object.fromEntries(entries.map(([k, v]) => [v.name, k]));
 const latestByKey = {};
 for (const p of EN_PAGES.filter(x => x.category === category)) {
   if (!latestByKey[p.key] || p.iso > latestByKey[p.key].iso) latestByKey[p.key] = p;
 }
-const catTitle = category === 'social' ? 'Social Username Ideas' : 'Baby Name Ideas';
+const catTitle = category === 'social' ? 'Social Username Ideas' : category === 'baby' ? 'Baby Name Ideas' : 'Business Name Ideas';
+const typeWord = category === 'social' ? 'usernames' : category === 'baby' ? 'baby names' : 'business names';
 const catDesc = category === 'social'
   ? 'Daily username ideas for social platforms: Instagram, TikTok and Discord — a fresh dated list every day with picking tips.'
-  : 'Baby name ideas by theme: nature, classic royal, one-syllable and unisex — curated dated lists updated every day.';
+  : category === 'baby'
+  ? 'Baby name ideas by theme: nature, classic royal, one-syllable and unisex — curated dated lists updated every day.'
+  : EN_BUSINESS_CAT.catDesc;
 const title = `${catTitle} Daily | qbadi`;
 /* GEO：CollectionPage——name/description 与 h1/meta 同源 */
 const jsonld = [{
@@ -33,7 +38,7 @@ const jsonld = [{
     itemListElement: entries.map(([k, s], i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      name: `${s.name} ${category === 'social' ? 'usernames' : 'baby names'}`,
+      name: `${s.name} ${typeWord}`,
       url: `https://qbadi.com/en/${category}/${k}/`,
     })),
   },
@@ -49,7 +54,7 @@ const jsonld = [{
       const lp = latestByKey[k];
       return (
         <a class="cat" href={`/en/${category}/${k}/`}>
-          <div class="ico">{category === 'social' ? '@' : '★'}</div>
+          <div class="ico">{category === 'social' ? '@' : category === 'baby' ? '★' : '▦'}</div>
           <div class="nm">{s.name}</div>
           <div class="ct">{lp ? 'Latest: ' + lp.names.length + ' picks · ' + lp.iso : 'Coming soon'}</div>
           <div class="ct" style="color:var(--muted-foreground,#888)">{s.catDesc}</div>

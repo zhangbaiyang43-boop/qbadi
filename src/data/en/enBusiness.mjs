@@ -1,0 +1,81 @@
+/* 英文 business names 垂直：5 niche × 60 手写品牌名（Title Case 可含空格，≤24 字符）。
+   命名思路=通用品牌词根（Brew/Haven/Clean/Sprout…），非真实商标核查；页面提示用户自行做商标检索。
+   门禁：business 池 ∩ 社交池/∩baby 严格 0；niche 间共用词允许（复用品牌词根天然跨行业），只报告。 */
+export const EN_BUSINESS = {
+  cafe: {
+    name: 'Cafe',
+    catDesc: 'Cafe and coffee shop name ideas — warm, easy-to-say names that fit a storefront sign and a cup sleeve.',
+    tip: 'Short and warm beats clever: a cafe name should be readable from across the street and easy to say on the phone.',
+    maxLen: 24,
+    words: [
+      'Brew Haven', 'The Daily Grind', 'Ember Cup', 'Slow Pour', 'Maple Mug', 'Drip & Drizzle', 'Fern Roast', 'Morning Tide',
+      'Copper Kettle', 'Honey Hearth', 'Roast & Root', 'Cloud Bean', 'Warm Static', 'Oat & Oak', 'Little Bloom', 'Steam & Stone',
+      'Amber Pour', 'First Sip', 'Stone Cup', 'Fresh Ground', 'Sunlit Brew', 'Velvet Roast', 'Paper Lantern Cafe', 'Sage & Steam',
+      'Two Beans', 'Golden Crema', 'Quiet Cup', 'Flannel Fox', 'Hearth Brew', 'Mellow Drip', 'North Bean', 'Cedar Spoon',
+      'Dawn Espresso', 'Rustic Roast', 'Honey Oat', 'Blue Kettle', 'Willow Cup', 'Cocoa Lane', 'Peach Pit Cafe', 'Hollow Bean',
+      'Iron Spoon', 'Thyme & Toast', 'Bright Brew', 'Comet Coffee', 'Sway Cafe', 'Tandem Roast', 'Bramble Brew', 'Evening Pour',
+      'Mint & Mocha', 'Linen Cup', 'Porch Brew', 'Rise & Roast', 'Sable Spoon', 'Cinder Cafe', 'Lark Espresso', 'Brew & Bloom',
+      'Steady Pour', 'Fable Cafe', 'Dew Drop Roast', 'Halo Brew',
+    ],
+  },
+  cleaning: {
+    name: 'Cleaning',
+    catDesc: 'Cleaning service name ideas — trustworthy, fresh names that make a van decal look professional.',
+    tip: 'Trust is the product: a cleaning name should sound reliable and local, not cute — clients invite you into their homes.',
+    maxLen: 24,
+    words: [
+      'Fresh Slate', 'Sparkle Co', 'Pure Nook', 'Bright Home', 'Tidy Tide', 'Clear Path', 'Shine Squad', 'Dew Fresh',
+      'Neat Nest', 'Luster Lane', 'Sweep Co', 'Clean Harbor', 'Bright Ledge', 'Pristine Pine', 'Mint Shine', 'Fresh Fork',
+      'Crisp Home', 'Linen Light', 'Glass Wing', 'Clean Crest', 'Tidy Harbor', 'Pure Porch', 'Shine & Spark', 'Wiped Well',
+      'Bright Basin', 'Luster Loft', 'Clean Coast', 'Gleam Team', 'Squeaky Clean', 'Fresh Broom', 'Crisp Corner', 'Sparkle Street',
+      'Rinse Co', 'Neat Street', 'Glow Home', 'Suds & Sun', 'Clean Crate', 'Tidy Tonic', 'Bright Broom', 'Polish Path',
+      'Clean & Clear', 'Pristine Path', 'Luster Loft Co', 'Dust Away', 'Smile Shine', 'Fresh Den', 'Spotless Sun', 'Hearth Clean',
+      'Clear Cupboard', 'Tidy Tide Co', 'Shine Harbor', 'Polished Pine', 'Rinse Right', 'Mint Condition', 'Brite Nook', 'Pure Step',
+      'Sparkle Lane', 'Clean Sails', 'Neat Nook', 'Fresh Frame',
+    ],
+  },
+  tech: {
+    name: 'Tech',
+    catDesc: 'Tech startup name ideas — short, modern brand names that work as a domain and an app icon.',
+    tip: 'A tech name must survive being typed as a domain and read as a logo — avoid hyphens and hard-to-spell letter swaps.',
+    maxLen: 24,
+    words: [
+      'Stackwave', 'Loopbeam', 'Gridpoint', 'Databrew', 'Nexaform', 'Byteharbor', 'Cloudlark', 'Quanta', 'Logicloop', 'Clearstack',
+      'Kernelis', 'Pixelforge', 'Northbit', 'Signalhive', 'Nodewise', 'Sprintly', 'Flowgate', 'Brightstack', 'Codecrest', 'Synchill',
+      'Revolve', 'Openedge', 'Streamloom', 'Vectormill', 'Arcbyte', 'Coreshine', 'Fieldnote', 'Hexaflow', 'Ionyx', 'Joltstack',
+      'Keyframe', 'Lambdaline', 'Meshcube', 'Nodecast', 'Orbitware', 'Pulsegrid', 'Quirkbit', 'Rasterly', 'Schemawave', 'Thymebase',
+      'Uplevel', 'Voyagr', 'Wavebatch', 'Xenolab', 'Yieldlab', 'Zephyrstack', 'Agentic', 'Brightbyte', 'Cloudpeak', 'Devloom',
+      'Edgecraft', 'Fluxional', 'Glidegrid', 'Halfnote', 'Iterate', 'Juststack', 'Keenloop', 'Linecraft', 'Modularis', 'Nimbusly',
+    ],
+  },
+  consulting: {
+    name: 'Consulting',
+    catDesc: 'Consulting firm name ideas — credible, restrained names for advisors, coaches and strategy practices.',
+    tip: 'Consulting names should sound like a last name or a principle — gravitas sells retainers better than whimsy.',
+    maxLen: 24,
+    words: [
+      'Stonebridge', 'North Counsel', 'Clear Harbor', 'Vantage Row', 'Ledger & Lane', 'Bright Margin', 'Crestline', 'Hearth Advisors',
+      'Pillar Point', 'Meridian Group', 'Silver Quill', 'Keystone Path', 'Anchor & Arch', 'Blue Summit', 'Clearwater Co', 'Compass Line',
+      'Deckhouse', 'Earnest Partners', 'Fairfield', 'Foundry Lane', 'Granite Path', 'Harborview', 'Insight Row', 'Junction Point',
+      'Kestrel Group', 'Lantern Road', 'Marshal Crest', 'Northstar Row', 'Oak & Equity', 'Pinnacle Line', 'Quarry House', 'Ridgeline',
+      'Sage Counsel', 'Tarrant Group', 'Upland Partners', 'Veritas Row', 'Westward', 'Yield Path', 'Zenith Row', 'Alder Board',
+      'Beacon Bench', 'Cedar Counsel', 'Delta Point', 'Elm Advisory', 'Fortis Lane', 'Gray Harbor', 'Harbor & Howe', 'Ironclad Row',
+      'Juniper Group', 'Keller Path', 'Longview', 'Marrow & Main', 'Noble Line', 'Orchard Row', 'Pennant Group', 'Quill House',
+      'Raven Hill', 'Sterling Row', 'Tidewater', 'Union Bench',
+    ],
+  },
+  ecommerce: {
+    name: 'Ecommerce',
+    catDesc: 'Online store name ideas — brandable shop names for dropshippers, makers and marketplace sellers.',
+    tip: 'An online shop name must work as a handle, a domain and a hashtag — one word or two short ones, no numbers.',
+    maxLen: 24,
+    words: [
+      'Cartsprout', 'Boxbird', 'Parcelpup', 'Shipnest', 'Orderly', 'Shelfwise', 'Checkoutly', 'Bazaarly', 'Shopfable', 'Packlane',
+      'Cratejoy', 'Dealfern', 'Kartking', 'Listloom', 'Merchmint', 'Nookmart', 'Ouncerow', 'Pouchpine', 'Quickcart', 'Rackrain',
+      'Storely', 'Tilltide', 'Urlyn', 'Vendvue', 'Wagonwise', 'Xpressbox', 'Yieldcart', 'Zestmart', 'Aromacart', 'Bargainbee',
+      'Candlebay', 'Dropshelf', 'Easthand', 'Fulfillfox', 'Goodsgrid', 'Haverford', 'Itemly', 'Jetpackshop', 'Kraftkart', 'Loomlane',
+      'Marketmoss', 'Nestline', 'Onlinesprout', 'Paperparcel', 'Quiblane', 'Rusheshop', 'Smallcrate', 'Tinybazaar', 'Ultraorder', 'Valuebox',
+      'Wishleaf', 'Xenomart', 'Yourbasket', 'Zenithcart', 'Blissbasket', 'Craftcove', 'Dealsprout', 'Everycart', 'Fairbasket', 'Giftgrid',
+    ],
+  },
+};

@@ -23,6 +23,34 @@ export const EN_PLATFORMS = {
     tip: 'Display names can carry spaces and caps; pick one that reads well next to other members in a member list.',
     maxLen: 24,
   },
+  reddit: {
+    name: 'Reddit',
+    kind: 'social',
+    catDesc: 'Anonymous-friendly and discussion-ready username ideas — handles that work in niche communities without oversharing.',
+    tip: 'Karma follows the handle, not the post: pick a name you can post under for years without embarrassment.',
+    maxLen: 20,
+  },
+  snapchat: {
+    name: 'Snapchat',
+    kind: 'social',
+    catDesc: 'Casual, quick-to-type username ideas for a friends-first app — handles that feel personal, not corporate.',
+    tip: 'Snap handles are typed from memory: short, spellable, zero digits reads best in a hallway conversation.',
+    maxLen: 15,
+  },
+  steam: {
+    name: 'Steam',
+    kind: 'social',
+    catDesc: 'Profile-ready gaming username ideas — handles that look good in leaderboards, lobbies and friend lists.',
+    tip: 'Steam shows your name everywhere you trade or review: pick something you would not mind a stranger reading.',
+    maxLen: 20,
+  },
+};
+
+/* business 词池定义（enBusiness.mjs 提供 EN_BUSINESS 池与说明） */
+export const EN_BUSINESS_CAT = {
+  catDesc: 'Business name ideas by industry: short, brandable names for local shops, online stores and service firms.',
+  tip: 'Say the name out loud with your city before you register it — a name that passes the phone test ages best.',
+  maxLen: 24,
 };
 
 export const EN_ADJS = {
@@ -30,6 +58,7 @@ export const EN_ADJS = {
   aesthetic: { name: 'Aesthetic', blurb: 'soft, visual-first picks' },
   cool: { name: 'Cool', blurb: 'edgy, confident picks' },
   cute: { name: 'Cute', blurb: 'playful, friendly picks' },
+  catchy: { name: 'Catchy', blurb: 'brandable, memorable picks' },
 };
 
 export const EN_TYPES = {

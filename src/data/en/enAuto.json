@@ -376,5 +376,197 @@
   "key": "unisex",
   "adj": "best",
   "iso": "2027-01-10"
+ },
+ {
+  "slug": "en-reddit-20270102-best-ideas",
+  "key": "reddit",
+  "adj": "best",
+  "iso": "2027-01-02"
+ },
+ {
+  "slug": "en-snapchat-20270102-best-ideas",
+  "key": "snapchat",
+  "adj": "best",
+  "iso": "2027-01-02"
+ },
+ {
+  "slug": "en-steam-20270102-best-ideas",
+  "key": "steam",
+  "adj": "best",
+  "iso": "2027-01-02"
+ },
+ {
+  "slug": "en-cafe-20270102-best-ideas",
+  "key": "cafe",
+  "adj": "best",
+  "iso": "2027-01-02"
+ },
+ {
+  "slug": "en-reddit-20270103-cool-ideas",
+  "key": "reddit",
+  "adj": "cool",
+  "iso": "2027-01-03"
+ },
+ {
+  "slug": "en-snapchat-20270103-cute-ideas",
+  "key": "snapchat",
+  "adj": "cute",
+  "iso": "2027-01-03"
+ },
+ {
+  "slug": "en-steam-20270103-cool-ideas",
+  "key": "steam",
+  "adj": "cool",
+  "iso": "2027-01-03"
+ },
+ {
+  "slug": "en-cleaning-20270103-best-ideas",
+  "key": "cleaning",
+  "adj": "best",
+  "iso": "2027-01-03"
+ },
+ {
+  "slug": "en-reddit-20270104-best-ideas",
+  "key": "reddit",
+  "adj": "best",
+  "iso": "2027-01-04"
+ },
+ {
+  "slug": "en-snapchat-20270104-best-ideas",
+  "key": "snapchat",
+  "adj": "best",
+  "iso": "2027-01-04"
+ },
+ {
+  "slug": "en-steam-20270104-best-ideas",
+  "key": "steam",
+  "adj": "best",
+  "iso": "2027-01-04"
+ },
+ {
+  "slug": "en-consulting-20270104-best-ideas",
+  "key": "consulting",
+  "adj": "best",
+  "iso": "2027-01-04"
+ },
+ {
+  "slug": "en-reddit-20270105-cool-ideas",
+  "key": "reddit",
+  "adj": "cool",
+  "iso": "2027-01-05"
+ },
+ {
+  "slug": "en-snapchat-20270105-cute-ideas",
+  "key": "snapchat",
+  "adj": "cute",
+  "iso": "2027-01-05"
+ },
+ {
+  "slug": "en-steam-20270105-cool-ideas",
+  "key": "steam",
+  "adj": "cool",
+  "iso": "2027-01-05"
+ },
+ {
+  "slug": "en-ecommerce-20270105-best-ideas",
+  "key": "ecommerce",
+  "adj": "best",
+  "iso": "2027-01-05"
+ },
+ {
+  "slug": "en-reddit-20270106-best-ideas",
+  "key": "reddit",
+  "adj": "best",
+  "iso": "2027-01-06"
+ },
+ {
+  "slug": "en-snapchat-20270106-best-ideas",
+  "key": "snapchat",
+  "adj": "best",
+  "iso": "2027-01-06"
+ },
+ {
+  "slug": "en-steam-20270106-best-ideas",
+  "key": "steam",
+  "adj": "best",
+  "iso": "2027-01-06"
+ },
+ {
+  "slug": "en-tech-20270106-best-ideas",
+  "key": "tech",
+  "adj": "best",
+  "iso": "2027-01-06"
+ },
+ {
+  "slug": "en-reddit-20270107-cool-ideas",
+  "key": "reddit",
+  "adj": "cool",
+  "iso": "2027-01-07"
+ },
+ {
+  "slug": "en-snapchat-20270107-cute-ideas",
+  "key": "snapchat",
+  "adj": "cute",
+  "iso": "2027-01-07"
+ },
+ {
+  "slug": "en-steam-20270107-cool-ideas",
+  "key": "steam",
+  "adj": "cool",
+  "iso": "2027-01-07"
+ },
+ {
+  "slug": "en-cafe-20270107-best-ideas",
+  "key": "cafe",
+  "adj": "best",
+  "iso": "2027-01-07"
+ },
+ {
+  "slug": "en-reddit-20270108-best-ideas",
+  "key": "reddit",
+  "adj": "best",
+  "iso": "2027-01-08"
+ },
+ {
+  "slug": "en-snapchat-20270108-best-ideas",
+  "key": "snapchat",
+  "adj": "best",
+  "iso": "2027-01-08"
+ },
+ {
+  "slug": "en-steam-20270108-best-ideas",
+  "key": "steam",
+  "adj": "best",
+  "iso": "2027-01-08"
+ },
+ {
+  "slug": "en-cleaning-20270108-best-ideas",
+  "key": "cleaning",
+  "adj": "best",
+  "iso": "2027-01-08"
+ },
+ {
+  "slug": "en-reddit-20270109-cool-ideas",
+  "key": "reddit",
+  "adj": "cool",
+  "iso": "2027-01-09"
+ },
+ {
+  "slug": "en-snapchat-20270109-cute-ideas",
+  "key": "snapchat",
+  "adj": "cute",
+  "iso": "2027-01-09"
+ },
+ {
+  "slug": "en-steam-20270109-cool-ideas",
+  "key": "steam",
+  "adj": "cool",
+  "iso": "2027-01-09"
+ },
+ {
+  "slug": "en-consulting-20270109-best-ideas",
+  "key": "consulting",
+  "adj": "best",
+  "iso": "2027-01-09"
  }
 ]

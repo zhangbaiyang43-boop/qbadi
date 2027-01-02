@@ -18,7 +18,7 @@ const pos = sameKey.findIndex(x => x.iso === p.iso);
 const prev = pos > 0 ? sameKey[pos - 1] : null;
 const next = pos >= 0 && pos < sameKey.length - 1 ? sameKey[pos + 1] : null;
 const d = enDateData(p.iso);
-const catLabel = p.category === 'social' ? 'Social usernames' : 'Baby names';
+const catLabel = p.category === 'social' ? 'Social usernames' : p.category === 'baby' ? 'Baby names' : 'Business names';
 /* GEO：Article（headline/description 与 h1/meta 同源变量）+ ItemList（当日 12 个名字） */
 const jsonld = [
   {

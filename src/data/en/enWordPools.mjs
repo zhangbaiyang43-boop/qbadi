@@ -1,0 +1,40 @@
+/* 英文社交平台词库：3 平台 × 100 词，手写、风格错位、零 IP 名、全小写或常规拼写。
+   负向自检清单（扩池前后各跑一遍 enSelfCheck）：池长/池内重复/跨池撞词/超 maxLen/非 ASCII。 */
+export const EN_WORDS = {
+  instagram: [
+    'lumenray', 'fablefox', 'velaria', 'sundanceray', 'dewdrop', 'moonmilk', 'marmalade', 'quietfox', 'pastelia', 'peachpit',
+    'wrenly', 'amberhue', 'sunspot', 'peachfuzz', 'inkpot', 'mothlamp', 'rosedarling', 'hushmoon', 'butterfern', 'cloudpine',
+    'duskbloom', 'everfern', 'fawnlight', 'goldleaf', 'hushberry', 'ivywood', 'juniperjune', 'kindlefox', 'lilacdusk', 'maplemoth',
+    'nightbloom', 'oceanveil', 'petalstone', 'quiltedsky', 'rainlily', 'sagecrest', 'teacupmoon', 'umberrose', 'velvetdawn', 'whisperpine',
+    'xanthic', 'yarrowblue', 'zenfern', 'apricotwind', 'birchsong', 'cloverhaze', 'dandeliondusk', 'emberlark', 'flaxen', 'glowmoss',
+    'honeyvale', 'indigomoth', 'jadedawn', 'kiwiblush', 'lavenderlinen', 'marigoldmist', 'nutmegsky', 'orchidsleep', 'plumebloom', 'quartzmoon',
+    'rosewater', 'seaglass', 'thistledown', 'umbrafern', 'violetvessel', 'willowisp', 'yesteryarn', 'zephyrine', 'almondbreeze', 'bluetansy',
+    'cinnamondrift', 'dovefeather', 'elmgrove', 'fennelseed', 'gingerroot', 'hyacinthhusk', 'irisglow', 'jasminejade', 'kelpforest', 'lemonleaf',
+    'mimosea', 'nettlecast', 'oakmoss', 'poppyfield', 'quincegold', 'reedlight', 'silkmoss', 'tulipwood', 'urchinrose', 'vanillafog',
+    'waxflower', 'yuccadusk', 'zinniafield', 'aspenhush', 'balmfern', 'cedarrose', 'dilldawn', 'echogrove', 'flamebloom', 'grapewine',
+  ],
+  tiktok: [
+    'zipzap', 'boomboom', 'echoecho', 'fizzpop', 'glitchglow', 'hypeloop', 'iceice', 'jumpjive', 'kabloom', 'loopylu',
+    'mochimochi', 'nonstopnova', 'oohla', 'poprock', 'quickquake', 'rizzler', 'snackattack', 'turbotoast', 'ultrahype', 'vibecheck',
+    'wavybaby', 'xoxopop', 'yesyes', 'zoomzoom', 'bloopbloop', 'chunkychart', 'dazzledash', 'epicfail', 'flamingofam', 'ganggang',
+    'hotsauce', 'itzme', 'jellyjam', 'kryptonite', 'lambolego', 'mememachine', 'noobnoob', 'omegaoof', 'pogpog', 'quietquiet',
+    'rowdyrowdy', 'sussybakas', 'ticktocktock', 'uwuwave', 'vroomvroom', 'woahwoah', 'yapyap', 'zigzag', 'blipblip', 'chaosclown',
+    'donutdude', 'extraextra', 'flopflop', 'gasgasgas', 'hypehouse', 'idkwbu', 'jitterbug', 'killinit', 'lolzlolz', 'munchiemode',
+    'nyoom', 'oofda', 'plugplug', 'quackquack', 'ratarat', 'sheeeesh', 'toktok', 'uncannyval', 'vvibrant', 'wubbawubba',
+    'yeetyeet', 'zazazoo', 'bababooey', 'bruhmoment', 'cokedcandle', 'deluludoll', 'eepytime', 'framedfr', 'goofball', 'hawktalk',
+    'infiniteiss', 'jorkingit', 'krazykat', 'lemonbutter', 'midmid', 'nonono', 'ohhnoo', 'pauzedpauzed', 'quantumquip', 'rawrawr',
+    'skibop', 'tralalero', 'unbetaboo', 'veryvery', 'wildinout', 'yurrrr', 'zingzing', 'brrrbrrr', 'choppedchip', 'druskiest',
+  ],
+  discord: [
+    'voidwalker', 'shadowforge', 'stormcaller', 'ironmantle', 'grimjaw', 'nightreaver', 'stonefist', 'emberward', 'frostrune', 'hexblade',
+    'ashvanguard', 'bonechill', 'cinderpike', 'duskrider', 'eclipseward', 'frostmaul', 'gloomfang', 'hollowpoint', 'irewake', 'jadefang',
+    'krakenthorn', 'lavaborn', 'mistwraith', 'nullshade', 'oblivionoak', 'pyrelance', 'quaketail', 'ravenhold', 'sableclaw', 'thorncrest',
+    'umbrafang', 'venomveil', 'wraithwood', 'xenofang', 'yawningvoid', 'zealhammer', 'arcanaxe', 'blightbark', 'cobaltsoul', 'drakewing',
+    'eldritchew', 'flintfang', 'gauntletgnaw', 'howlinghex', 'ichorheart', 'joltjaw', 'kilnknight', 'lychlight', 'miremantle', 'nyxblade',
+    'oathbreaker', 'plaguelight', 'quiverquake', 'runereaper', 'spellspine', 'tidebreaker', 'ultimatumu', 'voidviper', 'wardenwolf', 'xylofang',
+    'yokefall', 'zephyrzent', 'bloodmoonbane', 'chillrend', 'dawnbreaker', 'emberveil', 'fellwind', 'gravewhisper', 'huntershex', 'ironvow',
+    'juggernautj', 'keepsake', 'lionheart', 'moonmaul', 'nightfalln', 'onyxorder', 'phantompike', 'quarrystone', 'rimewind', 'soulspike',
+    'thunderthorn', 'undyingu', 'valorvow', 'whisperwind', 'xenialx', 'yearningy', 'zenithz', 'arcwarden', 'blackbriar', 'coldcrown',
+    'deathsdoor', 'emberfall', 'frostfall', 'grimgrimoire', 'hollowhymn', 'ivoryivory', 'jinxjaw', 'knavesknife', 'loamlord', 'mudmaw',
+  ],
+};

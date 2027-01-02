@@ -13,7 +13,7 @@ const ok = (msg) => console.log('✅ ' + msg);
 
 /* 0) safeCut 单测（含负向 monkey-patch 回退硬截）+ 质量清单结构校验单测，失败输出全文并 exit 1 */
 try {
-  const out = execSync('node scripts/test-safeCut.mjs && node scripts/test-quality-schema.mjs && node scripts/test-quality-e2e.mjs && node scripts/test-gates-e2e.mjs', { cwd: ROOT, stdio: 'pipe' }).toString().trim();
+  const out = execSync('node scripts/test-safeCut.mjs && node scripts/test-quality-schema.mjs && node scripts/test-quality-e2e.mjs && node scripts/test-gates-e2e.mjs && node scripts/en-selfcheck.mjs', { cwd: ROOT, stdio: 'pipe' }).toString().trim();
   ok('safeCut/质量清单单测：' + out.split('\n').pop());
 } catch (e) {
   fail('单测失败\n' + (e.stdout?.toString() || '') + (e.stderr?.toString() || ''));

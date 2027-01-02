@@ -42,5 +42,12 @@ export function GET(context) {
       pubDate: p.iso ? new Date(p.iso + 'T09:00:00+08:00') : now,
     }));
   const items = [...curated, ...kwLatest, ...enLatest];
-  return rss({ title: '取名吧 · 每日网名', description: '每天更新好网名', site: context.site, items });
+  return rss({
+    title: '取名吧 · 每日网名',
+    description: '每天更新好网名',
+    site: context.site,
+    items,
+    xmlns: { atom: 'http://www.w3.org/2005/Atom' },
+    customData: `<atom:link href="https://qbadi.com/rss.xml" rel="self" type="application/rss+xml"/><lastBuildDate>${now.toUTCString()}</lastBuildDate>`,
+  });
 }

@@ -21,6 +21,7 @@ const isos = [...new Set(pages.map(p => p.iso))].sort();
 const total = pages.reduce((n, p) => n + p.names.length, 0);
 /* 本周精选：最近 7 个 iso 的全部名字按 seededShuffle 确定性抽 8（零编造热度，仅确定性推荐） */
 import { seededShuffle } from '../../../../data/daily.mjs';
+import { EN_MEANINGS } from '../../../../data/en/enMeanings.mjs';
 const weekNames = seededShuffle(
   pages.filter(p => isos.indexOf(p.iso) >= isos.length - 7).flatMap(p => p.names),
   key + '·week'
@@ -66,7 +67,7 @@ const jsonld = [{
   <h2>This week's picks</h2>
   <p class="lead" style="font-size:14px">Eight names drawn from the last seven dated lists — deterministic picks, refreshed as new dates publish.</p>
   <div class="pill-row">
-    {weekNames.map(n => <span class="pill">{n}</span>)}
+    {weekNames.map(n => <span class="pill" title={EN_MEANINGS[n]?.meaning ? `${EN_MEANINGS[n].meaning} (${EN_MEANINGS[n].origin})` : undefined} style={EN_MEANINGS[n] ? 'cursor:help' : undefined}>{n}</span>)}
   </div>
 
   <h2>All dates</h2>
@@ -78,6 +79,6 @@ const jsonld = [{
 
   <h2>Picking tips</h2>
   <p class="lead">{meta.tip}</p>
-  {/* TODO(meaning): 英文词源/词义段落待补——etymologies 对新词池命中 0，需先建英文名源表再渲染；此处不编造释义。 */}
+  {/* 词义见上方精选区 title 悬浮（enMeanings.mjs 命中才显示）；社交/business 词无词源不得编造。 */}
   <p style="margin-top:16px"><a class="pill" href={`/en/${category}/`}>← All {category === 'social' ? 'social platforms' : 'baby themes'}</a>　<a class="pill" href="/en/">English home</a></p>
 </Base>

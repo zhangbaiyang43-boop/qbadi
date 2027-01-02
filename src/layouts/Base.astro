@@ -31,6 +31,10 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? "";
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="icon" href="/logo.svg" type="image/svg+xml" />
   <meta property="og:image" content={site.replace(/\/$/, '') + '/og-image.png'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={site.replace(/\/$/, '') + '/og-image.png'} />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description ?? ''} />
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />

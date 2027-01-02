@@ -29,6 +29,11 @@ const ogBuf = await sharp(og, { density: 96 }).resize(1200, 630).png().toBuffer(
 fs.writeFileSync(path.join(pub, 'og-image.png'), ogBuf);
 console.log('✓ og-image.png 1200×630');
 
+// 微信分享 300×300 正方形（Logo 全出血，正方形裁切安全）
+const shareBuf = await sharp(logo, { density: 96 }).resize(300, 300).png().toBuffer();
+fs.writeFileSync(path.join(pub, 'share-image.png'), shareBuf);
+console.log('✓ share-image.png 300×300');
+
 // favicon.ico：32px 单尺寸 ico（PNG 直改名即兼容，主流浏览器均支持 PNG ico）
 fs.copyFileSync(path.join(pub, 'favicon-32.png'), path.join(pub, 'favicon.ico'));
 console.log('✓ favicon.ico (32, PNG 容器)');

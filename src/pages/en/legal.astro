@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+const title = 'Legal Notice: AI Content & Takedown | qbadi';
+const description = 'All names on qbadi.com are AI-assisted and for inspiration only, not trademark-checked. Report infringement and we remove it promptly.';
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, inLanguage: 'en', url: 'https://qbadi.com/en/legal/' }];
+---
+<Base title={title} description={description} jsonld={jsonld}>
+  <p class="breadcrumb"><a href="/en/">English home</a> / Legal notice</p>
+  <h1>Legal Notice</h1>
+  <p class="lead">Last updated: January 2, 2027. By using qbadi.com you agree to the terms summarized here — the authoritative Chinese version is at <a href="/terms/">/terms/</a>.</p>
+
+  <h2>1. AI-generated content</h2>
+  <p class="lead">All usernames, baby names, business names and text on this site are <b>AI-assisted and generated</b>, then organized by deterministic rules. Content is provided "as is" for inspiration only, with no guarantee of accuracy, completeness or fitness for any purpose.</p>
+
+  <h2>2. Trademarks</h2>
+  <p class="lead">Names on this site (including business and shop name suggestions) are programmatically combined common phrases and have <b>not been checked against any trademark database</b>. If you plan to use a name commercially, search the trademark and business registries of your jurisdiction first and seek professional advice.</p>
+
+  <h2>3. Takedown / infringement</h2>
+  <p class="lead">If any content here infringes your rights (trademark, copyright, name or reputation), contact us <b>right away</b>:</p>
+  <p class="lead">Email (preferred): <a href="mailto:zhangbaiyang43@gmail.com">zhangbaiyang43@gmail.com</a> — subject "Takedown request". Backup: <a href="https://github.com/zhangbaiyang43-boop/qbadi/issues" rel="noopener nofollow" target="_blank">GitHub Issues</a>. Please include the infringing URL, proof of rights and a contact email. We verify and <b>remove reported content promptly</b> (static-site rebuild usually publishes within hours).</p>
+
+  <h2>4. Privacy</h2>
+  <p class="lead">No accounts, no personal information collected; favorites live only in your browser. Full policy: <a href="/privacy/">/privacy/</a>.</p>
+
+  <p style="margin-top:16px"><a class="pill" href="/en/">← English name ideas home</a></p>
+</Base>

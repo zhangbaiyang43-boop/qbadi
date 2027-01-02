@@ -142,7 +142,22 @@ try {
     const keys = cat === 'social' ? Object.keys(EN_PLATFORMS) : Object.keys(EN_BABY_THEMES);
     for (const k of keys) if (!fs.existsSync(path.join(enRoot, cat, k, 'index.html'))) hubMissing.push(`/en/${cat}/${k}/`);
   }
-  /* breadcrumb 三段全链化：每个专题页须含 category/platform/daily 三个 href */
+  /* hub hasPart 全量断言：ItemList 条数 = 该平台/主题的日期页数（不全量即红） */
+  const hubLD = [];
+  for (const cat of ['social', 'baby']) {
+    const keys = cat === 'social' ? Object.keys(EN_PLATFORMS) : Object.keys(EN_BABY_THEMES);
+    for (const k of keys) {
+      const f = path.join(enRoot, cat, k, 'index.html');
+      if (!fs.existsSync(f)) continue;
+      const html = fs.readFileSync(f, 'utf-8');
+      const lds = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => m[1]);
+      let found = null;
+      for (const raw of lds) { try { const o = JSON.parse(raw); if (o['@type'] === 'CollectionPage' && o.hasPart?.itemListElement) { found = o.hasPart.itemListElement.length; break; } } catch {} }
+      const expect = EN_PAGES.filter(p => p.category === cat && p.key === k).length;
+      if (found === null) hubLD.push(`/en/${cat}/${k}/ 无 CollectionPage hasPart`);
+      else if (found !== expect) hubLD.push(`/en/${cat}/${k}/ hasPart ${found}≠${expect}`);
+    }
+  }
   const bcBad = [];
   for (const p of EN_PAGES) {
     const f = path.join(enRoot, p.category, p.key, p.iso, 'index.html');
@@ -180,8 +195,8 @@ try {
       if (!fs.existsSync(path.join(ROOT, 'dist', rel, 'index.html')) && !fs.existsSync(path.join(ROOT, 'dist', rel))) enGhost.push(u);
     }
   }
-  if (missing.length || missingDaily.length || hubMissing.length || bcBad.length || dupT.length || wideT.length || wideD.length || ldBad.length || enGhost.length) {
-    fail(`英文分站门禁：缺页 ${missing.length} ${missing.slice(0, 3).map(x => x.href ?? x)} | 日页缺 ${missingDaily.length} | hub缺 ${hubMissing.length} ${hubMissing.slice(0, 3)} | breadcrumb断链 ${bcBad.length} ${bcBad.slice(0, 2)} | title重复 ${dupT.length} ${dupT.slice(0, 2)} | title超宽 ${wideT.length} ${wideT.slice(0, 2)} | desc超宽 ${wideD.length} ${wideD.slice(0, 2)} | ld/同源问题 ${ldBad.length} ${ldBad.slice(0, 3)} | 幽灵链接 ${enGhost.length} ${[...new Set(enGhost)].slice(0, 3)}`);
+  if (missing.length || missingDaily.length || hubMissing.length || hubLD.length || bcBad.length || dupT.length || wideT.length || wideD.length || ldBad.length || enGhost.length) {
+    fail(`英文分站门禁：缺页 ${missing.length} ${missing.slice(0, 3).map(x => x.href ?? x)} | 日页缺 ${missingDaily.length} | hub缺 ${hubMissing.length} ${hubMissing.slice(0, 3)} | hub hasPart不全量 ${hubLD.length} ${hubLD.slice(0, 3)} | breadcrumb断链 ${bcBad.length} ${bcBad.slice(0, 2)} | title重复 ${dupT.length} ${dupT.slice(0, 2)} | title超宽 ${wideT.length} ${wideT.slice(0, 2)} | desc超宽 ${wideD.length} ${wideD.slice(0, 2)} | ld/同源问题 ${ldBad.length} ${ldBad.slice(0, 3)} | 幽灵链接 ${enGhost.length} ${[...new Set(enGhost)].slice(0, 3)}`);
   } else ok(`英文分站门禁：${EN_PAGES.length} 专题 + ${enDateIsos().length} 日聚合 + 9 hub + 首页全存在，breadcrumb 三段全链化，title 唯一且 ≤${EN_TITLE_MAX * 2} 字符，desc ≤${EN_DESC_MAX * 2} 字符，JSON-LD 可解析，幽灵链接 0`);
 } catch (e) { fail('英文分站门禁运行失败\n' + e.message); }
 

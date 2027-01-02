@@ -18,6 +18,12 @@ const pages = EN_PAGES.filter(p => p.key === key).sort((a, b) => b.iso.localeCom
 const latest = pages[0];
 const isos = [...new Set(pages.map(p => p.iso))].sort();
 const total = pages.reduce((n, p) => n + p.names.length, 0);
+/* 本周精选：最近 7 个 iso 的全部名字按 seededShuffle 确定性抽 8（零编造热度，仅确定性推荐） */
+import { seededShuffle } from '../../../../data/daily.mjs';
+const weekNames = seededShuffle(
+  pages.filter(p => isos.indexOf(p.iso) >= isos.length - 7).flatMap(p => p.names),
+  key + '·week'
+).slice(0, 8);
 const heading = `${meta.name} ${typeName} — all dates`;
 const title = `${meta.name} ${typeName} ideas by date | qbadi`;
 const description = `Every dated list of ${meta.name.toLowerCase()} ${typeName}: ${pages.length} topics, ${total} picks with tips, updated daily.`;
@@ -31,7 +37,7 @@ const jsonld = [{
   url: `https://qbadi.com/en/${category}/${key}/`,
   hasPart: {
     '@type': 'ItemList',
-    itemListElement: pages.slice(0, 30).map((p, i) => ({
+    itemListElement: pages.map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name: `${p.adjName} ${p.platName} ${p.typeName} — ${enLongDate(p.iso)}`,
@@ -54,6 +60,12 @@ const jsonld = [{
         <div class="ct" style="color:var(--muted-foreground,#888)">Open the list →</div>
       </a>
     ))}
+  </div>
+
+  <h2>This week's picks</h2>
+  <p class="lead" style="font-size:14px">Eight names drawn from the last seven dated lists — deterministic picks, refreshed as new dates publish.</p>
+  <div class="pill-row">
+    {weekNames.map(n => <span class="pill">{n}</span>)}
   </div>
 
   <h2>All dates</h2>

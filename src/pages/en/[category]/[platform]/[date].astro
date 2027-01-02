@@ -44,19 +44,31 @@ const jsonld = [
 ];
 ---
 <Base title={title} description={description} jsonld={jsonld}>
-  <p class="breadcrumb"><a href="/en/">English home</a> / {catLabel} / {p.platName} / {enLongDate(p.iso)}</p>
+  <p class="breadcrumb"><a href="/en/">English home</a> / <a href={`/en/${p.category}/`}>{catLabel}</a> / <a href={`/en/${p.category}/${p.key}/`}>{p.platName}</a> / <a href={enDateHref(p.iso)}>{enLongDate(p.iso)}</a></p>
   <h1>{heading}</h1>
   <p class="lead">{p.catDesc}</p>
   <p class="lead" style="font-size:14px">{p.names.length} hand-picked picks from a {p.poolSize}-name pool · updated for {enLongDate(p.iso)}.</p>
 
   <div class="cat-grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
     {p.names.map((n, i) => (
-      <div class="cat">
+      <div class="cat name-copy" data-name={n} role="button" tabindex="0" aria-label={`Copy ${n}`}>
         <div class="nm">{n}</div>
-        <div class="ct">#{i + 1} · {p.platName} {p.typeName}</div>
+        <div class="ct">#{i + 1} · click to copy</div>
       </div>
     ))}
   </div>
+  <script is:inline>
+    document.querySelectorAll('.name-copy').forEach(function (el) {
+      var t = el.getAttribute('data-name');
+      function go() {
+        function done() { var c = el.querySelector('.ct'); if (c) c.textContent = 'Copied ✓'; }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, done);
+        else { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); done(); }
+      }
+      el.addEventListener('click', go);
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+  </script>
 
   <h2>Picking tips</h2>
   <p class="lead">{p.tip}</p>

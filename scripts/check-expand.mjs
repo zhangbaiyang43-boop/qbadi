@@ -128,12 +128,30 @@ try {
 /* 8) 英文分站 /en/ 门禁：页面存在性、title 唯一性、title≤30/desc≤75 全角宽、/en/ 幽灵链接 0、JSON-LD 可解析 */
 try {
   const { EN_PAGES, enDateIsos, enDateHref } = await import(path.join(ROOT, 'src/data/en/enPages.mjs'));
+  const { EN_PLATFORMS, EN_BABY_THEMES } = await import(path.join(ROOT, 'src/data/en/enPlatforms.mjs'));
   const { enTitle, enDesc, EN_TITLE_MAX, EN_DESC_MAX } = await import(path.join(ROOT, 'src/data/en/enSeo.mjs'));
   const { textWidth } = await import(path.join(ROOT, 'src/data/safeCut.mjs'));
   const enRoot = path.join(ROOT, 'dist', 'en');
   const missing = EN_PAGES.filter(p => !fs.existsSync(path.join(enRoot, p.category, p.key, p.iso, 'index.html')));
   const missingDaily = enDateIsos().filter(iso => !fs.existsSync(path.join(enRoot, 'daily', iso, 'index.html')));
   if (!fs.existsSync(path.join(enRoot, 'index.html'))) missing.push({ href: '/en/' });
+  /* hub 页：/en/{cat}/ 2 页 + /en/{cat}/{key}/ 7 页 */
+  const hubMissing = [];
+  for (const cat of ['social', 'baby']) {
+    if (!fs.existsSync(path.join(enRoot, cat, 'index.html'))) hubMissing.push('/en/' + cat + '/');
+    const keys = cat === 'social' ? Object.keys(EN_PLATFORMS) : Object.keys(EN_BABY_THEMES);
+    for (const k of keys) if (!fs.existsSync(path.join(enRoot, cat, k, 'index.html'))) hubMissing.push(`/en/${cat}/${k}/`);
+  }
+  /* breadcrumb 三段全链化：每个专题页须含 category/platform/daily 三个 href */
+  const bcBad = [];
+  for (const p of EN_PAGES) {
+    const f = path.join(enRoot, p.category, p.key, p.iso, 'index.html');
+    if (!fs.existsSync(f)) continue;
+    const html = fs.readFileSync(f, 'utf-8');
+    for (const want of [`href="/en/${p.category}/"`, `href="/en/${p.category}/${p.key}/"`, `href="/en/daily/${p.iso}/"`]) {
+      if (!html.includes(want)) { bcBad.push(p.href + ' 缺 ' + want); break; }
+    }
+  }
   const seenT = new Map(), dupT = [], wideT = [], wideD = [], ldBad = [];
   for (const p of EN_PAGES) {
     const t = enTitle(p), d = enDesc(p);
@@ -162,9 +180,9 @@ try {
       if (!fs.existsSync(path.join(ROOT, 'dist', rel, 'index.html')) && !fs.existsSync(path.join(ROOT, 'dist', rel))) enGhost.push(u);
     }
   }
-  if (missing.length || missingDaily.length || dupT.length || wideT.length || wideD.length || ldBad.length || enGhost.length) {
-    fail(`英文分站门禁：缺页 ${missing.length} ${missing.slice(0, 3).map(x => x.href ?? x)} | 日页缺 ${missingDaily.length} | title重复 ${dupT.length} ${dupT.slice(0, 2)} | title超宽 ${wideT.length} ${wideT.slice(0, 2)} | desc超宽 ${wideD.length} ${wideD.slice(0, 2)} | ld/同源问题 ${ldBad.length} ${ldBad.slice(0, 3)} | 幽灵链接 ${enGhost.length} ${[...new Set(enGhost)].slice(0, 3)}`);
-  } else ok(`英文分站门禁：${EN_PAGES.length} 专题页 + ${enDateIsos().length} 日聚合页 + 首页全存在，title 唯一且 ≤${EN_TITLE_MAX * 2} 字符，desc ≤${EN_DESC_MAX * 2} 字符，JSON-LD Article+ItemList 可解析，幽灵链接 0`);
+  if (missing.length || missingDaily.length || hubMissing.length || bcBad.length || dupT.length || wideT.length || wideD.length || ldBad.length || enGhost.length) {
+    fail(`英文分站门禁：缺页 ${missing.length} ${missing.slice(0, 3).map(x => x.href ?? x)} | 日页缺 ${missingDaily.length} | hub缺 ${hubMissing.length} ${hubMissing.slice(0, 3)} | breadcrumb断链 ${bcBad.length} ${bcBad.slice(0, 2)} | title重复 ${dupT.length} ${dupT.slice(0, 2)} | title超宽 ${wideT.length} ${wideT.slice(0, 2)} | desc超宽 ${wideD.length} ${wideD.slice(0, 2)} | ld/同源问题 ${ldBad.length} ${ldBad.slice(0, 3)} | 幽灵链接 ${enGhost.length} ${[...new Set(enGhost)].slice(0, 3)}`);
+  } else ok(`英文分站门禁：${EN_PAGES.length} 专题 + ${enDateIsos().length} 日聚合 + 9 hub + 首页全存在，breadcrumb 三段全链化，title 唯一且 ≤${EN_TITLE_MAX * 2} 字符，desc ≤${EN_DESC_MAX * 2} 字符，JSON-LD 可解析，幽灵链接 0`);
 } catch (e) { fail('英文分站门禁运行失败\n' + e.message); }
 
 /* 4) 页面数统计 + 与基线对比 */

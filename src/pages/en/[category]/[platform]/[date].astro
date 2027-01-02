@@ -3,6 +3,8 @@ import Base from '../../../../layouts/Base.astro';
 import { EN_PAGES, enDateIsos, enDateHref, enDateData, enLongDate } from '../../../../data/en/enPages.mjs';
 import { enHeading, enTitle, enDesc } from '../../../../data/en/enSeo.mjs';
 
+import { EN_MEANINGS } from '../../../../data/en/enMeanings.mjs';
+
 export function getStaticPaths() {
   return EN_PAGES.map(p => ({
     params: { category: p.category, platform: p.key, date: p.iso },
@@ -18,6 +20,8 @@ const pos = sameKey.findIndex(x => x.iso === p.iso);
 const prev = pos > 0 ? sameKey[pos - 1] : null;
 const next = pos >= 0 && pos < sameKey.length - 1 ? sameKey[pos + 1] : null;
 const d = enDateData(p.iso);
+/* 词义层（方案 A 缩窄版）：baby 页 12 个名字逐条查 enMeanings，命中才渲染 */
+const meanings = p.names.map(n => ({ n, m: EN_MEANINGS[n] })).filter(x => x.m);
 const catLabel = p.category === 'social' ? 'Social usernames' : p.category === 'baby' ? 'Baby names' : 'Business names';
 /* GEO：Article（headline/description 与 h1/meta 同源变量）+ ItemList（当日 12 个名字） */
 const jsonld = [
@@ -70,10 +74,21 @@ const jsonld = [
     });
   </script>
 
+  {meanings.length > 0 && (
+    <>
+      <h2>Name meanings</h2>
+      <div class="prose">
+        {meanings.map(x => (
+          <p><b>{x.n}</b> — {x.m.meaning}. Origin: {x.m.origin}.</p>
+        ))}
+      </div>
+    </>
+  )}
+
   <h2>Picking tips</h2>
   <p class="lead">{p.tip}</p>
 
-  {/* TODO(meaning): 英文词源/词义段落待补——etymologies 词源库命中 0/528，需先建英文名源表再渲染；此处不编造释义。 */}
+  {/* 词义段落见上方 Name meanings（enMeanings.mjs，228 名 100% 覆盖，公认知名学常识）。 */}
 
   <h2>Other days for {p.platName}</h2>
   <div class="pill-row">
